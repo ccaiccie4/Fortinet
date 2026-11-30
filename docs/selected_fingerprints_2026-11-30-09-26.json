@@ -1,0 +1,524 @@
+{
+  "schema_version": "fortinet-selected-fingerprints-v2",
+  "generated_at_local": "2026-11-30 09:26 America/Los_Angeles",
+  "repository": "ccaiccie4/Fortinet",
+  "branch": "main",
+  "exclusion_inventory_path": "docs/exclusion_inventory_2026-11-30-09-26.json",
+  "exclusion_inventory_sha": "373e73148dfc878fed35e3b284383c4e85df74d0",
+  "inventory_readback_verified": true,
+  "topic_selection_started_after_inventory_readback": true,
+  "selected_topic_count": 12,
+  "required_product_count": 12,
+  "selected_topics": [
+    {
+      "product": "FortiGate",
+      "lesson_subject": "FortiOS 8.0 custom tags and dynamic tag address groups: metadata-driven address membership without policy rewrites",
+      "primary_url": "https://docs.fortinet.com/document/fortigate/8.0.0/administration-guide/54579/custom-tags-new",
+      "scenario_community_url": null,
+      "supporting_urls": [
+        "https://docs.fortinet.com/document/fortigate/8.0.0/new-features/54579",
+        "https://docs.fortinet.com/document/fortigate/8.0.0/cli-reference/301511994/config-firewall-addrgrp"
+      ],
+      "feature_mechanism_fingerprint": "Custom tags are metadata attached to supported IPv4/IPv6 firewall/proxy/multicast address objects and multiple policy types; a dynamic-tag address group uses tag names as membership selectors, so adding or removing a tag on an address changes the effective group membership without editing the firewall policy. Policy tagging is hidden/disabled by default and dynamic-tag group membership has table-size limits.",
+      "workflow_transaction_fingerprint": "Create custom tag -> assign tag to address object/policy -> create addrgrp type dynamic-tag with custom-tags selector -> reference group in policy -> tag/object changes dynamically alter the address set consumed by policy evaluation.",
+      "failure_class": "Feature visibility disabled; address object missing tag; group created as static/default instead of dynamic-tag; wrong tag name; tag table-size limit; policy references the wrong group.",
+      "evidence_pattern": "Policy & Objects > Tags; address object custom-tags; addrgrp type and custom-tags; Policy Tagging feature visibility; policy list Tags column; controlled traffic log showing policy match after tag membership change.",
+      "remediation_path": "Enable Policy Tagging under System > Feature Visibility; define canonical tags; apply tags to address objects; set group type dynamic-tag and the intended tag selector; validate group membership and table-size constraints; test with a controlled source/destination before production rollout.",
+      "question_fingerprint": "Given a policy that must automatically include newly created addresses, determine why a static group will not update and which tag/group settings make membership dynamic.",
+      "diagram_topology_layout_fingerprint": "Tag catalog -> tagged IPv4/IPv6 address objects -> dynamic-tag address groups -> firewall policy; dashed membership arrows show tag changes altering group membership while policy reference remains constant.",
+      "closest_historical_match": "IPAM-managed firewall address objects and dynamic BGP reputation address feeds; these allocate or populate address objects, whereas this lesson is metadata classification and tag-driven group membership.",
+      "uniqueness_decision": "ACCEPT: distinct metadata/tag membership mechanism; no historical or same-day report teaches custom-tag dynamic groups.",
+      "semantic_review": {
+        "compared_against_prior_published_lessons": 369,
+        "compared_against_same_day_reports": 24,
+        "compared_against_unpublished_candidates": 38,
+        "top_lexical_matches": [
+          {
+            "product": "FortiGate",
+            "subject": "Multus CNI multi-network pod IP discovery in Kubernetes SDN connectors",
+            "score": 0.13513513513513514
+          },
+          {
+            "product": "FortiNAC-F",
+            "subject": "Dynamic Address Tags: REST API logon/logoff synchronization into FortiGate policy objects",
+            "score": 0.10666666666666667
+          },
+          {
+            "product": "FortiManager",
+            "subject": "Global ADOM and policy-block distribution of IPv4/IPv6 local-in policies",
+            "score": 0.09722222222222222
+          }
+        ],
+        "manual_semantic_review": "ACCEPT: distinct metadata/tag membership mechanism; no historical or same-day report teaches custom-tag dynamic groups."
+      }
+    },
+    {
+      "product": "FortiManager",
+      "lesson_subject": "FortiManager 8.0 granular Device Manager RBAC: permission partitions, parent gates and upgrade migration",
+      "primary_url": "https://docs.fortinet.com/document/fortimanager/8.0.0/administration-guide/579427/role-based-access-control-for-device-configurations-and-routing",
+      "scenario_community_url": null,
+      "supporting_urls": [
+        "https://docs.fortinet.com/document/fortimanager/8.0.0/new-features/500426/admin-profile-adds-granular-control-on-device-manager-interface-log-report-security-fabric-and-routing",
+        "https://docs.fortinet.com/document/fortimanager/8.0.0/cli-reference/845251/admin",
+        "https://docs.fortinet.com/document/fortimanager/8.0.0/administration-guide/392019/permissions"
+      ],
+      "feature_mechanism_fingerprint": "FortiManager 8.0 splits Manage Device Configurations into Interface (device-interface), Log & Report (device-log), Security Fabric (device-fabric), and Others (device-config), with separate SD-WAN (device-wan-link-load-balance) and Routing (device-route) permissions controlling both managed-device configuration panes and provisioning templates. Others is a parent visibility gate for the Device Manager device-configuration menu.",
+      "workflow_transaction_fingerprint": "Create admin profile -> assign per-category read/read-write/none rights -> assign profile to administrator -> GUI panes and template/configuration actions are filtered by permissions -> on upgrade, old custom profiles are migrated into the new permission model.",
+      "failure_class": "Others=None hides the whole device-configuration menu despite higher sub-permissions; newly introduced permissions default to None after upgrade; SD-WAN and Routing rights are mistaken for one another.",
+      "evidence_pattern": "Admin Profiles GUI; CLI profile fields device-config/device-interface/device-log/device-fabric/device-wan-link-load-balance/device-route; non-superuser menu visibility; attempted read/write on interface, routing template and automation objects; upgrade profile diff.",
+      "remediation_path": "Set Others to at least the required visibility level, then grant only the required sub-permissions; audit custom profiles after 8.0 upgrade because Interface/Log & Report/Security Fabric/Routing become None while Others inherits the former Manage Device Configurations setting and SD-WAN retains its prior level.",
+      "question_fingerprint": "An administrator has Read-Write Routing and Interface permissions but cannot open Device Manager device configurations; identify the parent permission and the 8.0 upgrade migration trap.",
+      "diagram_topology_layout_fingerprint": "Administrator -> assigned admin profile -> parent Others gate -> parallel Interface/Log/Security Fabric/Routing/SD-WAN permission branches -> Device Manager panes and provisioning templates.",
+      "closest_historical_match": "Protected-object permissions and workflow-mode selective approvals; those protect specific objects or approvals, whereas this is administrator-profile authorization over Device Manager configuration categories.",
+      "uniqueness_decision": "ACCEPT: distinct profile-level authorization matrix and upgrade migration semantics; no equivalent RBAC lesson in the exclusion inventory.",
+      "semantic_review": {
+        "compared_against_prior_published_lessons": 369,
+        "compared_against_same_day_reports": 24,
+        "compared_against_unpublished_candidates": 38,
+        "top_lexical_matches": [
+          {
+            "product": "FortiAnalyzer",
+            "subject": "Nested FortiAnalyzer Fabric Groups for multi-group administrator RBAC",
+            "score": 0.12857142857142856
+          },
+          {
+            "product": "FortiManager",
+            "subject": "Remote GUI access to a managed FortiGate: role-gated proxy path over TCP/8082",
+            "score": 0.10526315789473684
+          },
+          {
+            "product": "Secure SD-WAN",
+            "subject": "Per-packet distribution across aggregate static IPsec tunnels in SD-WAN",
+            "score": 0.1038961038961039
+          }
+        ],
+        "manual_semantic_review": "ACCEPT: distinct profile-level authorization matrix and upgrade migration semantics; no equivalent RBAC lesson in the exclusion inventory."
+      }
+    },
+    {
+      "product": "FortiAnalyzer",
+      "lesson_subject": "FortiAnalyzer Asset Identity Center data-source scoping: per-ADOM identity provenance and include/exclude precedence",
+      "primary_url": "https://docs.fortinet.com/document/fortianalyzer/8.0.0/administration-guide/184956/configuring-endpoint-and-end-user-data-sources",
+      "scenario_community_url": null,
+      "supporting_urls": [
+        "https://docs.fortinet.com/document/fortianalyzer/8.0.0/administration-guide/912228/asset-identity-center",
+        "https://docs.fortinet.com/document/fortianalyzer/7.6.6/administration-guide/663430/using-the-template-endpoint-security-vulnerability-report"
+      ],
+      "feature_mechanism_fingerprint": "Asset Identity Center data-source rules are configured per ADOM and determine which device logs or EMS connectors are eligible to identify endpoints and end users. FortiGate/FortiClient/FortiWeb/FortiNAC log identification is enabled by default; FortiMail and EMS Connector are disabled by default. Individual-device rules override all-devices rules; device/subnet exclusions and FortiMail domain inclusions scope identity extraction.",
+      "workflow_transaction_fingerprint": "Logs/connectors arrive -> ADOM data-source rule evaluates source device/domain/subnet/connector and status -> eligible source contributes endpoint/user identity evidence -> Asset Identity List/Identity List correlate user, endpoint, interface and IP -> analysts use identity context in logs/incidents.",
+      "failure_class": "Identity source disabled or excluded; wrong ADOM; per-device rule conflicts with all-device rule; EMS connector not selected; log ingestion is healthy but identity extraction is not enabled.",
+      "evidence_pattern": "Data Sources dialog in Asset Identity Center; ADOM context; data-source type/status; selected devices, excluded subnets, included domains and EMS connectors; raw logs versus populated Asset/Identity List entries.",
+      "remediation_path": "Verify the correct ADOM; enable the intended source; check default enablement for that source type; add explicit device/domain/connector scope; account for per-device priority over all-devices; inspect log ingestion separately from identity extraction.",
+      "question_fingerprint": "FortiAnalyzer receives FortiGate logs but no endpoint/user identity appears; identify the per-ADOM source status, scope and override rule to inspect before troubleshooting the parser.",
+      "diagram_topology_layout_fingerprint": "Per-ADOM data-source selector with FortiGate/FortiClient/FortiMail/FortiWeb/FortiNAC/EMS inputs -> source-specific include/exclude filters -> identity correlation -> Asset and Identity Lists -> incident/log context.",
+      "closest_historical_match": "FortiAnalyzer FortiAI Threat Posture Timeline and OT View; those analyze or visualize asset evidence, whereas this lesson configures the source eligibility and precedence feeding identity discovery.",
+      "uniqueness_decision": "ACCEPT: distinct per-ADOM source selection and precedence workflow; no historical report teaches these data-source controls.",
+      "semantic_review": {
+        "compared_against_prior_published_lessons": 369,
+        "compared_against_same_day_reports": 24,
+        "compared_against_unpublished_candidates": 38,
+        "top_lexical_matches": [
+          {
+            "product": "FortiAnalyzer",
+            "subject": "Security Fabric ADOM as a cross-product log-correlation and reporting boundary",
+            "score": 0.10989010989010989
+          },
+          {
+            "product": "FortiManager",
+            "subject": "Cisco pxGrid connected-user enrichment with Device Type and Session State",
+            "score": 0.10810810810810811
+          },
+          {
+            "product": "FortiAnalyzer",
+            "subject": "OT View endpoint relationship graph and reusable custom topology views",
+            "score": 0.10126582278481013
+          }
+        ],
+        "manual_semantic_review": "ACCEPT: distinct per-ADOM source selection and precedence workflow; no historical report teaches these data-source controls."
+      }
+    },
+    {
+      "product": "FortiSwitch",
+      "lesson_subject": "FortiSwitch RadSec for AAA and CoA: per-port TLS/DTLS tunnels, certificate trust and RADIUS payload flow",
+      "primary_url": "https://docs.fortinet.com/document/fortiswitch/8.0.0/fortiswitchos-administration-guide/843067/using-radsec",
+      "scenario_community_url": null,
+      "supporting_urls": [
+        "https://docs.fortinet.com/document/fortiswitch/8.0.0/fortiswitchos-administration-guide/110300/port-security"
+      ],
+      "feature_mechanism_fingerprint": "FortiSwitchOS 7.6.4+ can carry RADIUS AAA and CoA over RadSec using TLS over TCP (RFC 6614) or DTLS over UDP (RFC 7360). A tunnel is per switch port; EAP sessions on the same port and same authentication server share the tunnel. TLS, DTLS and ordinary UDP RADIUS can coexist. The switch requires client/server PKI certificates, a trusted CA and a shared secret.",
+      "workflow_transaction_fingerprint": "FortiSwitch opens TLS/DTLS transport to RADIUS server -> certificate validation and RadSec tunnel establishment -> RADIUS Access-Request/Accept/Reject and accounting travel inside tunnel -> CoA/Disconnect messages return over supported RadSec path -> switch updates authorized port/session state.",
+      "failure_class": "TLS/DTLS handshake failure from trust/SAN/expiry or transport mismatch; shared-secret mismatch after transport succeeds; server does not support RadSec; CoA fails despite successful EAP authentication.",
+      "evidence_pattern": "Switch RadSec configuration and connection state; TLS/DTLS handshake and peer certificate; RADIUS server client logs; EAP Access-Request/Accept/Reject; accounting and CoA/Disconnect logs; per-port session behavior.",
+      "remediation_path": "Confirm supported RADIUS server; import trusted CA and switch client/server certificates; match shared secret (documented defaults differ by server); select TLS/TCP or DTLS/UDP consistently; test one port and separate transport handshake from RADIUS authorization and CoA verification.",
+      "question_fingerprint": "A switch establishes a RadSec tunnel but a supplicant receives Access-Reject; distinguish certificate/transport success from RADIUS policy failure and identify the next evidence point.",
+      "diagram_topology_layout_fingerprint": "FortiSwitch port with multiple EAP sessions -> one shared per-port RadSec tunnel (TLS/TCP or DTLS/UDP) -> RADIUS server; reverse CoA/accounting arrows; optional plain UDP RADIUS path shown separately.",
+      "closest_historical_match": "FortiAuthenticator RADIUS proxy transparency/Message-Authenticator and RADIUS accounting proxy; those alter or relay RADIUS semantics, whereas RadSec encrypts the transport channel and multiplexes sessions per port.",
+      "uniqueness_decision": "ACCEPT: transport-security and tunnel-sharing mechanism is distinct from prior RADIUS attribute/proxy lessons.",
+      "semantic_review": {
+        "compared_against_prior_published_lessons": 369,
+        "compared_against_same_day_reports": 24,
+        "compared_against_unpublished_candidates": 38,
+        "top_lexical_matches": [
+          {
+            "product": "FortiAuthenticator",
+            "subject": "FortiAuthenticator RADSec server certificate trust and encrypted RADIUS accounting",
+            "score": 0.19480519480519481
+          },
+          {
+            "product": "FortiNAC",
+            "subject": "802.1X EAP session correlation: interpreting “No EAP session matching state”",
+            "score": 0.15873015873015872
+          },
+          {
+            "product": "FortiNAC-F",
+            "subject": "EAP-TLS ECDSA P-384 client-certificate curve compatibility on NacOS",
+            "score": 0.14473684210526316
+          }
+        ],
+        "manual_semantic_review": "ACCEPT: transport-security and tunnel-sharing mechanism is distinct from prior RADIUS attribute/proxy lessons."
+      }
+    },
+    {
+      "product": "FortiAP/Wireless",
+      "lesson_subject": "FortiAP WPA3 Beacon Protection: beacon MIC construction, PMF dependency and radio-profile verification",
+      "primary_url": "https://docs.fortinet.com/document/fortiap/8.0.0/fortiwifi-and-fortiap-configuration-guide/463484",
+      "scenario_community_url": null,
+      "supporting_urls": [
+        "https://docs.fortinet.com/document/fortiap/8.0.0/fortiwifi-and-fortiap-configuration-guide/908404/configuring-security",
+        "https://docs.fortinet.com/document/fortiap/8.0.0/fortiwifi-and-fortiap-configuration-guide/140799/creating-a-fortiap-profile"
+      ],
+      "feature_mechanism_fingerprint": "Beacon Protection adds a Management MIC element to beacon frames and sets the Beacon Protection flag in Extended Capabilities. It is configured on WPA3 SSIDs, requires PMF, is disabled by default, and is supported on FortiAP Wi-Fi 6E and Wi-Fi 7 models running FAP 7.6.1 or later.",
+      "workflow_transaction_fingerprint": "Configure WPA3 VAP and PMF -> enable beacon-protection -> bind VAP to a radio in the model-specific WTP profile -> AP advertises beacon MIC and capability flag -> compatible clients validate beacon integrity during network discovery.",
+      "failure_class": "Unsupported AP model/firmware; VAP not WPA3 or PMF not enabled; beacon-protection left at default disabled; VAP object exists but is not assigned to the intended radio/profile.",
+      "evidence_pattern": "FortiGate VAP config; WTP profile radio VAP list; FortiAP vcfg output showing beacon_prot=enabled and pmf=required; over-the-air capture showing Management MIC tag 76 and Beacon Protection capability flag.",
+      "remediation_path": "Check model and FAP version; configure WPA3 and PMF; set beacon-protection enable; assign the VAP to the correct WTP profile radio; verify both AP runtime state and the transmitted beacon rather than relying on GUI configuration alone.",
+      "question_fingerprint": "A WPA3 SSID is visible but packet capture lacks a Management MIC element; identify the model/firmware, PMF, VAP setting and radio-profile dependencies.",
+      "diagram_topology_layout_fingerprint": "FortiGate WPA3 VAP/PMF/beacon-protection config -> WTP profile radio binding -> Wi-Fi 6E/7 FortiAP beacon -> Management MIC and capability flag -> client verification.",
+      "closest_historical_match": "802.11r Fast BSS Transition and Wi-Fi 7 MLO/6 GHz topics; these address roaming/link operation or channel access, not beacon-frame integrity protection.",
+      "uniqueness_decision": "ACCEPT: beacon integrity MIC mechanism is distinct from roaming, MLO, AFC and WIDS topics in the inventory.",
+      "semantic_review": {
+        "compared_against_prior_published_lessons": 369,
+        "compared_against_same_day_reports": 24,
+        "compared_against_unpublished_candidates": 38,
+        "top_lexical_matches": [
+          {
+            "product": "FortiAP/Wireless",
+            "subject": "Increasing supported VAPs from 8 to 16 per radio on eligible G/K-series FortiAPs",
+            "score": 0.10344827586206896
+          },
+          {
+            "product": "FortiAP/Wireless",
+            "subject": "Increasing supported VAPs from 8 to 16 per radio on eligible G/K-series FortiAPs",
+            "score": 0.09836065573770492
+          },
+          {
+            "product": "FortiAP/Wireless",
+            "subject": "Wi-Fi 7 Multi-Link Operation on FortiAP K-series, including local standalone operation",
+            "score": 0.0945945945945946
+          }
+        ],
+        "manual_semantic_review": "ACCEPT: beacon integrity MIC mechanism is distinct from roaming, MLO, AFC and WIDS topics in the inventory."
+      }
+    },
+    {
+      "product": "FortiNAC",
+      "lesson_subject": "FortiNAC link-up trap debounce and forwarding-table polling: Minimum Trap Period and Max Number of Trap Periods",
+      "primary_url": "https://docs.fortinet.com/document/fortinac/9.4.0/administration-guide/945771/network-device",
+      "scenario_community_url": null,
+      "supporting_urls": [
+        "https://docs.fortinet.com/document/fortinac/9.4.0/administration-guide/723904/learning-about-hosts-on-the-network"
+      ],
+      "feature_mechanism_fingerprint": "A switch linkUp trap schedules a delayed forwarding-table read. Minimum Trap Period (default 10 seconds) and Max Number of Trap Periods (default 4) define the wait window before reading the FDB; if the MAC is not yet present, FortiNAC requeues the switch and reads again after the period. A subsequent linkUp trap from the same switch resets the timer.",
+      "workflow_transaction_fingerprint": "Endpoint link rises -> switch emits linkUp trap -> FortiNAC trap handler queues switch -> timer/debounce period elapses -> SNMP FDB read -> MAC-to-port mapping updates host location; if MAC is absent, switch is requeued and the read repeats.",
+      "failure_class": "FDB read occurs before switch learns MAC; linkUp trap is missing/blocked; SNMP credentials or access fail; timer too short for slow switch convergence; operators misinterpret first empty FDB read as a failed host connection.",
+      "evidence_pattern": "FortiNAC Network Device settings; trap/event log for Port Link Up; switch SNMP trap receipt; switch MAC forwarding table at successive intervals; FortiNAC host record adapter/port/location update.",
+      "remediation_path": "Verify linkUp trap delivery and SNMP read access; calculate wait window from Minimum Trap Period and Max Number of Trap Periods; increase the wait for slow FDB convergence; account for timer reset when additional linkUp traps arrive; verify repeated FDB reads and host location.",
+      "question_fingerprint": "A host linkUp trap arrives but FortiNAC initially cannot map the MAC to a port; calculate the configured wait interval and explain why the switch is requeued instead of immediately declaring failure.",
+      "diagram_topology_layout_fingerprint": "Endpoint -> access switch -> linkUp trap -> FortiNAC queue/debounce timer -> SNMP FDB read -> MAC/port mapping -> host record; retry loop when MAC absent.",
+      "closest_historical_match": "FortiNAC-F recursive CDP/SNMP network-device discovery and IP-phone voice-VLAN MAC notifications; those expand topology or react to MAC notifications, whereas this is linkUp-triggered FDB-read scheduling and debounce.",
+      "uniqueness_decision": "ACCEPT: distinct event-to-poll timing/queue mechanism; no previous report covers the linkUp FDB polling window.",
+      "semantic_review": {
+        "compared_against_prior_published_lessons": 369,
+        "compared_against_same_day_reports": 24,
+        "compared_against_unpublished_candidates": 38,
+        "top_lexical_matches": [
+          {
+            "product": "FortiNAC",
+            "subject": "Secure/static port enforcement: physical-address filtering, switch MAC-table visibility, and disabled-host persistence",
+            "score": 0.07142857142857142
+          },
+          {
+            "product": "FortiPAM",
+            "subject": "Manual LDAP user import and explicit host association",
+            "score": 0.058823529411764705
+          },
+          {
+            "product": "FortiNAC-F",
+            "subject": "MDM Device Ownership to Host Role mapping and downstream NAC policy selection",
+            "score": 0.05813953488372093
+          }
+        ],
+        "manual_semantic_review": "ACCEPT: distinct event-to-poll timing/queue mechanism; no previous report covers the linkUp FDB polling window."
+      }
+    },
+    {
+      "product": "FortiNAC-F",
+      "lesson_subject": "FortiNAC-F Persistent Agent VLAN Switch Acknowledgment: remediation-exit consent, cancellation veto and event-to-alarm enforcement",
+      "primary_url": "https://docs.fortinet.com/document/fortinac-f/7.6.0/administration-guide/223660/properties",
+      "scenario_community_url": null,
+      "supporting_urls": [
+        "https://docs.fortinet.com/document/fortinac-f/7.6.5/release-notes/629218/whats-new-in-fortinac-f-7-6-5",
+        "https://docs.fortinet.com/document/fortinac-f/7.6.0/administration-guide/71143/events-and-alarms-list"
+      ],
+      "feature_mechanism_fingerprint": "Persistent Agent VLAN Switch User Acknowledgment in FortiNAC-F 7.6.5+ prompts only when the host is switching out of a remediation VLAN. With the 7.6.5 event-to-alarm mapping enabled and Persistent Agent F 7.6.2+, cancel or timeout can prevent the VLAN change; a User Canceled VLAN Switch event is generated.",
+      "workflow_transaction_fingerprint": "Host remains in remediation -> policy/scan state changes to production eligible -> Persistent Agent presents acknowledgment -> OK allows VLAN transition; cancel/timeout emits event -> event-to-alarm mapping holds host in remediation and can schedule a secondary task.",
+      "failure_class": "User cancellation/timeout is mistaken for RADIUS or switch enforcement failure; incompatible Persistent Agent version; event-to-alarm mapping absent; secondary task omitted so host remains in remediation until user accepts.",
+      "evidence_pattern": "Persistent Agent acknowledgment popup; host state/remediation status; Event Viewer entry for User Canceled VLAN Switch; Event-to-Alarm Mapping rule/action; switch port VLAN before and after acknowledgment.",
+      "remediation_path": "Use Persistent Agent F 7.6.2+; enable the acknowledgment property; configure the documented event-to-alarm mapping for the cancellation event; optionally add a delayed secondary task (for example, after 60 minutes) to mark Safe and switch to production; otherwise prompt user to accept.",
+      "question_fingerprint": "A compliant host remains in remediation after a user dismisses the VLAN prompt; explain why this is an intentional veto and identify the event/alarm or user action that releases it.",
+      "diagram_topology_layout_fingerprint": "Remediation host -> policy transition -> Persistent Agent acknowledgment gate -> accept branch to VLAN switch; cancel/timeout branch to event/alarm and remediation hold, with optional delayed safe task.",
+      "closest_historical_match": "Audit-only scans versus Forced Remediation Exceptions and access-policy enforcement; those decide whether remediation is enforced, whereas this is a user-consent gate on a remediation-exit VLAN transition.",
+      "uniqueness_decision": "ACCEPT: distinct user acknowledgment and event-to-alarm veto workflow; no historical lesson covers this behavior.",
+      "semantic_review": {
+        "compared_against_prior_published_lessons": 369,
+        "compared_against_same_day_reports": 24,
+        "compared_against_unpublished_candidates": 38,
+        "top_lexical_matches": [
+          {
+            "product": "FortiNAC-F",
+            "subject": "FortiNAC-F SSH key management for FortiGate integration: key algorithms, per-device binding and credential validation",
+            "score": 0.3148148148148148
+          },
+          {
+            "product": "FortiNAC-F",
+            "subject": "FortiNAC-F SSH key management for FortiGate integration: key algorithms, per-device binding and credential validation",
+            "score": 0.3148148148148148
+          },
+          {
+            "product": "FortiNAC",
+            "subject": "FortiNAC authentication-policy timers: production grace, offline authentication retention, and forced reauthentication",
+            "score": 0.12
+          }
+        ],
+        "manual_semantic_review": "ACCEPT: distinct user acknowledgment and event-to-alarm veto workflow; no historical lesson covers this behavior."
+      }
+    },
+    {
+      "product": "FortiAuthenticator",
+      "lesson_subject": "FortiAuthenticator Monthly Active Users: rolling 30-day successful-login population and license entitlement warning",
+      "primary_url": "https://docs.fortinet.com/document/fortiauthenticator/8.0.3/administration-guide/280281",
+      "scenario_community_url": null,
+      "supporting_urls": [
+        "https://docs.fortinet.com/document/fortiauthenticator/8.0.3/administration-guide"
+      ],
+      "feature_mechanism_fingerprint": "An active user is defined as a user with at least one successful login in the last 30 days. FortiAuthenticator exposes a new Active Users tab under Monitor > Authentication and a dashboard Monthly Active Users widget; if MAU exceeds user-license entitlement, the widget displays a red User license violation warning.",
+      "workflow_transaction_fingerprint": "Successful authentication records activity -> rolling 30-day user population is evaluated -> MAU count is compared with user-license entitlement -> dashboard warning and Active Users view expose current population.",
+      "failure_class": "Operators use provisioned account count or failed-login volume as a proxy for MAU; entitlement breach is missed until dashboard warning; inactive identities are confused with active users.",
+      "evidence_pattern": "Dashboard Monthly Active Users widget; Monitor > Authentication > Active Users list; last successful login evidence; licensed MAU entitlement; red User license violation status.",
+      "remediation_path": "Use the documented successful-login/30-day definition; inspect Active Users and last successful activity; compare count with entitlement; review stale identities and forecast user growth using the MAU metric rather than total directory objects.",
+      "question_fingerprint": "The directory contains more accounts than the license entitlement but only a smaller set has successfully authenticated in the last 30 days; determine which population drives the MAU warning.",
+      "diagram_topology_layout_fingerprint": "Authentication success events -> rolling 30-day activity window -> unique active-user population -> license entitlement comparison -> dashboard warning/Active Users list.",
+      "closest_historical_match": "Subscription VM license lifecycle and authentication shutdown after entitlement validation loss; those concern platform subscription/FDN validation, whereas MAU is a rolling user-activity count against a user-license entitlement.",
+      "uniqueness_decision": "ACCEPT: distinct user-activity metering and rolling-window entitlement mechanism.",
+      "semantic_review": {
+        "compared_against_prior_published_lessons": 369,
+        "compared_against_same_day_reports": 24,
+        "compared_against_unpublished_candidates": 38,
+        "top_lexical_matches": [
+          {
+            "product": "FortiAuthenticator",
+            "subject": "FortiAuthenticator 8.0 active-passive HA priority override: preemption versus minimize-failover election policy",
+            "score": 0.4090909090909091
+          },
+          {
+            "product": "FortiAuthenticator",
+            "subject": "Subscription VM license lifecycle: FDN entitlement refresh, 30-day validation loss and authentication shutdown",
+            "score": 0.08974358974358974
+          },
+          {
+            "product": "FortiNAC",
+            "subject": "FortiNAC 9.4 dashboard widgets as host-activity, logical-network and RADIUS evidence",
+            "score": 0.078125
+          }
+        ],
+        "manual_semantic_review": "ACCEPT: distinct user-activity metering and rolling-window entitlement mechanism."
+      }
+    },
+    {
+      "product": "FortiPAM",
+      "lesson_subject": "FortiPAM OCI HA SDN connector: cloud API orchestration of VNIC and secondary-IP failover",
+      "primary_url": "https://docs.fortinet.com/document/fortipam-public-cloud/1.9.0/oci-administration-guide/730122/configuring-an-oci-sdn-connector",
+      "scenario_community_url": null,
+      "supporting_urls": [
+        "https://docs.fortinet.com/document/fortipam-public-cloud/1.9.0/oci-administration-guide/535766/reviewing-the-network-topology",
+        "https://docs.fortinet.com/document/fortipam-public-cloud/1.9.0/oci-administration-guide/312646/configuring-active-passive-ha",
+        "https://docs.fortinet.com/document/fortipam-public-cloud/1.9.0/oci-administration-guide/507755/deploying-fortipam-vm-active-passive-ha-on-oci",
+        "https://docs.fortinet.com/document/fortipam-public-cloud/1.9.0/oci-administration-guide/180247/checking-the-ha-status-and-function"
+      ],
+      "feature_mechanism_fingerprint": "FortiPAM 1.9 OCI active-passive HA uses two instances in one availability domain, a dedicated port4 heartbeat/config-sync link, port1 as the Primary VNIC and HA Management Reservation Interface, and an OCI SDN connector that calls OCI APIs during failover to move secondary private IPs and paired public IPs on port2/port3 VNICs. The connector supports certificate-based signing or IAM-role authentication.",
+      "workflow_transaction_fingerprint": "Primary/secondary FortiPAM instances exchange unicast heartbeat and configuration -> HA election promotes passive -> active node uses port1 management path and OCI SDN connector -> OCI API reassigns data VNIC secondary private/public IPs -> protected services resume on promoted node.",
+      "failure_class": "HA peers synchronize but data-plane IPs do not move; wrong Primary VNIC/management reservation mapping; missing OCI IAM privileges; certificate fingerprint mismatch; connector disconnected; security-list egress blocks OCI API.",
+      "evidence_pattern": "HA synchronized state; port1/port2/port3/port4 mapping; `diagnose system sdn status`; `diagnose test application ocid 1`; OCI VNIC attachments and secondary private/public IP assignments; controlled failover and client reachability.",
+      "remediation_path": "Build four VNICs/subnets per instance; place Primary VNIC on management subnet with public IP and configure it as HA Management Reservation Interface; use port4 for heartbeat; configure certificate-based or least-privilege IAM-role SDN connector with HA enabled; verify connector/API diagnostics and test IP movement.",
+      "question_fingerprint": "HA status shows synchronized and the passive node becomes active, but clients cannot reconnect because the former active node's secondary IPs remain attached; identify the SDN connector, management interface and OCI API evidence to verify.",
+      "diagram_topology_layout_fingerprint": "FortiPAM-A/B each with port1 management, port2 external, port3 internal, port4 heartbeat; port4 heartbeat/config-sync link; port1 to OCI API/SDN connector; OCI VNIC/IP reassignment arrows from A to B.",
+      "closest_historical_match": "FortiPAM active-passive HA configuration replication and heartbeat topology; this lesson is limited to the OCI-specific cloud control-plane integration that reassigns VNIC secondary IPs/public IPs through API/IAM/certificate auth, not generic HA election or replication.",
+      "uniqueness_decision": "ACCEPT WITH NARROW SCOPE: focus exclusively on OCI SDN connector and cloud VNIC/IP movement; do not repeat generic FortiPAM HA replication/heartbeat mechanics already covered.",
+      "semantic_review": {
+        "compared_against_prior_published_lessons": 369,
+        "compared_against_same_day_reports": 24,
+        "compared_against_unpublished_candidates": 38,
+        "top_lexical_matches": [
+          {
+            "product": "FortiAuthenticator",
+            "subject": "FortiAuthenticator 8.0 active-passive HA priority override: preemption versus minimize-failover election policy",
+            "score": 0.125
+          },
+          {
+            "product": "FortiAuthenticator",
+            "subject": "Separate HA management and heartbeat interfaces",
+            "score": 0.11764705882352941
+          },
+          {
+            "product": "FortiAnalyzer",
+            "subject": "FortiAnalyzer Fabric Supervisor HA: active-passive supervisor, delayed member reconnection, and supervisor data synchronization",
+            "score": 0.11538461538461539
+          }
+        ],
+        "manual_semantic_review": "ACCEPT WITH NARROW SCOPE: focus exclusively on OCI SDN connector and cloud VNIC/IP movement; do not repeat generic FortiPAM HA replication/heartbeat mechanics already covered."
+      }
+    },
+    {
+      "product": "FortiSIEM",
+      "lesson_subject": "FortiSIEM User Alias in Risk Calculation: cross-account identity consolidation before incident-risk aggregation",
+      "primary_url": "https://docs.fortinet.com/document/fortisiem/7.5.1/user-guide/107206/whats-new-in-7-1-0",
+      "scenario_community_url": null,
+      "supporting_urls": [
+        "https://docs.fortinet.com/document/fortisiem/7.5.1/user-guide/107206"
+      ],
+      "feature_mechanism_fingerprint": "A CMDB primary user can be assigned aliases representing the same person across account namespaces such as Active Directory, AWS, Office 365 and email. FortiSIEM includes incidents in which those aliases appear when calculating that primary user's Total Risk.",
+      "workflow_transaction_fingerprint": "Identity strings appear in events/incidents -> analyst maps alternate account names to primary CMDB User under CMDB > User > Edit > Alias -> incident attribution recognizes aliases -> Total Risk aggregation includes incidents for primary and alias identities.",
+      "failure_class": "Alias not configured fragments a person's incidents across separate user records and understates consolidated risk; incorrect/colliding alias associates another person's incidents with the wrong primary user.",
+      "evidence_pattern": "CMDB User alias list; incident details showing user identity string; incidents linked to primary/alias accounts; Total Risk before and after controlled alias test; identity source provenance.",
+      "remediation_path": "Normalize identity strings across AD/cloud/email sources; assign only verified aliases to the correct primary CMDB user; test with controlled incidents for each alias; inspect resulting Total Risk and collision behavior; do not assume case normalization or duplicate resolution unless verified in the deployed release.",
+      "question_fingerprint": "One analyst appears as AD\\jdoe, AWS jane.doe and jane.doe@corp.example; determine how to consolidate incidents into one user-risk record and what to validate after adding aliases.",
+      "diagram_topology_layout_fingerprint": "AD/AWS/O365/email identity sources -> alias map on primary CMDB user -> incident attribution -> Total Risk aggregation -> analyst risk view.",
+      "closest_historical_match": "Device and User Risk Scoring factor lineage; that lesson explains risk inputs and prioritization, whereas this lesson teaches identity alias mapping that changes which incidents are included for one primary user.",
+      "uniqueness_decision": "ACCEPT: distinct cross-account identity alias resolution mechanism; score formula/factor lineage is explicitly out of scope.",
+      "semantic_review": {
+        "compared_against_prior_published_lessons": 369,
+        "compared_against_same_day_reports": 24,
+        "compared_against_unpublished_candidates": 38,
+        "top_lexical_matches": [
+          {
+            "product": "FortiSIEM",
+            "subject": "Live Windows Agent osquery execution from Incident Investigation",
+            "score": 0.26785714285714285
+          },
+          {
+            "product": "FortiSIEM",
+            "subject": "Device and User Risk Scoring: factor lineage and investigation prioritization",
+            "score": 0.08108108108108109
+          },
+          {
+            "product": "FortiPAM",
+            "subject": "Wildcard remote-user matching under Concurrent Logon licensing",
+            "score": 0.07352941176470588
+          }
+        ],
+        "manual_semantic_review": "ACCEPT: distinct cross-account identity alias resolution mechanism; score formula/factor lineage is explicitly out of scope."
+      }
+    },
+    {
+      "product": "FortiSASE",
+      "lesson_subject": "FortiSASE SPA multi-AS eBGP and MED-based hub selection: deterministic route comparison across autonomous systems",
+      "primary_url": "https://docs.fortinet.com/document/fortisase/26.1.107/feature-administration-guide/272833/bgp-med-setting",
+      "scenario_community_url": null,
+      "supporting_urls": [
+        "https://docs.fortinet.com/document/fortisase/26.1.107/feature-administration-guide/966156/supported-features-for-each-spa-bgp-routing-design",
+        "https://docs.fortinet.com/document/fortisase/26.1.107/feature-administration-guide/13465/new-features",
+        "https://docs.fortinet.com/document/fortisase/26.1.107/feature-administration-guide/391950/select-availability-features",
+        "https://docs.fortinet.com/document/fortisase/26.1.107/feature-release-notes/661728/whats-new"
+      ],
+      "feature_mechanism_fingerprint": "Secure Private Access supports iBGP/eBGP peering between FortiSASE Security PoPs and FortiGate SD-WAN/SPA hubs across multiple ASes. In multi-hub same-prefix selection, default BGP behavior can ignore MED across different ASes; always-compare-med forces comparison across ASes, while deterministic-med groups routes by neighboring AS before comparing. BGP MED settings are select-availability and not visible by default.",
+      "workflow_transaction_fingerprint": "SPA hub and FortiSASE PoP establish BGP peering per supported design -> hubs advertise overlapping prefixes with AS_PATH/MED -> FortiSASE applies BGP best-path rules -> enabled MED options alter cross-AS comparison and preferred hub selection -> remote-user traffic follows selected SPA hub.",
+      "failure_class": "Preferred hub not selected because MED is ignored across AS boundaries; BGP MED settings unavailable until FortiCare enables select-availability; wrong BGP-per-overlay versus BGP-on-loopback design chosen for required SPA features; licensing/SPA prerequisites absent.",
+      "evidence_pattern": "FortiSASE Network > BGP peer state; received prefix and AS_PATH/MED attributes; selected best path/hub; BGP MED Settings availability; SPA routing design feature matrix; FortiCare enablement record.",
+      "remediation_path": "Confirm SPA license and multi-AS design; choose BGP per-overlay or BGP-on-loopback based on the supported-feature matrix; request select-availability BGP MED settings from FortiCare; enable always-compare-med and/or deterministic-med; validate received attributes and selected path for duplicate prefixes.",
+      "question_fingerprint": "Two SPA hubs in different ASes advertise the same prefix, and the lower-MED hub is not selected; explain default cross-AS MED behavior and which FortiSASE options change comparison.",
+      "diagram_topology_layout_fingerprint": "FortiSASE Security PoP with eBGP/iBGP sessions to two SPA hubs in different ASes; same prefix with different MED values; BGP best-path comparison branch showing default versus always-compare-med/deterministic-med.",
+      "closest_historical_match": "FortiSASE SPA application monitoring and Secure SD-WAN BGP route-selection topics; those monitor application reachability or route preference within SD-WAN, whereas this is cross-AS MED comparison at the FortiSASE SPA PoP.",
+      "uniqueness_decision": "ACCEPT: new multi-AS SPA peering and cross-AS MED selection mechanism; no historical report covers this FortiSASE control-plane feature.",
+      "semantic_review": {
+        "compared_against_prior_published_lessons": 369,
+        "compared_against_same_day_reports": 24,
+        "compared_against_unpublished_candidates": 38,
+        "top_lexical_matches": [
+          {
+            "product": "FortiSASE",
+            "subject": "Endpoint-to-endpoint communication through Secure Private Access hubs",
+            "score": 0.2
+          },
+          {
+            "product": "FortiSASE",
+            "subject": "Agentless ZTNA: bookmark portal, proxy SSO and SPA-backed HTTPS private application access",
+            "score": 0.10843373493975904
+          },
+          {
+            "product": "FortiSASE",
+            "subject": "Split DNS and DNS redirection: domain-selective internal resolution through SPA with Public/Private access type",
+            "score": 0.0989010989010989
+          }
+        ],
+        "manual_semantic_review": "ACCEPT: new multi-AS SPA peering and cross-AS MED selection mechanism; no historical report covers this FortiSASE control-plane feature."
+      }
+    },
+    {
+      "product": "Secure SD-WAN",
+      "lesson_subject": "FortiOS SD-WAN configuration portability: interface-less member placeholders, reusable SLAs and per-device binding",
+      "primary_url": "https://docs.fortinet.com/document/fortigate/8.0.0/administration-guide/386667/sd-wan-configuration-portability",
+      "scenario_community_url": null,
+      "supporting_urls": [
+        "https://docs.fortinet.com/document/fortigate/8.0.0/administration-guide/386667/sd-wan-configuration-portability"
+      ],
+      "feature_mechanism_fingerprint": "SD-WAN member objects may be created without assigning physical/tunnel interfaces. These empty members remain disabled but can already be referenced by performance SLAs and SD-WAN rules; after the configuration is copied to a device with different interface names, local interfaces are assigned to the member objects to activate the design.",
+      "workflow_transaction_fingerprint": "Build template with interface-less member IDs -> reference members in health checks/SLAs and service rules -> export/copy `show system sdwan` config to another FortiGate -> map local interface names to existing member IDs -> members activate and rule/SLA references become operational.",
+      "failure_class": "Imported template contains members but no interface binding; members remain disabled; rule/SLA appears configured but no usable member egress exists; local interface names differ across models.",
+      "evidence_pattern": "`show system sdwan`; member interface field and enabled/disabled state; performance SLA member list; `diagnose sys sdwan health-check`; SD-WAN service status/counters after interface binding.",
+      "remediation_path": "Create member placeholders with stable IDs; build SLAs and rules against those IDs; copy configuration; bind each target device's actual interface to the corresponding member; verify member state, health-check participation and service selection.",
+      "question_fingerprint": "A copied SD-WAN template contains valid rules and SLAs but traffic never selects either member; identify the missing per-device interface binding and the member activation behavior.",
+      "diagram_topology_layout_fingerprint": "Reusable template with two empty SD-WAN members referenced by SLA and service rule -> copied to two different FortiGates -> each device maps its own WAN interface names to the same member IDs -> active underlay branches.",
+      "closest_historical_match": "SD-WAN Setup Wizard generation of zones/members/SLA/service rule and SD-WAN templates; this lesson is the separate interface-less member portability mechanism used to preserve references across devices with differing interface names.",
+      "uniqueness_decision": "ACCEPT: distinct configuration portability and late interface-binding workflow; no historical report teaches unbound SD-WAN member objects.",
+      "semantic_review": {
+        "compared_against_prior_published_lessons": 369,
+        "compared_against_same_day_reports": 24,
+        "compared_against_unpublished_candidates": 38,
+        "top_lexical_matches": [
+          {
+            "product": "Secure SD-WAN",
+            "subject": "SD-WAN zones as route interfaces: multi-zone IPv4/IPv6 static routes and service-rule preference",
+            "score": 0.11363636363636363
+          },
+          {
+            "product": "FortiAnalyzer",
+            "subject": "Residual SQL analytics records after device deletion and controlled cleanup",
+            "score": 0.0967741935483871
+          },
+          {
+            "product": "Secure SD-WAN",
+            "subject": "Zone service-SLA tie-break: configuration order versus FIB best match",
+            "score": 0.09333333333333334
+          }
+        ],
+        "manual_semantic_review": "ACCEPT: distinct configuration portability and late interface-binding workflow; no historical report teaches unbound SD-WAN member objects."
+      }
+    }
+  ],
+  "selection_audit": {
+    "all_12_products_present": true,
+    "manual_semantic_review_required": true,
+    "unpublished_and_same_day_candidate_exclusions_included": true,
+    "duplicate_decision": "No selected feature/workflow was judged substantially equivalent to a historical or same-day published/candidate fingerprint. The narrow OCI HA lesson is restricted to the OCI SDN connector and cloud VNIC/IP reassignment, not generic HA replication."
+  }
+}
