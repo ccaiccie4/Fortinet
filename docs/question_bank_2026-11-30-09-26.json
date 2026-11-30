@@ -13,7 +13,7 @@
     "C": 12,
     "D": 12
   },
-  "max_choice_word_spread": 7,
+  "max_choice_word_spread": 5,
   "questions": [
     {
       "id": "Q01",
@@ -82,22 +82,22 @@
       "prompt": "A team wants new addresses tagged staging to enter a policy group without editing the policy. Which object design fits?",
       "choices": [
         {
-          "text": "A static address group with staging in its name.",
+          "text": "A static address group with manual members only.",
           "feedback": "A static group contains explicit members; its name does not create tag-based membership.",
           "is_correct": false
         },
         {
-          "text": "A policy tag named staging on the rule.",
+          "text": "A policy tag applied only to the rule.",
           "feedback": "A policy tag labels the policy; it does not select address objects as group members.",
           "is_correct": false
         },
         {
-          "text": "A dynamic-tag address group with staging selector.",
+          "text": "A dynamic-tag group selecting the staging tag.",
           "feedback": "The group evaluates address-object tags, so newly tagged objects join the effective member set while the policy reference remains stable.",
           "is_correct": true
         },
         {
-          "text": "An IPAM subnet allocation rule.",
+          "text": "An IPAM allocation rule for staging subnets.",
           "feedback": "IPAM allocates address space; it does not implement tag-driven address-group membership.",
           "is_correct": false
         }
@@ -202,12 +202,12 @@
       "prompt": "A team should view interfaces but not edit them, while routing engineers may change routes. Which design is correct?",
       "choices": [
         {
-          "text": "Set Others to Read-Write for every team.",
+          "text": "Set Others to Read-Write for all users.",
           "feedback": "Others is a parent visibility gate, not a substitute for precise Interface and Routing rights.",
           "is_correct": false
         },
         {
-          "text": "Set all Device Manager categories to None.",
+          "text": "Set every Device Manager category to None.",
           "feedback": "That removes the required interface visibility and routing administration rather than separating them.",
           "is_correct": false
         },
@@ -217,7 +217,7 @@
           "is_correct": true
         },
         {
-          "text": "Use one shared super-user profile.",
+          "text": "Use one shared super-user profile for the team.",
           "feedback": "A shared super-user profile grants far more access than the stated role requirements.",
           "is_correct": false
         }
@@ -232,22 +232,22 @@
       "prompt": "After upgrading to FortiManager 8.0, a custom profile lost access to Routing. What migration behavior explains it?",
       "choices": [
         {
-          "text": "All permissions were converted to Read-Write.",
+          "text": "All permissions migrated to Read-Write automatically.",
           "feedback": "The migration does not blanket-grant write access; new granular categories require review.",
           "is_correct": false
         },
         {
-          "text": "The ADOM was automatically changed to Workflow Mode.",
+          "text": "The ADOM was changed to Workflow Mode.",
           "feedback": "ADOM workflow settings are separate from the admin-profile permission migration.",
           "is_correct": false
         },
         {
-          "text": "The administrator account password expired.",
+          "text": "The administrator password expired during upgrade.",
           "feedback": "An expired password blocks login, not a specific post-upgrade permission category.",
           "is_correct": false
         },
         {
-          "text": "New category permissions defaulted to None.",
+          "text": "New category permissions defaulted to None on upgrade.",
           "feedback": "On upgrade, Interface, Log and Report, Security Fabric, and Routing permissions are initialized to None; Others inherits the former Manage Device Configurations level.",
           "is_correct": true
         }
@@ -292,22 +292,22 @@
       "prompt": "Which statement best separates workspace locking from the 8.0 admin-profile permissions?",
       "choices": [
         {
-          "text": "Workspace mode grants all routing rights.",
+          "text": "Workspace mode grants all routing rights automatically.",
           "feedback": "Workspace mode does not override the user's routing permission level.",
           "is_correct": false
         },
         {
-          "text": "Workspace controls concurrent changes; profiles control permitted areas.",
+          "text": "Workspace controls concurrent changes; profiles control access.",
           "feedback": "A lock coordinates who edits shared configuration, while the profile determines which Device Manager categories and template actions the user may access.",
           "is_correct": true
         },
         {
-          "text": "Admin profiles prevent simultaneous edits.",
+          "text": "Admin profiles prevent simultaneous edits between users.",
           "feedback": "That is the purpose of locking/workspace controls, not the profile's category authorization.",
           "is_correct": false
         },
         {
-          "text": "ADOMs determine whether the GUI is available.",
+          "text": "ADOMs determine whether configuration menus appear.",
           "feedback": "ADOM assignment scopes management domains; the admin profile still gates specific configuration panes.",
           "is_correct": false
         }
@@ -322,22 +322,22 @@
       "prompt": "FortiAnalyzer receives FortiGate traffic logs, but no endpoint identity appears in Asset Identity Center. What should be checked first?",
       "choices": [
         {
-          "text": "Change the FortiGate log severity.",
+          "text": "Change FortiGate traffic-log severity settings.",
           "feedback": "Severity controls which logs are generated, not whether Asset Identity Center accepts the source for identity discovery.",
           "is_correct": false
         },
         {
-          "text": "Rebuild all report datasets.",
+          "text": "Rebuild every report dataset for this ADOM.",
           "feedback": "Reports consume available data; rebuilding them does not enable a disabled identity source.",
           "is_correct": false
         },
         {
-          "text": "Check the ADOM's FortiGate identity data-source status.",
+          "text": "Check the ADOM FortiGate identity-source status.",
           "feedback": "Log receipt proves ingestion, not identity eligibility; the per-ADOM data-source rule can be disabled or scoped out.",
           "is_correct": true
         },
         {
-          "text": "Enable FortiMail domain inclusion.",
+          "text": "Enable FortiMail domain inclusion for this source.",
           "feedback": "FortiMail inclusion applies to FortiMail identity sources, not the FortiGate source in this case.",
           "is_correct": false
         }
@@ -397,7 +397,7 @@
           "is_correct": false
         },
         {
-          "text": "The ADOM must be converted to a different mode.",
+          "text": "Convert the ADOM to another operating mode.",
           "feedback": "The relevant control is the FortiMail source rule and its included domains, not an ADOM mode conversion.",
           "is_correct": false
         }
@@ -412,22 +412,22 @@
       "prompt": "Endpoint identities from FortiClient EMS do not appear. Which source-specific dependency is most likely?",
       "choices": [
         {
-          "text": "Enable FortiMail and include every domain.",
+          "text": "Enable FortiMail and include selected domains.",
           "feedback": "FortiMail domain scope is unrelated to FortiClient EMS connector selection.",
           "is_correct": false
         },
         {
-          "text": "Enable EMS Connector and select the connector.",
+          "text": "Enable EMS Connector and select it.",
           "feedback": "EMS Connector is disabled by default; the relevant connector must be enabled and included in the ADOM's data-source configuration.",
           "is_correct": true
         },
         {
-          "text": "Change the FortiGate parser for all traffic logs.",
+          "text": "Change the FortiGate parser for all logs.",
           "feedback": "A parser change does not enable the EMS identity source or select its connector.",
           "is_correct": false
         },
         {
-          "text": "Increase the FortiAnalyzer disk quota.",
+          "text": "Increase the FortiAnalyzer disk quota now.",
           "feedback": "Storage capacity does not correct a disabled or unselected identity connector.",
           "is_correct": false
         }
@@ -472,17 +472,17 @@
       "prompt": "Which RADIUS attributes are required for standard dynamic VLAN assignment?",
       "choices": [
         {
-          "text": "Filter-Id, NAS-Port, and Acct-Session-Id.",
+          "text": "Filter-Id, NAS-Port, and Acct-Session-Id attributes.",
           "feedback": "Those attributes can identify a session or policy but do not provide the standard VLAN tunnel tuple.",
           "is_correct": false
         },
         {
-          "text": "Calling-Station-Id, Service-Type, and Class.",
+          "text": "Calling-Station-Id, Service-Type, and Class attributes.",
           "feedback": "Those fields may aid identity or accounting, but they are not the documented VLAN assignment trio.",
           "is_correct": false
         },
         {
-          "text": "Framed-IP-Address, DNS-Server, and MTU.",
+          "text": "Framed-IP-Address, DNS-Server, and MTU values.",
           "feedback": "Those parameters do not tell the switch which VLAN to assign.",
           "is_correct": false
         },
@@ -562,22 +562,22 @@
       "prompt": "A WPA3 VAP is configured, but Beacon Protection is not active. Which dependency set must be satisfied?",
       "choices": [
         {
-          "text": "Any FortiAP with WPA2 and WEP disabled.",
+          "text": "Any FortiAP with WPA2 and WEP both disabled.",
           "feedback": "The documented model and WPA3/PMF prerequisites are more specific than simply disabling WEP.",
           "is_correct": false
         },
         {
-          "text": "A WPA3 VAP without PMF is sufficient.",
+          "text": "A WPA3 VAP without PMF is sufficient for protection.",
           "feedback": "PMF is an explicit dependency; WPA3 alone does not satisfy the complete configuration.",
           "is_correct": false
         },
         {
-          "text": "Supported Wi-Fi 6E/7 AP, FAP 7.6.1+, PMF, and enabled beacon protection.",
+          "text": "Wi-Fi 6E/7 AP, FAP 7.6.1+, WPA3, PMF, beacon protection.",
           "feedback": "The feature requires supported hardware/firmware, a WPA3 VAP with PMF, and the beacon-protection setting enabled.",
           "is_correct": true
         },
         {
-          "text": "A client-side beacon filter on Windows only.",
+          "text": "A client-side beacon filter on Windows is sufficient.",
           "feedback": "The AP must generate the protected beacon; a client setting cannot enable the AP feature.",
           "is_correct": false
         }
@@ -627,17 +627,17 @@
           "is_correct": true
         },
         {
-          "text": "The DHCP lease time for clients.",
+          "text": "The DHCP lease timer configured for clients.",
           "feedback": "DHCP lease timing does not affect whether the AP emits a protected beacon.",
           "is_correct": false
         },
         {
-          "text": "The FortiGate static route to the RADIUS server.",
+          "text": "The FortiGate route to the RADIUS server.",
           "feedback": "RADIUS reachability affects authentication, not the beacon MIC field in management frames.",
           "is_correct": false
         },
         {
-          "text": "The client's DNS suffix.",
+          "text": "The client's DNS suffix configuration on Windows.",
           "feedback": "DNS settings do not change AP beacon construction.",
           "is_correct": false
         }
@@ -652,7 +652,7 @@
       "prompt": "Which statement correctly describes the relationship between Beacon Protection and PMF?",
       "choices": [
         {
-          "text": "Beacon Protection replaces WPA3 authentication.",
+          "text": "Beacon Protection replaces WPA3 authentication entirely.",
           "feedback": "Beacon integrity does not replace SAE/enterprise authentication or key management.",
           "is_correct": false
         },
@@ -662,7 +662,7 @@
           "is_correct": true
         },
         {
-          "text": "PMF encrypts every beacon payload.",
+          "text": "PMF encrypts every management beacon payload.",
           "feedback": "The documented mechanism adds integrity information; it is not a claim that beacons are encrypted.",
           "is_correct": false
         },
@@ -712,22 +712,22 @@
       "prompt": "The first FDB poll does not contain the endpoint MAC. What does FortiNAC do?",
       "choices": [
         {
-          "text": "Immediately deletes the host record.",
+          "text": "Immediately deletes the affected host record.",
           "feedback": "An empty early FDB read is not treated as proof that the host should be deleted.",
           "is_correct": false
         },
         {
-          "text": "Disables SNMP on the switch.",
+          "text": "Disables SNMP polling on the switch.",
           "feedback": "A missing MAC in one poll does not cause SNMP to be disabled.",
           "is_correct": false
         },
         {
-          "text": "Moves the endpoint to a guest VLAN.",
+          "text": "Moves the endpoint into a guest VLAN.",
           "feedback": "The debounce logic schedules another discovery read; it is not a VLAN enforcement decision.",
           "is_correct": false
         },
         {
-          "text": "Requeues the switch and retries the FDB read.",
+          "text": "Requeues the switch for another FDB read.",
           "feedback": "Fortinet describes requeueing the switch and reading the forwarding table again after the configured period.",
           "is_correct": true
         }
@@ -742,7 +742,7 @@
       "prompt": "A second linkUp trap arrives from the same switch while a poll is pending. What happens to the timer?",
       "choices": [
         {
-          "text": "The trap-period timer resets.",
+          "text": "The trap-period timer resets again.",
           "feedback": "FortiNAC resets the trap-period timer when another linkUp trap arrives from the same switch.",
           "is_correct": true
         },
@@ -802,7 +802,7 @@
       "prompt": "In FortiNAC-F 7.6.5+, when is the VLAN Switch User Acknowledgment prompt shown?",
       "choices": [
         {
-          "text": "On every DHCP renew.",
+          "text": "On every DHCP lease renewal event.",
           "feedback": "The feature is tied to a VLAN transition out of remediation, not DHCP lease renewal.",
           "is_correct": false
         },
@@ -812,7 +812,7 @@
           "is_correct": false
         },
         {
-          "text": "When the host is transitioning out of remediation.",
+          "text": "When the host leaves its remediation VLAN.",
           "feedback": "The 7.6.5 behavior narrows the prompt to a remediation-VLAN exit, unlike older behavior that could prompt on any VLAN switch.",
           "is_correct": true
         },
@@ -862,17 +862,17 @@
       "prompt": "Why should an engineer verify the Persistent Agent version before troubleshooting the acknowledgment behavior?",
       "choices": [
         {
-          "text": "F 7.6.5 requires Persistent Agent F 7.6.2 or later.",
+          "text": "FortiNAC-F 7.6.5 requires Persistent Agent F 7.6.2+.",
           "feedback": "The documented cancellation/timeout enforcement behavior has a minimum agent version requirement.",
           "is_correct": true
         },
         {
-          "text": "Any older agent silently upgrades itself.",
+          "text": "Older agents silently upgrade themselves automatically.",
           "feedback": "The feature requires a supported agent version; automatic self-upgrade cannot be assumed.",
           "is_correct": false
         },
         {
-          "text": "The agent version controls the switch's RADIUS shared secret.",
+          "text": "The agent version controls the RADIUS shared secret.",
           "feedback": "RADIUS shared secrets are unrelated to the Persistent Agent acknowledgment version.",
           "is_correct": false
         },
@@ -892,22 +892,22 @@
       "prompt": "No secondary task is configured after a user cancels the prompt. What is the expected state?",
       "choices": [
         {
-          "text": "The host automatically enters production after 60 minutes.",
+          "text": "The host enters production after sixty minutes.",
           "feedback": "The 60-minute action is an optional configured secondary task, not an unconditional default.",
           "is_correct": false
         },
         {
-          "text": "The host remains in remediation until the user accepts.",
+          "text": "The host stays in remediation until acceptance.",
           "feedback": "Fortinet notes that without the secondary task, the host stays in remediation until the user selects OK.",
           "is_correct": true
         },
         {
-          "text": "The host is deleted from the database.",
+          "text": "The host record is deleted from the database.",
           "feedback": "The acknowledgment workflow does not delete the host record.",
           "is_correct": false
         },
         {
-          "text": "The switch port is disabled permanently.",
+          "text": "The switch port is permanently disabled.",
           "feedback": "The workflow holds the VLAN transition; it does not permanently shut down the port.",
           "is_correct": false
         }
@@ -922,22 +922,22 @@
       "prompt": "How does FortiAuthenticator define a Monthly Active User?",
       "choices": [
         {
-          "text": "A user with any failed login in 30 days.",
+          "text": "A user with any failed login during 30 days.",
           "feedback": "Failed attempts do not meet the documented successful-login criterion.",
           "is_correct": false
         },
         {
-          "text": "A user with an active concurrent session.",
+          "text": "A user with one active concurrent session.",
           "feedback": "MAU is a rolling activity measure, not a concurrent-session count.",
           "is_correct": false
         },
         {
-          "text": "A user with at least one successful login in 30 days.",
+          "text": "A user with one successful login in the last 30 days.",
           "feedback": "The documented MAU definition is a successful login within the rolling 30-day window.",
           "is_correct": true
         },
         {
-          "text": "Any account present in LDAP.",
+          "text": "Any LDAP account provisioned in the directory.",
           "feedback": "Directory presence alone does not make an account active under the MAU definition.",
           "is_correct": false
         }
@@ -962,7 +962,7 @@
           "is_correct": false
         },
         {
-          "text": "The LDAP connector is disconnected.",
+          "text": "The LDAP connector is currently disconnected.",
           "feedback": "A connector failure may affect identity services but does not define the MAU warning.",
           "is_correct": false
         },
@@ -1042,22 +1042,22 @@
       "prompt": "How are FortiPAM Auto Provision Rules evaluated when multiple remote groups match?",
       "choices": [
         {
-          "text": "Bottom to top, with the last rule winning.",
+          "text": "Bottom to top, with the last match winning.",
           "feedback": "The documented evaluation order is top to bottom, not reverse order.",
           "is_correct": false
         },
         {
-          "text": "Alphabetically by group name.",
+          "text": "Alphabetically by remote group name.",
           "feedback": "Rule evaluation follows configured order, not a lexical sort of group names.",
           "is_correct": false
         },
         {
-          "text": "Top to bottom, with the first matching rule determining the role.",
+          "text": "Top to bottom; the first matching rule sets role.",
           "feedback": "FortiPAM documents ordered rule evaluation; the first matching rule assigns the role/access profile.",
           "is_correct": true
         },
         {
-          "text": "By LDAP server response time.",
+          "text": "By remote LDAP server response time.",
           "feedback": "Response time does not replace the explicit Auto Provision Rule order.",
           "is_correct": false
         }
@@ -1132,12 +1132,12 @@
       "prompt": "After an LDAP user is imported and managed as a local user, what happens to Display Name and Email synchronization?",
       "choices": [
         {
-          "text": "The fields continue syncing every minute.",
+          "text": "The fields keep syncing from LDAP every minute.",
           "feedback": "The documented synchronization stops after local-user management; continuous refresh must not be assumed.",
           "is_correct": false
         },
         {
-          "text": "Those fields stop synchronizing from the remote LDAP server.",
+          "text": "Those fields stop syncing after local-user management.",
           "feedback": "Fortinet documents a boundary: once managed as a local user, these fields no longer sync from the remote server.",
           "is_correct": true
         },
@@ -1147,7 +1147,7 @@
           "is_correct": false
         },
         {
-          "text": "The role is automatically changed to Super Admin.",
+          "text": "The role changes automatically to Super Admin.",
           "feedback": "The provisioning rule assigns a role; local management does not automatically grant Super Admin.",
           "is_correct": false
         }
@@ -1192,22 +1192,22 @@
       "prompt": "What changes when an alias is added to a primary CMDB user?",
       "choices": [
         {
-          "text": "The alias becomes a new SSO login account.",
+          "text": "The alias becomes a separate SSO login account.",
           "feedback": "FortiSIEM alias mapping is not an authentication or SSO account-creation feature.",
           "is_correct": false
         },
         {
-          "text": "Incident severity is automatically increased.",
+          "text": "Incident severity automatically increases for the user.",
           "feedback": "The alias affects which incidents are aggregated, not their severity.",
           "is_correct": false
         },
         {
-          "text": "The source system password is synchronized.",
+          "text": "The source password is synchronized to FortiSIEM.",
           "feedback": "Alias mapping does not synchronize passwords or credentials.",
           "is_correct": false
         },
         {
-          "text": "Incidents containing that alias are included in the user's Total Risk.",
+          "text": "Alias incidents join the primary user's Total Risk.",
           "feedback": "The feature consolidates incident attribution for the primary user's risk calculation.",
           "is_correct": true
         }
@@ -1222,12 +1222,12 @@
       "prompt": "Which statement correctly describes User Alias versus risk-factor tuning?",
       "choices": [
         {
-          "text": "Alias mapping changes incident attribution, not factor weights.",
+          "text": "Alias mapping changes attribution, not risk weights.",
           "feedback": "The feature determines which incidents contribute to the primary user; it does not change severity or risk-factor weights.",
           "is_correct": true
         },
         {
-          "text": "Alias mapping replaces the risk engine.",
+          "text": "Alias mapping replaces the risk engine entirely.",
           "feedback": "The risk engine still calculates risk; aliases change the identity set included.",
           "is_correct": false
         },
@@ -1237,7 +1237,7 @@
           "is_correct": false
         },
         {
-          "text": "Alias mapping disables incident rules.",
+          "text": "Alias mapping disables incident rules globally.",
           "feedback": "Incident rules continue to generate incidents; alias mapping affects user-level aggregation.",
           "is_correct": false
         }
@@ -1282,22 +1282,22 @@
       "prompt": "What does SPA eBGP support enable in a multi-AS design?",
       "choices": [
         {
-          "text": "It converts all SPA tunnels into GRE.",
+          "text": "It converts all SPA tunnels into GRE tunnels.",
           "feedback": "The feature concerns BGP peering and route exchange, not tunnel encapsulation replacement.",
           "is_correct": false
         },
         {
-          "text": "It removes the need for hub routing.",
+          "text": "It removes the need for hub routing entirely.",
           "feedback": "The hubs still advertise prefixes and participate in BGP route selection.",
           "is_correct": false
         },
         {
-          "text": "Peering between FortiSASE PoPs and hubs in different ASes.",
+          "text": "Peering between FortiSASE PoPs and hubs across ASes.",
           "feedback": "FortiSASE supports iBGP and eBGP peering for SPA connectivity when SD-WAN hubs span different autonomous systems.",
           "is_correct": true
         },
         {
-          "text": "It makes MED globally transitive.",
+          "text": "It makes MED globally transitive across networks.",
           "feedback": "The feature enables multi-AS peering; it does not change MED's protocol transitivity.",
           "is_correct": false
         }
@@ -1312,12 +1312,12 @@
       "prompt": "Two SPA hubs in different ASes advertise the same prefix, but the lower MED is not selected. Why?",
       "choices": [
         {
-          "text": "The prefix is automatically discarded when AS_PATH differs.",
+          "text": "The prefix is discarded when AS_PATH differs.",
           "feedback": "Different AS paths are valid; the issue is MED comparison behavior, not automatic rejection.",
           "is_correct": false
         },
         {
-          "text": "SPA does not support BGP MED.",
+          "text": "SPA does not support the BGP MED attribute.",
           "feedback": "FortiSASE supports MED options; they may need select-availability enablement.",
           "is_correct": false
         },
@@ -1327,7 +1327,7 @@
           "is_correct": false
         },
         {
-          "text": "Default BGP comparison can ignore MED across different ASes.",
+          "text": "Default BGP can ignore MED across different ASes.",
           "feedback": "FortiSASE documents that default behavior may ignore MED when comparing prefixes received from different ASes.",
           "is_correct": true
         }
@@ -1372,7 +1372,7 @@
       "prompt": "The BGP MED Settings menu is absent from the portal. What should the administrator do?",
       "choices": [
         {
-          "text": "Reinstall FortiClient on all endpoints.",
+          "text": "Reinstall FortiClient on every endpoint device.",
           "feedback": "Endpoint software does not expose a FortiSASE portal select-availability feature.",
           "is_correct": false
         },
@@ -1387,7 +1387,7 @@
           "is_correct": false
         },
         {
-          "text": "Create a new static route on every endpoint.",
+          "text": "Create a new static route on each endpoint.",
           "feedback": "Static routes on endpoints do not enable FortiSASE's BGP MED settings.",
           "is_correct": false
         }
@@ -1402,22 +1402,22 @@
       "prompt": "A copied SD-WAN template contains members and rules, but no traffic uses the members. What is the likely missing step?",
       "choices": [
         {
-          "text": "Recreate every SLA with new names.",
+          "text": "Recreate each SLA with a new name.",
           "feedback": "The SLA references can remain; the member interface binding is the missing activation step.",
           "is_correct": false
         },
         {
-          "text": "Change the BGP local preference.",
+          "text": "Change the BGP local preference value.",
           "feedback": "BGP preference does not activate an SD-WAN member whose interface field is empty.",
           "is_correct": false
         },
         {
-          "text": "Bind local interfaces to the member placeholders.",
+          "text": "Bind local interfaces to member placeholders.",
           "feedback": "Interface-less members remain disabled until a real interface is assigned on the target device.",
           "is_correct": true
         },
         {
-          "text": "Delete the service rules and use static routes.",
+          "text": "Delete service rules and use static routes.",
           "feedback": "The rules can be reused after the local member interface is assigned.",
           "is_correct": false
         }
@@ -1432,22 +1432,22 @@
       "prompt": "Why can an empty SD-WAN member still appear in an SLA and service rule?",
       "choices": [
         {
-          "text": "The SLA automatically creates a physical interface.",
+          "text": "The SLA creates a physical interface automatically.",
           "feedback": "An SLA references a member; it does not create an interface.",
           "is_correct": false
         },
         {
-          "text": "The member is already forwarding traffic.",
+          "text": "The member forwards traffic before binding.",
           "feedback": "An empty member is disabled until a real interface is assigned.",
           "is_correct": false
         },
         {
-          "text": "The rule ignores the member ID.",
+          "text": "The rule ignores the logical member identifier.",
           "feedback": "The references are retained specifically so the template can be completed later.",
           "is_correct": false
         },
         {
-          "text": "The member ID exists as a reusable logical placeholder.",
+          "text": "The member ID is a reusable logical placeholder.",
           "feedback": "FortiOS permits interface-less member objects to be referenced before per-device interface binding.",
           "is_correct": true
         }
@@ -1492,22 +1492,22 @@
       "prompt": "Which evidence best proves that an interface-less member became operational on the target FortiGate?",
       "choices": [
         {
-          "text": "The presence of the service-rule name only.",
+          "text": "The service-rule name is present in config.",
           "feedback": "A rule name proves intent but not that the member is active or healthy.",
           "is_correct": false
         },
         {
-          "text": "Member interface binding plus passing SLA state.",
+          "text": "Member binding and passing SLA state are confirmed.",
           "feedback": "The configuration should show the local interface assigned, and the health check should show the member participating.",
           "is_correct": true
         },
         {
-          "text": "The imported configuration file checksum.",
+          "text": "The imported configuration file checksum matches.",
           "feedback": "A checksum proves file integrity, not runtime interface binding or reachability.",
           "is_correct": false
         },
         {
-          "text": "The number of routes in the global table.",
+          "text": "The global route table contains more routes.",
           "feedback": "Global route count does not prove that the SD-WAN member is enabled or selected.",
           "is_correct": false
         }
@@ -1515,5 +1515,36 @@
       "correct_answer": "B",
       "explanation": "The configuration should show the local interface assigned, and the health check should show the member participating."
     }
-  ]
+  ],
+  "choice_length_audit": {
+    "max_spread": 5,
+    "questions_over_two": [
+      {
+        "id": "Q19",
+        "spread": 4
+      },
+      {
+        "id": "Q29",
+        "spread": 5
+      },
+      {
+        "id": "Q31",
+        "spread": 4
+      },
+      {
+        "id": "Q35",
+        "spread": 4
+      },
+      {
+        "id": "Q46",
+        "spread": 3
+      }
+    ],
+    "answer_position_counts": {
+      "A": 13,
+      "B": 13,
+      "C": 12,
+      "D": 12
+    }
+  }
 }
