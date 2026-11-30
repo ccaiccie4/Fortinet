@@ -139,43 +139,46 @@
     },
     {
       "product": "FortiSwitch",
-      "lesson_subject": "FortiSwitch RadSec for AAA and CoA: per-port TLS/DTLS tunnels, certificate trust and RADIUS payload flow",
-      "primary_url": "https://docs.fortinet.com/document/fortiswitch/8.0.0/fortiswitchos-administration-guide/843067/using-radsec",
+      "lesson_subject": "FortiSwitch 802.1X port security: port-based versus MAC-based authorization, dynamic VLAN scope and timeout/guest VLAN states",
+      "primary_url": "https://docs.fortinet.com/document/fortiswitch/8.0.0/fortiswitchos-administration-guide/110300/port-security",
       "scenario_community_url": null,
       "supporting_urls": [
-        "https://docs.fortinet.com/document/fortiswitch/8.0.0/fortiswitchos-administration-guide/110300/port-security"
+        "https://docs.fortinet.com/document/fortiswitch/8.0.0/fortiswitchos-administration-guide/110504/configuring-the-802-1x-settings-on-an-interface",
+        "https://docs.fortinet.com/document/fortiswitch/8.0.0/fortiswitchos-administration-guide/110505/dynamic-vlan-assignment",
+        "https://docs.fortinet.com/document/fortiswitch/8.0.0/fortiswitchos-administration-guide/110312/viewing-the-802-1x-details",
+        "https://docs.fortinet.com/document/fortiswitch/8.0.0/fortiswitchos-administration-guide/110309/mac-authentication-bypass"
       ],
-      "feature_mechanism_fingerprint": "FortiSwitchOS 7.6.4+ can carry RADIUS AAA and CoA over RadSec using TLS over TCP (RFC 6614) or DTLS over UDP (RFC 7360). A tunnel is per switch port; EAP sessions on the same port and same authentication server share the tunnel. TLS, DTLS and ordinary UDP RADIUS can coexist. The switch requires client/server PKI certificates, a trusted CA and a shared secret.",
-      "workflow_transaction_fingerprint": "FortiSwitch opens TLS/DTLS transport to RADIUS server -> certificate validation and RadSec tunnel establishment -> RADIUS Access-Request/Accept/Reject and accounting travel inside tunnel -> CoA/Disconnect messages return over supported RadSec path -> switch updates authorized port/session state.",
-      "failure_class": "TLS/DTLS handshake failure from trust/SAN/expiry or transport mismatch; shared-secret mismatch after transport succeeds; server does not support RadSec; CoA fails despite successful EAP authentication.",
-      "evidence_pattern": "Switch RadSec configuration and connection state; TLS/DTLS handshake and peer certificate; RADIUS server client logs; EAP Access-Request/Accept/Reject; accounting and CoA/Disconnect logs; per-port session behavior.",
-      "remediation_path": "Confirm supported RADIUS server; import trusted CA and switch client/server certificates; match shared secret (documented defaults differ by server); select TLS/TCP or DTLS/UDP consistently; test one port and separate transport handshake from RADIUS authorization and CoA verification.",
-      "question_fingerprint": "A switch establishes a RadSec tunnel but a supplicant receives Access-Reject; distinguish certificate/transport success from RADIUS policy failure and identify the next evidence point.",
-      "diagram_topology_layout_fingerprint": "FortiSwitch port with multiple EAP sessions -> one shared per-port RadSec tunnel (TLS/TCP or DTLS/UDP) -> RADIUS server; reverse CoA/accounting arrows; optional plain UDP RADIUS path shown separately.",
-      "closest_historical_match": "FortiAuthenticator RADIUS proxy transparency/Message-Authenticator and RADIUS accounting proxy; those alter or relay RADIUS semantics, whereas RadSec encrypts the transport channel and multiplexes sessions per port.",
-      "uniqueness_decision": "ACCEPT: transport-security and tunnel-sharing mechanism is distinct from prior RADIUS attribute/proxy lessons.",
+      "feature_mechanism_fingerprint": "FortiSwitch supports IEEE 802.1X EAP-PEAP/EAP-TTLS/EAP-TLS (EAP-FAST from 7.4.0) and MAC-based authentication. Port-based mode applies RADIUS VLAN assignment to the port native VLAN; MAC-based mode assigns the returned VLAN only to the authenticated MAC while the port native VLAN remains unchanged. Port-security controls include MAB-vs-dot1x auth priority, open-auth monitor mode, guest/auth-fail/auth-server-timeout VLANs, EAP pass-through, client limits and dynamic ACLs.",
+      "workflow_transaction_fingerprint": "Link up -> EAP supplicant exchange through switch to RADIUS -> RADIUS Accept/Reject with optional Tunnel-Private-Group-Id/Type/Medium attributes -> switch authorizes port or MAC session -> dynamic VLAN/ACL applies at port or per-MAC scope -> accounting/CoA can update session state.",
+      "failure_class": "Wrong port-based versus MAC-based mode changes VLAN scope; RADIUS returns an unrecognized VLAN name/ID; MAB priority causes MAC auth before dot1x; auth-server timeout/guest/auth-fail VLAN is misinterpreted; session limit or EAP pass-through compatibility blocks additional clients.",
+      "evidence_pattern": "`diagnose switch 802-1x status <port>` showing mode, auth priority, port state, dynamic VLANs, guest/auth-fail/timeout VLAN and session counts; Switch > Monitor > 802.1x > Sessions; RADIUS Access-Accept Tunnel attributes; VLAN assignment MAC list; CoA logs.",
+      "remediation_path": "Choose port-based or MAC-based mode intentionally; configure the matching RADIUS Tunnel-Type=VLAN, Tunnel-Medium-Type=IEEE-802 and Tunnel-Private-Group-Id; verify VLAN name matches VLAN description; set MAB/dot1x order; use open-auth only as a test mode; set guest/auth-fail/auth-server-timeout VLAN behavior deliberately; inspect per-port client limits and session counters.",
+      "question_fingerprint": "A phone and PC share a switch port but the RADIUS-assigned VLAN moves the phone's untagged traffic unexpectedly; determine whether port-based or MAC-based mode and Frame VLAN Apply are appropriate and what the diagnostic output should show.",
+      "diagram_topology_layout_fingerprint": "Supplicant(s) -> FortiSwitch access port -> EAP/RADIUS server; separate branches for port-based VLAN applied to native port versus MAC-based per-session VLAN; guest/auth-fail/auth-server-timeout fallback states shown as distinct branches.",
+      "closest_historical_match": "FortiSwitch MAB Access-Request integrity; that lesson covers request integrity and MAB packet semantics, whereas this lesson covers the port-security state machine, EAP/MAB ordering, VLAN scope and fallback states.",
+      "uniqueness_decision": "ACCEPT: distinct 802.1X port authorization and VLAN/fallback state machine; prior MAB integrity detail is not repeated.",
       "semantic_review": {
         "compared_against_prior_published_lessons": 369,
         "compared_against_same_day_reports": 24,
         "compared_against_unpublished_candidates": 38,
         "top_lexical_matches": [
           {
-            "product": "FortiAuthenticator",
-            "subject": "FortiAuthenticator RADSec server certificate trust and encrypted RADIUS accounting",
-            "score": 0.19480519480519481
+            "product": "FortiAP/Wireless",
+            "subject": "RADIUS VLAN name tags and round-robin VLAN pools on a single enterprise SSID",
+            "score": 0.14130434782608695
           },
           {
-            "product": "FortiNAC",
-            "subject": "802.1X EAP session correlation: interpreting “No EAP session matching state”",
-            "score": 0.15873015873015872
+            "product": "FortiGate",
+            "subject": "Software-switch 802.1X, MAB, dynamic VLANs and RADIUS group-address objects",
+            "score": 0.1375
           },
           {
             "product": "FortiNAC-F",
             "subject": "EAP-TLS ECDSA P-384 client-certificate curve compatibility on NacOS",
-            "score": 0.14473684210526316
+            "score": 0.13636363636363635
           }
         ],
-        "manual_semantic_review": "ACCEPT: transport-security and tunnel-sharing mechanism is distinct from prior RADIUS attribute/proxy lessons."
+        "manual_semantic_review": "ACCEPT: distinct 802.1X port authorization and VLAN/fallback state machine; prior MAB integrity detail is not repeated."
       }
     },
     {
@@ -346,46 +349,45 @@
     },
     {
       "product": "FortiPAM",
-      "lesson_subject": "FortiPAM OCI HA SDN connector: cloud API orchestration of VNIC and secondary-IP failover",
-      "primary_url": "https://docs.fortinet.com/document/fortipam-public-cloud/1.9.0/oci-administration-guide/730122/configuring-an-oci-sdn-connector",
+      "lesson_subject": "FortiPAM 1.9 LDAP auto-provision profile enrichment: Display Name and Email Address sync boundaries",
+      "primary_url": "https://docs.fortinet.com/document/fortipam/1.9.0/administration-guide/961601/auto-provision-rules",
       "scenario_community_url": null,
       "supporting_urls": [
-        "https://docs.fortinet.com/document/fortipam-public-cloud/1.9.0/oci-administration-guide/535766/reviewing-the-network-topology",
-        "https://docs.fortinet.com/document/fortipam-public-cloud/1.9.0/oci-administration-guide/312646/configuring-active-passive-ha",
-        "https://docs.fortinet.com/document/fortipam-public-cloud/1.9.0/oci-administration-guide/507755/deploying-fortipam-vm-active-passive-ha-on-oci",
-        "https://docs.fortinet.com/document/fortipam-public-cloud/1.9.0/oci-administration-guide/180247/checking-the-ha-status-and-function"
+        "https://docs.fortinet.com/document/fortipam/1.9.0/administration-guide/570749/fortipam-1-9-0",
+        "https://docs.fortinet.com/document/fortipam/1.9.0/administration-guide/961601/auto-provision-rules",
+        "https://docs.fortinet.com/document/fortipam/1.9.0/administration-guide/143987/creating-an-auto-provision-rule"
       ],
-      "feature_mechanism_fingerprint": "FortiPAM 1.9 OCI active-passive HA uses two instances in one availability domain, a dedicated port4 heartbeat/config-sync link, port1 as the Primary VNIC and HA Management Reservation Interface, and an OCI SDN connector that calls OCI APIs during failover to move secondary private IPs and paired public IPs on port2/port3 VNICs. The connector supports certificate-based signing or IAM-role authentication.",
-      "workflow_transaction_fingerprint": "Primary/secondary FortiPAM instances exchange unicast heartbeat and configuration -> HA election promotes passive -> active node uses port1 management path and OCI SDN connector -> OCI API reassigns data VNIC secondary private/public IPs -> protected services resume on promoted node.",
-      "failure_class": "HA peers synchronize but data-plane IPs do not move; wrong Primary VNIC/management reservation mapping; missing OCI IAM privileges; certificate fingerprint mismatch; connector disconnected; security-list egress blocks OCI API.",
-      "evidence_pattern": "HA synchronized state; port1/port2/port3/port4 mapping; `diagnose system sdn status`; `diagnose test application ocid 1`; OCI VNIC attachments and secondary private/public IP assignments; controlled failover and client reachability.",
-      "remediation_path": "Build four VNICs/subnets per instance; place Primary VNIC on management subnet with public IP and configure it as HA Management Reservation Interface; use port4 for heartbeat; configure certificate-based or least-privilege IAM-role SDN connector with HA enabled; verify connector/API diagnostics and test IP movement.",
-      "question_fingerprint": "HA status shows synchronized and the passive node becomes active, but clients cannot reconnect because the former active node's secondary IPs remain attached; identify the SDN connector, management interface and OCI API evidence to verify.",
-      "diagram_topology_layout_fingerprint": "FortiPAM-A/B each with port1 management, port2 external, port3 internal, port4 heartbeat; port4 heartbeat/config-sync link; port1 to OCI API/SDN connector; OCI VNIC/IP reassignment arrows from A to B.",
-      "closest_historical_match": "FortiPAM active-passive HA configuration replication and heartbeat topology; this lesson is limited to the OCI-specific cloud control-plane integration that reassigns VNIC secondary IPs/public IPs through API/IAM/certificate auth, not generic HA election or replication.",
-      "uniqueness_decision": "ACCEPT WITH NARROW SCOPE: focus exclusively on OCI SDN connector and cloud VNIC/IP movement; do not repeat generic FortiPAM HA replication/heartbeat mechanics already covered.",
+      "feature_mechanism_fingerprint": "FortiPAM 1.9.0 auto-provisioned remote LDAP users can receive Display Name and Email Address values from the LDAP server. Auto Provision Rules are ordered top-to-bottom, match remote group membership, assign a role/access profile and create a user on first successful login. Attribute enrichment is best-effort; if attributes are absent administrators may edit the fields, and once a provisioned user is imported/managed as a local user those fields stop synchronizing from the remote directory.",
+      "workflow_transaction_fingerprint": "Remote LDAP user authenticates -> ordered Auto Provision Rule matches remote group -> FortiPAM creates user and assigns role -> LDAP lookup fetches displayName/mail attributes -> local user record is populated -> later conversion to local-user management ends remote attribute synchronization.",
+      "failure_class": "Rule order/group mismatch prevents intended auto-provision; LDAP attribute names/values are absent or inaccessible; best-effort sync leaves blank fields; local-user conversion is mistaken for ongoing directory sync; duplicate rules assign wrong role.",
+      "evidence_pattern": "Auto Provision Rules ordered list and From Remote Group/As Role columns; LDAP server connectivity and group membership; User List record; Display Name/Email Address fields; LDAP attribute values and first successful login time; user state as remote-provisioned versus local-managed.",
+      "remediation_path": "Verify LDAP bind/search access and remote group membership; order rules from most specific to broadest; configure the intended remote group and role; confirm the directory exposes the required display-name and mail attributes; test first successful login; document that local-managed users no longer sync these fields and update them deliberately.",
+      "question_fingerprint": "A new LDAP user can authenticate and is auto-provisioned but Display Name and Email Address remain blank; determine whether the rule matched, the LDAP attributes were returned, or the user has already transitioned to local management.",
+      "diagram_topology_layout_fingerprint": "LDAP directory/group and displayName/mail attributes -> ordered FortiPAM Auto Provision Rules -> first-successful-login creation and role assignment -> user profile fields; a boundary marker shows sync stopping after local-user management.",
+      "closest_historical_match": "Manual LDAP user import and Active Directory LDAP password reconciliation; those cover manual identity import or credential reconciliation, whereas this lesson covers first-login auto-provision rule evaluation and profile-attribute enrichment with a defined sync boundary.",
+      "uniqueness_decision": "ACCEPT: distinct first-login auto-provisioning/profile-enrichment workflow; no historical lesson covers LDAP display-name/email attribute synchronization.",
       "semantic_review": {
         "compared_against_prior_published_lessons": 369,
         "compared_against_same_day_reports": 24,
         "compared_against_unpublished_candidates": 38,
         "top_lexical_matches": [
           {
-            "product": "FortiAuthenticator",
-            "subject": "FortiAuthenticator 8.0 active-passive HA priority override: preemption versus minimize-failover election policy",
-            "score": 0.125
+            "product": "FortiPAM",
+            "subject": "Wildcard remote-user matching under Concurrent Logon licensing and auto-provision precedence",
+            "score": 0.15789473684210525
           },
           {
-            "product": "FortiAuthenticator",
-            "subject": "Separate HA management and heartbeat interfaces",
-            "score": 0.11764705882352941
+            "product": "FortiPAM",
+            "subject": "SCIM user/group lifecycle with Auto Provision Rules and immediate session enforcement",
+            "score": 0.1485148514851485
           },
           {
-            "product": "FortiAnalyzer",
-            "subject": "FortiAnalyzer Fabric Supervisor HA: active-passive supervisor, delayed member reconnection, and supervisor data synchronization",
-            "score": 0.11538461538461539
+            "product": "FortiPAM",
+            "subject": "Wildcard remote-user matching under Concurrent Logon licensing",
+            "score": 0.12048192771084337
           }
         ],
-        "manual_semantic_review": "ACCEPT WITH NARROW SCOPE: focus exclusively on OCI SDN connector and cloud VNIC/IP movement; do not repeat generic FortiPAM HA replication/heartbeat mechanics already covered."
+        "manual_semantic_review": "ACCEPT: distinct first-login auto-provisioning/profile-enrichment workflow; no historical lesson covers LDAP display-name/email attribute synchronization."
       }
     },
     {
@@ -519,6 +521,6 @@
     "all_12_products_present": true,
     "manual_semantic_review_required": true,
     "unpublished_and_same_day_candidate_exclusions_included": true,
-    "duplicate_decision": "No selected feature/workflow was judged substantially equivalent to a historical or same-day published/candidate fingerprint. The narrow OCI HA lesson is restricted to the OCI SDN connector and cloud VNIC/IP reassignment, not generic HA replication."
+    "duplicate_decision": "No selected feature/workflow was judged substantially equivalent to a historical or same-day published/candidate fingerprint. FortiPAM selection was narrowed from OCI HA to LDAP auto-provision profile enrichment; FortiSwitch selection was narrowed from RadSec to the 802.1X port-security state machine to avoid protocol overlap with prior FortiAuthenticator RadSec material."
   }
 }
