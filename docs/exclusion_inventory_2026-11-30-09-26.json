@@ -7577,12 +7577,44 @@
     {
       "product": "FortiNAC-F",
       "lesson_subject": "FortiNAC-F SSH key management for FortiGate integration: key algorithms, per-device binding and credential validation",
-      "reason": "Published temporarily in the superseded 08:23 draft; do not reuse in the final corrected daily report."
+      "reason": "Published temporarily in the superseded 08:23 draft; do not reuse in the final corrected daily report.",
+      "primary_url": "https://docs.fortinet.com/document/fortinac-f/7.6.0/administration-guide/561762",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "Persistent Agent VLAN Switch Acknowledgment is a user-facing gate for transitions out of remediation; cancellation/timeout blocks the VLAN move and emits a dedicated event-to-alarm signal.",
+      "workflow_transaction_fingerprint": "Remediation endpoint -> NAC policy changes destination logical network -> agent presents acknowledgment -> accept proceeds; cancel/timeout blocks switch -> User Canceled VLAN Switch event/alarm.",
+      "failure_class": "User cancellation or acknowledgment timeout is misread as switch/RADIUS failure; remediation-to-production transition remains blocked by design.",
+      "evidence_pattern": "Agent prompt, endpoint current/destination VLAN, acknowledgment response/timeout, VLAN switch event and User Canceled VLAN Switch alarm mapping.",
+      "remediation_path": "Check whether transition is out of remediation; verify acknowledgment policy and event mapping; educate users and re-test with a controlled endpoint; do not bypass enforcement to hide the event.",
+      "question_fingerprint": "Distinguish an explicit user/timeout veto from failed RADIUS VLAN assignment and identify the event emitted when the user cancels.",
+      "diagram_topology_layout_fingerprint": "FortiNAC-F policy decision -> Persistent Agent acknowledgment gate -> VLAN enforcement path or cancel/timeout event -> alarm.",
+      "report_date": "2026-11-30",
+      "report_path": "docs/Fortinet_Daily_Study_Quiz_2026-11-30-08-23.html",
+      "report_sha": "a840fb8e17bc7db951387c3ef0820d6a07b8ff20",
+      "manifest_path": "docs/lesson_manifest_2026-11-30-08-23.json",
+      "manifest_sha": "9f799740e847eb4f9cfd5c733c6761c11d050180",
+      "record_scope": "same_day_superseded_candidate",
+      "superseded": true
     },
     {
       "product": "FortiPAM",
       "lesson_subject": "FortiPAM Secret Gateway object permissions: Everyone versus Customized Viewer/Owner and target association",
-      "reason": "Published temporarily in the superseded 08:23 draft; do not reuse in the final corrected daily report."
+      "reason": "Published temporarily in the superseded 08:23 draft; do not reuse in the final corrected daily report.",
+      "primary_url": "https://docs.fortinet.com/document/fortipam/1.9.0/administration-guide/741871/creating-a-gateway-on-the-fortipam-gui",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "Guest Instruction profiles are reusable formatted guidance objects that can be attached to secrets; the feature flag and instruction-resource allocation must be enabled before a guest sees the content.",
+      "workflow_transaction_fingerprint": "Enable Guest Instruction Feature and resource allocation -> create reusable Instruction Profile/resources -> attach profile to secret -> guest opens secret -> instructions render with secret context.",
+      "failure_class": "Feature disabled, resource allocation zero, or profile not attached means guest sees secret without procedural guidance.",
+      "evidence_pattern": "System Settings feature flag/allocation, Instruction Profile object, secret-to-profile association and guest view/rendered resources.",
+      "remediation_path": "Enable feature and allocate nonzero resources; create and preview profile; attach profile to intended secret; test using guest identity and confirm resource links resolve.",
+      "question_fingerprint": "Distinguish a created reusable profile from a profile actually enabled, allocated and associated with the secret being viewed.",
+      "diagram_topology_layout_fingerprint": "Admin feature/resource allocation -> reusable instruction profile -> secret association -> guest session -> rendered guidance.",
+      "report_date": "2026-11-30",
+      "report_path": "docs/Fortinet_Daily_Study_Quiz_2026-11-30-08-23.html",
+      "report_sha": "a840fb8e17bc7db951387c3ef0820d6a07b8ff20",
+      "manifest_path": "docs/lesson_manifest_2026-11-30-08-23.json",
+      "manifest_sha": "9f799740e847eb4f9cfd5c733c6761c11d050180",
+      "record_scope": "same_day_superseded_candidate",
+      "superseded": true
     }
   ],
   "coverage_audit": {
@@ -7641,6 +7673,7 @@
     "same_day_unpublished_candidates_retained": 36,
     "semantic_deduplication": "Reject substantially equivalent feature/mechanism and workflow fingerprints even when URLs differ; compare failure, evidence, remediation, question and diagram fingerprints.",
     "topic_selection_not_started": true,
-    "final_lesson_generation_started": false
+    "final_lesson_generation_started": false,
+    "preselection_inventory_validation": "PASS"
   }
 }
