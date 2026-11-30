@@ -13,7 +13,7 @@
     "C": 12,
     "D": 12
   },
-  "max_choice_word_spread": 4,
+  "max_choice_word_spread": 2,
   "questions": [
     {
       "id": "Q01",
@@ -562,12 +562,12 @@
       "prompt": "A WPA3 VAP is configured, but Beacon Protection is not active. Which dependency set must be satisfied?",
       "choices": [
         {
-          "text": "Any FortiAP with WPA2 and WEP both disabled.",
+          "text": "Any FortiAP model with WPA2 and WEP both disabled by default.",
           "feedback": "The documented model and WPA3/PMF prerequisites are more specific than simply disabling WEP.",
           "is_correct": false
         },
         {
-          "text": "A WPA3 VAP without PMF is sufficient for protection.",
+          "text": "A WPA3 VAP without PMF is sufficient for all beacon integrity.",
           "feedback": "PMF is an explicit dependency; WPA3 alone does not satisfy the complete configuration.",
           "is_correct": false
         },
@@ -577,7 +577,7 @@
           "is_correct": true
         },
         {
-          "text": "A client-side beacon filter on Windows is sufficient.",
+          "text": "A client-side beacon filter on Windows is sufficient for the network.",
           "feedback": "The AP must generate the protected beacon; a client setting cannot enable the AP feature.",
           "is_correct": false
         }
@@ -867,17 +867,17 @@
           "is_correct": true
         },
         {
-          "text": "Older agents silently upgrade themselves without administrator action.",
+          "text": "Older agents silently upgrade themselves without administrator action or confirmation.",
           "feedback": "The feature requires a supported agent version; automatic self-upgrade cannot be assumed.",
           "is_correct": false
         },
         {
-          "text": "The agent version controls the shared RADIUS secret for access.",
+          "text": "The agent version controls the shared RADIUS secret for access authentication.",
           "feedback": "RADIUS shared secrets are unrelated to the Persistent Agent acknowledgment version.",
           "is_correct": false
         },
         {
-          "text": "The version determines the number of FortiNAC license seats consumed.",
+          "text": "The version determines the number of FortiNAC license seats consumed per user.",
           "feedback": "Agent compatibility and licensing are separate concerns.",
           "is_correct": false
         }
@@ -1042,22 +1042,22 @@
       "prompt": "How are FortiPAM Auto Provision Rules evaluated when multiple remote groups match?",
       "choices": [
         {
-          "text": "Bottom to top, with the last matching rule winning.",
+          "text": "Bottom to top; the last matching rule wins.",
           "feedback": "The documented evaluation order is top to bottom, not reverse order.",
           "is_correct": false
         },
         {
-          "text": "Alphabetically by the remote group name.",
+          "text": "Alphabetically by the remote group name only.",
           "feedback": "Rule evaluation follows configured order, not a lexical sort of group names.",
           "is_correct": false
         },
         {
-          "text": "Top to bottom, first matching rule sets role.",
+          "text": "Top to bottom; first matching rule sets role.",
           "feedback": "FortiPAM documents ordered rule evaluation; the first matching rule assigns the role/access profile.",
           "is_correct": true
         },
         {
-          "text": "By remote LDAP server response-time priority.",
+          "text": "By remote LDAP server response-time order.",
           "feedback": "Response time does not replace the explicit Auto Provision Rule order.",
           "is_correct": false
         }
@@ -1517,21 +1517,8 @@
     }
   ],
   "choice_length_audit": {
-    "max_spread": 4,
-    "questions_over_two": [
-      {
-        "id": "Q19",
-        "spread": 4
-      },
-      {
-        "id": "Q29",
-        "spread": 3
-      },
-      {
-        "id": "Q35",
-        "spread": 3
-      }
-    ],
+    "max_spread": 2,
+    "questions_over_two": [],
     "answer_position_counts": {
       "A": 13,
       "B": 13,
