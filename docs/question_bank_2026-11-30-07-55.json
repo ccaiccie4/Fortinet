@@ -1,0 +1,1463 @@
+{
+  "generated_at_local": "2026-11-30 07:55 America/Los_Angeles",
+  "question_count": 50,
+  "grading": "Exactly one correct answer per item; four plausible options; each option has its own substantive feedback.",
+  "correct_answer_distribution": {
+    "A": 13,
+    "B": 13,
+    "C": 12,
+    "D": 12
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "product": "FortiGate",
+      "question": "A RADIUS plan grants 10 Mbps down and 5 Mbps up. FortiOS shows the dynamic shaper in Bps. What conversion should the engineer expect?",
+      "options": [
+        {
+          "text": "Convert each VSA bit rate to bytes per second by dividing by eight.",
+          "feedback": "Fortinet documents WISPr values in bps and the dynamic shaper in Bps, so divide by eight.",
+          "correct": true
+        },
+        {
+          "text": "Keep the VSA number unchanged in the shaper.",
+          "feedback": "This leaves the unit mismatch unresolved and displays an eightfold rate difference.",
+          "correct": false
+        },
+        {
+          "text": "Divide the VSA value by one thousand only.",
+          "feedback": "That converts bits to kilobits, not bytes per second.",
+          "correct": false
+        },
+        {
+          "text": "Multiply the VSA value by eight before applying.",
+          "feedback": "Multiplication increases the mismatch instead of converting bits to bytes.",
+          "correct": false
+        }
+      ],
+      "correct_index": 0,
+      "correct_letter": "A"
+    },
+    {
+      "id": "Q02",
+      "product": "FortiGate",
+      "question": "The same RADIUS user logs in from a second device. What should happen to both active device rates?",
+      "options": [
+        {
+          "text": "Both devices retain the full original subscription rate.",
+          "feedback": "That would double the subscriber's aggregate entitlement rather than share it.",
+          "correct": false
+        },
+        {
+          "text": "RADIUS sends CoA and recalculates each device at one divided by two.",
+          "feedback": "The documented behavior divides the user's total allowance by N concurrent devices and updates the first session with CoA.",
+          "correct": true
+        },
+        {
+          "text": "Only the second device receives a dynamic shaper.",
+          "feedback": "The first session must also be updated when the concurrent-device count changes.",
+          "correct": false
+        },
+        {
+          "text": "The FortiGate merges both device IPs into one shaper.",
+          "feedback": "The documented implementation keeps IP-bound dynamic shaper entries for each device.",
+          "correct": false
+        }
+      ],
+      "correct_index": 1,
+      "correct_letter": "B"
+    },
+    {
+      "id": "Q03",
+      "product": "FortiGate",
+      "question": "Which configuration combination enables the documented dynamic RADIUS shaping workflow?",
+      "options": [
+        {
+          "text": "Enable RADIUS interim updates and apply a static shaper.",
+          "feedback": "A static shaper does not consume the WISPr VSAs as the per-user rate.",
+          "correct": false
+        },
+        {
+          "text": "Enable captive portal only and attach an address group.",
+          "feedback": "Captive portal and address objects do not create the RADIUS dynamic shaper.",
+          "correct": false
+        },
+        {
+          "text": "Enable RADIUS CoA and accounting, then bind a dynamic-shaping policy to the RADIUS group.",
+          "feedback": "CoA and accounting support the concurrent-session recalculation; the policy enables dynamic shaping for the authenticated group.",
+          "correct": true
+        },
+        {
+          "text": "Enable NP7 offload and remove the RADIUS group.",
+          "feedback": "The policy still needs the authenticated RADIUS group to match the user.",
+          "correct": false
+        }
+      ],
+      "correct_index": 2,
+      "correct_letter": "C"
+    },
+    {
+      "id": "Q04",
+      "product": "FortiGate",
+      "question": "A site uses NP6Lite appliances and wants this feature. What is the correct compatibility decision?",
+      "options": [
+        {
+          "text": "Enable it everywhere because all NP families qualify.",
+          "feedback": "The 8.0 guide explicitly excludes the NP6 family from this feature.",
+          "correct": false
+        },
+        {
+          "text": "Keep NP6 offload enabled and add more shaper objects.",
+          "feedback": "The feature is unsupported on NP6; additional shaper objects do not change that.",
+          "correct": false
+        },
+        {
+          "text": "Move shaping to the RADIUS server and skip FortiGate policy.",
+          "feedback": "RADIUS returns the rate, but FortiGate still enforces it in the policy dataplane.",
+          "correct": false
+        },
+        {
+          "text": "Do not deploy it on NP6-family units; NP7 and NP7Lite are supported.",
+          "feedback": "Fortinet lists NP6, NP6Lite and NP6XLite as unsupported and NP7/NP7Lite as supported.",
+          "correct": true
+        }
+      ],
+      "correct_index": 3,
+      "correct_letter": "D"
+    },
+    {
+      "id": "Q05",
+      "product": "FortiManager",
+      "question": "A Fabric Authorization Template was generated and the target FortiGate shows Config Status Modified. What remains?",
+      "options": [
+        {
+          "text": "Install the generated authorization objects to the target FortiGate.",
+          "feedback": "Generate creates or updates model Fabric-device objects in FortiManager; installation pushes them to the FortiGate.",
+          "correct": true
+        },
+        {
+          "text": "Wait for the physical AP to replace the model immediately.",
+          "feedback": "The model is not installed on the FortiGate until the install workflow completes.",
+          "correct": false
+        },
+        {
+          "text": "Recreate every AP as a local static device.",
+          "feedback": "The template is designed to generate model entries for later serial-prefix replacement.",
+          "correct": false
+        },
+        {
+          "text": "Change the FortiGate into Per Device Mode first.",
+          "feedback": "Per Device Mode can hide profile options; it is not the missing install step.",
+          "correct": false
+        }
+      ],
+      "correct_index": 0,
+      "correct_letter": "A"
+    },
+    {
+      "id": "Q06",
+      "product": "FortiManager",
+      "question": "The FortiSwitch Profile dropdown is absent in a Fabric Authorization Template. What should be checked first?",
+      "options": [
+        {
+          "text": "Increase the number of devices in the prefix entry.",
+          "feedback": "Device count does not control whether the profile dropdown is displayed.",
+          "correct": false
+        },
+        {
+          "text": "Confirm Central Management for FortiSwitch is enabled in the ADOM.",
+          "feedback": "FortiManager only exposes AP/Switch profile selection when Central Management is enabled for that device family.",
+          "correct": true
+        },
+        {
+          "text": "Disable the Device Blueprint and regenerate the template.",
+          "feedback": "Blueprint usage does not replace the ADOM Central Management prerequisite.",
+          "correct": false
+        },
+        {
+          "text": "Authorize the physical switch before creating the template.",
+          "feedback": "The template can be created before the real device is online.",
+          "correct": false
+        }
+      ],
+      "correct_index": 1,
+      "correct_letter": "B"
+    },
+    {
+      "id": "Q07",
+      "product": "FortiManager",
+      "question": "A branch is being staged before its FortiGate arrives. Which workflow best fits?",
+      "options": [
+        {
+          "text": "Generate directly against an unrelated online FortiGate.",
+          "feedback": "That would target the wrong managed FortiGate and create the wrong device inventory.",
+          "correct": false
+        },
+        {
+          "text": "Wait for all switches and APs to connect before modeling.",
+          "feedback": "The model-device workflow is specifically intended for pre-deployment staging.",
+          "correct": false
+        },
+        {
+          "text": "Attach the Fabric Authorization Template to a Device Blueprint and add a model FortiGate.",
+          "feedback": "The blueprint carries the authorization template so model Fabric devices are created during branch staging.",
+          "correct": true
+        },
+        {
+          "text": "Create only firmware templates and skip authorization objects.",
+          "feedback": "Firmware templates do not create the downstream Fabric-device authorization entries.",
+          "correct": false
+        }
+      ],
+      "correct_index": 2,
+      "correct_letter": "C"
+    },
+    {
+      "id": "Q08",
+      "product": "FortiManager",
+      "question": "Several devices share serial prefixes and the generated count is limited. How are replacements consumed?",
+      "options": [
+        {
+          "text": "The newest device always replaces the oldest model entry.",
+          "feedback": "Replacement is based on serial-prefix matching and configured list order, not arrival age.",
+          "correct": false
+        },
+        {
+          "text": "Every matching serial remains authorized without a count limit.",
+          "feedback": "The template's Number of Devices value limits preauthorized replacements.",
+          "correct": false
+        },
+        {
+          "text": "The first matching profile is selected randomly.",
+          "feedback": "The guide specifies ordered processing, not random profile selection.",
+          "correct": false
+        },
+        {
+          "text": "Matching is processed top to bottom until each configured count is consumed.",
+          "feedback": "FortiManager follows the configured list order and stops auto-authorizing when the count is exhausted.",
+          "correct": true
+        }
+      ],
+      "correct_index": 3,
+      "correct_letter": "D"
+    },
+    {
+      "id": "Q09",
+      "product": "FortiAnalyzer",
+      "question": "FortiAnalyzer reports the imported local certificate as OK. What does that prove?",
+      "options": [
+        {
+          "text": "The certificate was imported successfully, not that the sender trusts its CA.",
+          "feedback": "The certificate status is local import evidence; the sender's trust store and connection must be checked separately.",
+          "correct": true
+        },
+        {
+          "text": "The sender has completed a TLS handshake successfully.",
+          "feedback": "Local certificate status does not report the remote sender's trust decision.",
+          "correct": false
+        },
+        {
+          "text": "Every incoming syslog payload has a matching parser.",
+          "feedback": "Certificate import and log parsing are separate pipeline stages.",
+          "correct": false
+        },
+        {
+          "text": "The device has already been authorized into its ADOM.",
+          "feedback": "Device authorization is a separate Device Manager operation.",
+          "correct": false
+        }
+      ],
+      "correct_index": 0,
+      "correct_letter": "A"
+    },
+    {
+      "id": "Q10",
+      "product": "FortiAnalyzer",
+      "question": "Syslog messages appear in the Syslog view but not in normalized Log View All. What is most likely missing?",
+      "options": [
+        {
+          "text": "A second local certificate with a different CN.",
+          "feedback": "The messages already arrived, so the remaining issue is interpretation rather than TLS identity.",
+          "correct": false
+        },
+        {
+          "text": "A suitable parser for the sender's message format and fields.",
+          "feedback": "Without a parser, the raw message stays in the Message field; parsing creates normalized Fabric logs in siemdb.",
+          "correct": true
+        },
+        {
+          "text": "A different log retention policy for Archive logs.",
+          "feedback": "Retention does not transform raw syslog text into normalized SIEM fields.",
+          "correct": false
+        },
+        {
+          "text": "A larger syslog-over-TLS receiving port number.",
+          "feedback": "Port selection affects transport; it does not supply the missing parser.",
+          "correct": false
+        }
+      ],
+      "correct_index": 1,
+      "correct_letter": "B"
+    },
+    {
+      "id": "Q11",
+      "product": "FortiAnalyzer",
+      "question": "After selecting a custom local certificate for OFTP, what documented action reloads the service?",
+      "options": [
+        {
+          "text": "Reboot every FortiGate that sends logs.",
+          "feedback": "The documented action is on FortiAnalyzer's OFTP daemon, not all senders.",
+          "correct": false
+        },
+        {
+          "text": "Delete and recreate the Fabric ADOM.",
+          "feedback": "ADOM recreation is unrelated to activating the selected local certificate.",
+          "correct": false
+        },
+        {
+          "text": "Restart the OFTP daemon with the documented diagnostic test command.",
+          "feedback": "The guide explicitly restarts oftpd after configuring the local certificate so the running process uses it.",
+          "correct": true
+        },
+        {
+          "text": "Clear all Analytics and Archive databases.",
+          "feedback": "Database deletion is destructive and does not reload the OFTP listener.",
+          "correct": false
+        }
+      ],
+      "correct_index": 2,
+      "correct_letter": "C"
+    },
+    {
+      "id": "Q12",
+      "product": "FortiAnalyzer",
+      "question": "Which receiving port values are documented for syslog over TLS?",
+      "options": [
+        {
+          "text": "Only TCP port 443 is supported for this listener.",
+          "feedback": "HTTPS GUI access is separate from the syslog-over-TLS listener.",
+          "correct": false
+        },
+        {
+          "text": "Only UDP port 514 is supported for TLS syslog.",
+          "feedback": "TLS requires the configured transport and the guide lists 514 or 6514.",
+          "correct": false
+        },
+        {
+          "text": "TCP ports 1812 and 1813 are mandatory.",
+          "feedback": "Those are commonly associated with RADIUS, not the syslog TLS listener.",
+          "correct": false
+        },
+        {
+          "text": "Port 514 or port 6514 can be configured for the listener.",
+          "feedback": "FortiAnalyzer documents these two port values under config system log settings.",
+          "correct": true
+        }
+      ],
+      "correct_index": 3,
+      "correct_letter": "D"
+    },
+    {
+      "id": "Q13",
+      "product": "FortiSwitch",
+      "question": "A PBR map exists, but traffic on VLAN 20 follows normal routing. What is the first object to inspect?",
+      "options": [
+        {
+          "text": "Check whether the PBR map is bound to VLAN 20's ingress interface.",
+          "feedback": "FortiSwitch applies a PBR map through the interface binding; an unbound map does not steer that ingress traffic.",
+          "correct": true
+        },
+        {
+          "text": "Change the default route metric on every VRF.",
+          "feedback": "A default route metric does not attach the PBR map to the ingress SVI.",
+          "correct": false
+        },
+        {
+          "text": "Add the same rule to every next-hop group.",
+          "feedback": "Next-hop groups hold candidate next hops, not the interface policy binding.",
+          "correct": false
+        },
+        {
+          "text": "Enable DHCP snooping on the VLAN interface.",
+          "feedback": "DHCP snooping is unrelated to the PBR map's ingress attachment.",
+          "correct": false
+        }
+      ],
+      "correct_index": 0,
+      "correct_letter": "A"
+    },
+    {
+      "id": "Q14",
+      "product": "FortiSwitch",
+      "question": "A PBR rule omits nexthop-vrf-name. In which routing context is the next hop resolved?",
+      "options": [
+        {
+          "text": "The first VRF configured on the switch is selected.",
+          "feedback": "The documented behavior is default VRF, not configuration order.",
+          "correct": false
+        },
+        {
+          "text": "The default VRF is used when no VRF is specified.",
+          "feedback": "The FortiSwitch PBR guide states that the default VRF is used when no VRF name is configured.",
+          "correct": true
+        },
+        {
+          "text": "The VRF attached to the destination prefix is inferred.",
+          "feedback": "The PBR rule must explicitly name a non-default VRF.",
+          "correct": false
+        },
+        {
+          "text": "All VRFs are searched and the first match wins.",
+          "feedback": "The feature does not describe an all-VRF lookup for an omitted VRF.",
+          "correct": false
+        }
+      ],
+      "correct_index": 1,
+      "correct_letter": "B"
+    },
+    {
+      "id": "Q15",
+      "product": "FortiSwitch",
+      "question": "A design needs two equal-cost PBR next hops. Which object should be created?",
+      "options": [
+        {
+          "text": "Create two PBR maps with identical match prefixes.",
+          "feedback": "Separate maps do not form a single ECMP next-hop set.",
+          "correct": false
+        },
+        {
+          "text": "Create two static routes and omit the PBR group.",
+          "feedback": "The PBR rule's ECMP behavior is provided by a next-hop group.",
+          "correct": false
+        },
+        {
+          "text": "Create a next-hop group and reference it from the PBR rule.",
+          "feedback": "FortiSwitch uses a next-hop group to supply ECMP members for a PBR rule.",
+          "correct": true
+        },
+        {
+          "text": "Use an MCLAG peer link as the next-hop group.",
+          "feedback": "MCLAG is a switching redundancy construct, not the PBR ECMP object.",
+          "correct": false
+        }
+      ],
+      "correct_index": 2,
+      "correct_letter": "C"
+    },
+    {
+      "id": "Q16",
+      "product": "FortiSwitch",
+      "question": "The PBR output shows Installed 0 and Reason Invalid NH-group. What is the likely fault?",
+      "options": [
+        {
+          "text": "The ingress packet has no DHCP option 82.",
+          "feedback": "DHCP metadata does not determine PBR next-hop group installation.",
+          "correct": false
+        },
+        {
+          "text": "The interface has too many allowed VLANs.",
+          "feedback": "Allowed VLAN configuration is separate from next-hop resolution.",
+          "correct": false
+        },
+        {
+          "text": "The switch has learned too many MAC addresses.",
+          "feedback": "MAC learning does not explain an Invalid NH-group diagnostic.",
+          "correct": false
+        },
+        {
+          "text": "The referenced next-hop group or its member resolution is invalid.",
+          "feedback": "The diagnostic reason points to next-hop group validity, so inspect group membership and VRF reachability.",
+          "correct": true
+        }
+      ],
+      "correct_index": 3,
+      "correct_letter": "D"
+    },
+    {
+      "id": "Q17",
+      "product": "FortiAP/Wireless",
+      "question": "What change raises the per-radio VAP ceiling to 16 on supported models?",
+      "options": [
+        {
+          "text": "Set max-vap-per-radio to 16 and list up to 16 VAPs in the radio profile.",
+          "feedback": "The global maximum and the profile's manual VAP list are both required before assigning the profile.",
+          "correct": true
+        },
+        {
+          "text": "Set vap-all automatic and create sixteen radios.",
+          "feedback": "The setting controls VAPs per radio, not the number of physical radios.",
+          "correct": false
+        },
+        {
+          "text": "Increase the SSID DHCP scope to sixteen subnets.",
+          "feedback": "DHCP scope size does not change the AP's VAP capacity.",
+          "correct": false
+        },
+        {
+          "text": "Create sixteen WTP entries for one physical AP.",
+          "feedback": "A WTP entry represents a managed AP, not an individual VAP.",
+          "correct": false
+        }
+      ],
+      "correct_index": 0,
+      "correct_letter": "A"
+    },
+    {
+      "id": "Q18",
+      "product": "FortiAP/Wireless",
+      "question": "An AP model does not appear in the G/K supported list. What is the safe assumption?",
+      "options": [
+        {
+          "text": "All FortiAP models inherit the maximum automatically.",
+          "feedback": "The feature is model-dependent, not a universal global capability.",
+          "correct": false
+        },
+        {
+          "text": "Do not assume the global setting grants that model sixteen VAPs.",
+          "feedback": "The 8.0 guide limits the 16-VAP capability to select G/K models; verify the feature matrix.",
+          "correct": true
+        },
+        {
+          "text": "The AP will add VAPs after its next reboot.",
+          "feedback": "A reboot cannot add hardware/model support that is not present.",
+          "correct": false
+        },
+        {
+          "text": "The controller will split the VAPs across hidden radios.",
+          "feedback": "The setting does not create additional physical radio resources.",
+          "correct": false
+        }
+      ],
+      "correct_index": 1,
+      "correct_letter": "B"
+    },
+    {
+      "id": "Q19",
+      "product": "FortiAP/Wireless",
+      "question": "The diagnostic shows vap-00 through vap-15 with Config success and DFS_WAIT. What is proven?",
+      "options": [
+        {
+          "text": "All sixteen SSIDs have active authenticated clients.",
+          "feedback": "The output does not report client association or successful authentication.",
+          "correct": false
+        },
+        {
+          "text": "The RF channel has no congestion or retries.",
+          "feedback": "VAP configuration output does not measure channel utilization or retry rates.",
+          "correct": false
+        },
+        {
+          "text": "The AP accepted the configured VAPs, but client service is not proven.",
+          "feedback": "Config success confirms configuration delivery; DFS_WAIT is a radio state and not a client association result.",
+          "correct": true
+        },
+        {
+          "text": "Every SSID has a working DHCP and firewall path.",
+          "feedback": "Those are downstream service checks not established by VAP configuration state.",
+          "correct": false
+        }
+      ],
+      "correct_index": 2,
+      "correct_letter": "C"
+    },
+    {
+      "id": "Q20",
+      "product": "FortiAP/Wireless",
+      "question": "Why should an enterprise avoid using sixteen VAPs on every radio by default?",
+      "options": [
+        {
+          "text": "Each VAP requires a separate physical AP chassis.",
+          "feedback": "VAPs are logical wireless interfaces carried by a physical radio.",
+          "correct": false
+        },
+        {
+          "text": "The global setting disables WPA3 when over eight.",
+          "feedback": "The VAP ceiling does not imply a WPA3 security downgrade.",
+          "correct": false
+        },
+        {
+          "text": "Sixteen VAPs force the radio into mesh mode.",
+          "feedback": "VAP count and mesh-backhaul mode are separate configuration objects.",
+          "correct": false
+        },
+        {
+          "text": "Each additional SSID adds management overhead and consumes shared airtime.",
+          "feedback": "Fortinet recommends minimizing VAP count to reduce congestion; the higher ceiling is not a performance gain.",
+          "correct": true
+        }
+      ],
+      "correct_index": 3,
+      "correct_letter": "D"
+    },
+    {
+      "id": "Q21",
+      "product": "FortiNAC",
+      "question": "Which interface serves IPv6 portal communication in the documented FortiNAC design?",
+      "options": [
+        {
+          "text": "Eth1 supports portal communication and endpoint agent traffic.",
+          "feedback": "FortiNAC documents eth1 for portal communication and IPv6 endpoint access; eth0 is used for the admin UI.",
+          "correct": true
+        },
+        {
+          "text": "Eth0 is the only interface used for all portal traffic.",
+          "feedback": "Eth0 is the administrative UI interface in the documented design.",
+          "correct": false
+        },
+        {
+          "text": "The heartbeat interface carries all portal and agent sessions.",
+          "feedback": "The heartbeat interface is not the endpoint portal service interface.",
+          "correct": false
+        },
+        {
+          "text": "A switch management VLAN is used as the portal listener.",
+          "feedback": "The portal listens on FortiNAC's eth1 interface, not a switch SVI.",
+          "correct": false
+        }
+      ],
+      "correct_index": 0,
+      "correct_letter": "A"
+    },
+    {
+      "id": "Q22",
+      "product": "FortiNAC",
+      "question": "An IPv6 endpoint reaches the portal, but a switch cannot be discovered using only IPv6 management. What explains this?",
+      "options": [
+        {
+          "text": "IPv6 portal access disables all switch polling.",
+          "feedback": "Portal access and network-device discovery are separate product functions.",
+          "correct": false
+        },
+        {
+          "text": "FortiNAC Inventory device discovery still requires IPv4 management addresses.",
+          "feedback": "The guide explicitly separates IPv6 endpoint access from IPv4-required network-device management and discovery.",
+          "correct": true
+        },
+        {
+          "text": "The endpoint must be converted back to IPv4 first.",
+          "feedback": "The limitation concerns the network device's management address, not the endpoint's IPv6 address.",
+          "correct": false
+        },
+        {
+          "text": "FortiNAC only supports IPv6 for administrator SSH.",
+          "feedback": "IPv6 is also supported for portal and agent communication.",
+          "correct": false
+        }
+      ],
+      "correct_index": 1,
+      "correct_letter": "B"
+    },
+    {
+      "id": "Q23",
+      "product": "FortiNAC",
+      "question": "Which vendor list is relevant when checking FortiNAC L3 IP-to-MAC polling support?",
+      "options": [
+        {
+          "text": "Aruba CX, Extreme, Dell OS10, Ruckus and Meraki.",
+          "feedback": "Those platforms are not the vendor list specified in the cited IPv6 support section.",
+          "correct": false
+        },
+        {
+          "text": "Only FortiSwitch and FortiAP devices are supported.",
+          "feedback": "The documented list includes several third-party switch vendors and FortiGate.",
+          "correct": false
+        },
+        {
+          "text": "Cisco, Juniper EX, HP ProCurve, Brocade and FortiGate are listed.",
+          "feedback": "The 9.4 guide names these vendors and advises contacting Support for additional device support.",
+          "correct": true
+        },
+        {
+          "text": "Any switch with an IPv6 default route is supported.",
+          "feedback": "IPv6 routing does not imply that the device is supported for L3 IP-to-MAC polling.",
+          "correct": false
+        }
+      ],
+      "correct_index": 2,
+      "correct_letter": "C"
+    },
+    {
+      "id": "Q24",
+      "product": "FortiNAC",
+      "question": "What does an IPv6 address shown in Host View or Adapter View establish?",
+      "options": [
+        {
+          "text": "The switch inventory has been discovered over IPv6.",
+          "feedback": "Host/Adapter visibility does not prove network-device Inventory discovery.",
+          "correct": false
+        },
+        {
+          "text": "The endpoint passed every compliance scan.",
+          "feedback": "Address visibility is not a compliance result.",
+          "correct": false
+        },
+        {
+          "text": "The endpoint is authorized on every managed VLAN.",
+          "feedback": "Address visibility does not prove network access policy enforcement.",
+          "correct": false
+        },
+        {
+          "text": "FortiNAC has recorded that endpoint address alongside its host identity.",
+          "feedback": "The guide says IPv6 addresses appear in Host/Adapter View in addition to any associated IPv4 addresses.",
+          "correct": true
+        }
+      ],
+      "correct_index": 3,
+      "correct_letter": "D"
+    },
+    {
+      "id": "Q25",
+      "product": "FortiNAC-F",
+      "question": "Which prerequisite allows FortiNAC-F to read Microsoft Entra groups?",
+      "options": [
+        {
+          "text": "Register an Entra application with the required Graph application permissions.",
+          "feedback": "The Service Connector relies on the app registration and permissions to read groups, users and membership data.",
+          "correct": true
+        },
+        {
+          "text": "Create a local LDAP account on every FortiSwitch.",
+          "feedback": "The group source is Microsoft Entra ID through the Service Connector.",
+          "correct": false
+        },
+        {
+          "text": "Enable DHCP snooping on the FortiGate interface.",
+          "feedback": "DHCP snooping does not authorize Microsoft Graph directory reads.",
+          "correct": false
+        },
+        {
+          "text": "Use a shared RADIUS secret as the Graph credential.",
+          "feedback": "The cookbook uses an application secret or certificate for the Entra Service Connector.",
+          "correct": false
+        }
+      ],
+      "correct_index": 0,
+      "correct_letter": "A"
+    },
+    {
+      "id": "Q26",
+      "product": "FortiNAC-F",
+      "question": "A remote group shows Source Status Disconnected. What should be investigated?",
+      "options": [
+        {
+          "text": "The user certificate has an expired MAC address.",
+          "feedback": "Certificate identity is separate from the connector's group source status.",
+          "correct": false
+        },
+        {
+          "text": "Check Service Connector reachability to that specific Entra group.",
+          "feedback": "Disconnected means the connector cannot reach the group; it is distinct from a deleted group.",
+          "correct": true
+        },
+        {
+          "text": "The production VLAN is missing from the switch.",
+          "feedback": "VLAN configuration does not explain the connector's source status.",
+          "correct": false
+        },
+        {
+          "text": "The host has not yet received an IPv6 address.",
+          "feedback": "Endpoint addressing does not determine Entra group source connectivity.",
+          "correct": false
+        }
+      ],
+      "correct_index": 1,
+      "correct_letter": "B"
+    },
+    {
+      "id": "Q27",
+      "product": "FortiNAC-F",
+      "question": "An Entra user authenticates, but the expected production VLAN is not returned. Which chain should be checked?",
+      "options": [
+        {
+          "text": "Only the FortiGate's Internet default route and NAT rule.",
+          "feedback": "Those do not establish the Entra group membership or UHP result.",
+          "correct": false
+        },
+        {
+          "text": "Only the FortiSwitch's spanning-tree root priority.",
+          "feedback": "Spanning tree does not decide the user's RADIUS authorization VLAN.",
+          "correct": false
+        },
+        {
+          "text": "Remote Group sync, UHP group match, RADIUS mapping and port authorization.",
+          "feedback": "Group synchronization and UHP matching precede the RADIUS VLAN response; the switch port must also be prepared.",
+          "correct": true
+        },
+        {
+          "text": "Only the Entra user display name and email address.",
+          "feedback": "The UHP relies on the imported group membership and mapped identity, not display name alone.",
+          "correct": false
+        }
+      ],
+      "correct_index": 2,
+      "correct_letter": "C"
+    },
+    {
+      "id": "Q28",
+      "product": "FortiNAC-F",
+      "question": "What is the operational effect of enabling Delete Users No Longer Found on Sync?",
+      "options": [
+        {
+          "text": "It deletes the Microsoft Entra application registration.",
+          "feedback": "The setting concerns FortiNAC-F synchronized users, not the Entra app object.",
+          "correct": false
+        },
+        {
+          "text": "It prevents all future automatic group synchronization.",
+          "feedback": "The option does not disable the Sync Groups Automatically schedule.",
+          "correct": false
+        },
+        {
+          "text": "It converts remote groups into local static groups.",
+          "feedback": "The setting controls missing users, not the identity source type.",
+          "correct": false
+        },
+        {
+          "text": "Users absent from the synchronized group can be deleted from FortiNAC-F.",
+          "feedback": "The option changes user lifecycle state and should be enabled only when that deletion behavior is intended.",
+          "correct": true
+        }
+      ],
+      "correct_index": 3,
+      "correct_letter": "D"
+    },
+    {
+      "id": "Q29",
+      "product": "FortiAuthenticator",
+      "question": "Which FortiAuthenticator HA mode is active-passive with full configuration synchronization?",
+      "options": [
+        {
+          "text": "Cluster mode uses one active member and one standby member.",
+          "feedback": "The guide distinguishes active-passive Cluster mode from active-active Load-balancing mode with partial synchronization.",
+          "correct": true
+        },
+        {
+          "text": "Load-balancing mode with multiple active authentication nodes.",
+          "feedback": "Load-balancing mode is active-active and synchronizes only selected authentication settings.",
+          "correct": false
+        },
+        {
+          "text": "Standalone Primary mode with no standby member.",
+          "feedback": "Standalone Primary is part of the load-balancing design, not the A/P cluster pair.",
+          "correct": false
+        },
+        {
+          "text": "A pair of independent RADIUS servers with no HA election.",
+          "feedback": "Cluster mode uses a shared HA election and synchronization mechanism.",
+          "correct": false
+        }
+      ],
+      "correct_index": 0,
+      "correct_letter": "A"
+    },
+    {
+      "id": "Q30",
+      "product": "FortiAuthenticator",
+      "question": "The Low-priority member is active and the High-priority member recovers. Which option prevents routine failback?",
+      "options": [
+        {
+          "text": "Choose Favor healthy high priority node to preempt.",
+          "feedback": "That option explicitly returns active duty to the healthy High-priority node.",
+          "correct": false
+        },
+        {
+          "text": "Choose Minimize HA failovers so the current active remains until unavailable.",
+          "feedback": "This option keeps the Low-priority member active after recovery unless it becomes unavailable.",
+          "correct": true
+        },
+        {
+          "text": "Increase the heartbeat lost threshold to zero.",
+          "feedback": "The heartbeat threshold detects failures; it does not select the failback policy.",
+          "correct": false
+        },
+        {
+          "text": "Disable configuration synchronization on the standby.",
+          "feedback": "Disabling sync would undermine safe takeover rather than define the election preference.",
+          "correct": false
+        }
+      ],
+      "correct_index": 1,
+      "correct_letter": "B"
+    },
+    {
+      "id": "Q31",
+      "product": "FortiAuthenticator",
+      "question": "A Low-priority node has more monitored interfaces Up than the High node. Which input wins?",
+      "options": [
+        {
+          "text": "The High priority setting always wins regardless of links.",
+          "feedback": "The monitored-interface algorithm can override the static priority preference.",
+          "correct": false
+        },
+        {
+          "text": "The node with the newest firmware always becomes active.",
+          "feedback": "Firmware version is not the documented election input in this decision.",
+          "correct": false
+        },
+        {
+          "text": "The monitored-interface Up count takes precedence over static priority.",
+          "feedback": "The HA guide states that monitored interface link counts take precedence over the configured priority value.",
+          "correct": true
+        },
+        {
+          "text": "The node with the larger RADIUS user count wins.",
+          "feedback": "Authentication load is not the stated monitored-interface election criterion.",
+          "correct": false
+        }
+      ],
+      "correct_index": 2,
+      "correct_letter": "C"
+    },
+    {
+      "id": "Q32",
+      "product": "FortiAuthenticator",
+      "question": "What must be true before the High-priority node safely reclaims active duty?",
+      "options": [
+        {
+          "text": "It must simply answer one ping from the management subnet.",
+          "feedback": "Management reachability does not prove heartbeat, sync or stable monitored interfaces.",
+          "correct": false
+        },
+        {
+          "text": "It must clear all RADIUS sessions on the Low node.",
+          "feedback": "The documented failback process relies on HA state and synchronization, not manual session clearing.",
+          "correct": false
+        },
+        {
+          "text": "It must have a higher CPU utilization than the Low node.",
+          "feedback": "CPU utilization is not the priority override decision criterion.",
+          "correct": false
+        },
+        {
+          "text": "It must synchronize and remain stable through the configured recovery gates.",
+          "feedback": "The guide describes synchronization and stability before failback, including monitored-interface stability and an approximately five-minute synced period.",
+          "correct": true
+        }
+      ],
+      "correct_index": 3,
+      "correct_letter": "D"
+    },
+    {
+      "id": "Q33",
+      "product": "FortiPAM",
+      "question": "A remote wildcard user authenticates but the deployment uses a named-user license. What is the likely issue?",
+      "options": [
+        {
+          "text": "Wildcard remote-user support requires the Concurrent Logon license model.",
+          "feedback": "FortiPAM 1.9.0 explicitly limits the feature to Concurrent Logon licensing.",
+          "correct": true
+        },
+        {
+          "text": "The remote server must be changed from LDAP to TACACS+.",
+          "feedback": "The limitation is licensing, not a required remote authentication protocol change.",
+          "correct": false
+        },
+        {
+          "text": "The user must be created as a local static account first.",
+          "feedback": "The purpose of wildcard matching is to avoid per-user static entries.",
+          "correct": false
+        },
+        {
+          "text": "The secret must be converted to a shared folder.",
+          "feedback": "Secret storage location does not change the licensing prerequisite.",
+          "correct": false
+        }
+      ],
+      "correct_index": 0,
+      "correct_letter": "A"
+    },
+    {
+      "id": "Q34",
+      "product": "FortiPAM",
+      "question": "A wildcard user and an auto-provision rule both match the same remote identity. Which takes precedence?",
+      "options": [
+        {
+          "text": "The wildcard entry always overrides every auto-provision rule.",
+          "feedback": "The guide states the opposite precedence.",
+          "correct": false
+        },
+        {
+          "text": "The auto-provision rule has higher priority than wildcard matching.",
+          "feedback": "FortiPAM documents APL precedence when wildcard matching is enabled.",
+          "correct": true
+        },
+        {
+          "text": "The two entries merge their role permissions automatically.",
+          "feedback": "The product documents precedence rather than an automatic union of both rule results.",
+          "correct": false
+        },
+        {
+          "text": "The remote server chooses which FortiPAM rule runs.",
+          "feedback": "Rule selection is FortiPAM authorization logic, not an IdP decision.",
+          "correct": false
+        }
+      ],
+      "correct_index": 1,
+      "correct_letter": "B"
+    },
+    {
+      "id": "Q35",
+      "product": "FortiPAM",
+      "question": "Why should a wildcard user not be assigned to an approval role?",
+      "options": [
+        {
+          "text": "Approval roles require a separate NP7 hardware license.",
+          "feedback": "Approval roles are a FortiPAM workflow feature, not a FortiGate ASIC license.",
+          "correct": false
+        },
+        {
+          "text": "Wildcard users cannot authenticate through remote groups.",
+          "feedback": "The feature is specifically designed to match remote server or group users.",
+          "correct": false
+        },
+        {
+          "text": "Wildcard entries are not supported for notification-generating features such as approval roles.",
+          "feedback": "Fortinet explicitly warns against assigning wildcard users to notification-generating features.",
+          "correct": true
+        },
+        {
+          "text": "Concurrent Logon licensing disables all approval workflows.",
+          "feedback": "The limitation applies to wildcard user assignment, not all approval features.",
+          "correct": false
+        }
+      ],
+      "correct_index": 2,
+      "correct_letter": "C"
+    },
+    {
+      "id": "Q36",
+      "product": "FortiPAM",
+      "question": "What does Match all users in a remote server or group remove?",
+      "options": [
+        {
+          "text": "It removes remote authentication and uses local passwords only.",
+          "feedback": "Remote authentication remains the source of identity validation.",
+          "correct": false
+        },
+        {
+          "text": "It removes session counting from the license model.",
+          "feedback": "Concurrent Logon licensing still tracks active sessions.",
+          "correct": false
+        },
+        {
+          "text": "It bypasses FortiPAM roles and secret policies entirely.",
+          "feedback": "Wildcard matching still requires FortiPAM authorization controls.",
+          "correct": false
+        },
+        {
+          "text": "It removes the need for individual static FortiPAM user entries.",
+          "feedback": "The wildcard object matches remote users through the configured server/group instead of per-person local entries.",
+          "correct": true
+        }
+      ],
+      "correct_index": 3,
+      "correct_letter": "D"
+    },
+    {
+      "id": "Q37",
+      "product": "FortiSIEM",
+      "question": "An analyst needs current listening-port state during an incident. Which path is appropriate?",
+      "options": [
+        {
+          "text": "Run a live osquery from the Incident Investigation graph.",
+          "feedback": "The live action queries the current host state and returns results to the investigation.",
+          "correct": true
+        },
+        {
+          "text": "Wait for the next scheduled PH_OSQUERY_WIN event.",
+          "feedback": "Scheduled telemetry may be delayed and is not an on-demand snapshot.",
+          "correct": false
+        },
+        {
+          "text": "Search only historical Windows Security events.",
+          "feedback": "Historical events may not expose the current process-to-port relationship.",
+          "correct": false
+        },
+        {
+          "text": "Create a new correlation rule without querying the host.",
+          "feedback": "A rule evaluates event data; it does not request live endpoint state.",
+          "correct": false
+        }
+      ],
+      "correct_index": 0,
+      "correct_letter": "A"
+    },
+    {
+      "id": "Q38",
+      "product": "FortiSIEM",
+      "question": "What is required on a Windows host to use the built-in osquery framework?",
+      "options": [
+        {
+          "text": "A manually installed osquery daemon and custom database.",
+          "feedback": "The documented Windows Agent includes the osquery framework.",
+          "correct": false
+        },
+        {
+          "text": "A supported FortiSIEM Windows Agent; no separate host configuration is needed.",
+          "feedback": "The framework is built into the Windows Agent, so no separate osquery installation is required.",
+          "correct": true
+        },
+        {
+          "text": "A WMI script that translates SQL into PowerShell.",
+          "feedback": "FortiSIEM runs osquery through its agent integration, not a required WMI translation layer.",
+          "correct": false
+        },
+        {
+          "text": "A Linux Agent installed beside the Windows Agent.",
+          "feedback": "The lesson concerns Windows Agent osquery and does not require a Linux agent.",
+          "correct": false
+        }
+      ],
+      "correct_index": 1,
+      "correct_letter": "B"
+    },
+    {
+      "id": "Q39",
+      "product": "FortiSIEM",
+      "question": "Scheduled osquery results are missing from a Windows host. What should be checked?",
+      "options": [
+        {
+          "text": "Only the incident graph's Run Reports menu.",
+          "feedback": "That menu is used for live investigation, not scheduled template deployment.",
+          "correct": false
+        },
+        {
+          "text": "Only the ClickHouse shard replication factor.",
+          "feedback": "The template distribution path must be validated before storage tuning.",
+          "correct": false
+        },
+        {
+          "text": "Template Osquery selection, host association and the Apply action.",
+          "feedback": "The scheduled workflow requires a monitoring template, host association and Apply to distribute it.",
+          "correct": true
+        },
+        {
+          "text": "Only the Windows Event Log channel retention.",
+          "feedback": "Osquery scheduling is not controlled by Windows event-log retention.",
+          "correct": false
+        }
+      ],
+      "correct_index": 2,
+      "correct_letter": "C"
+    },
+    {
+      "id": "Q40",
+      "product": "FortiSIEM",
+      "question": "What does a PH_OSQUERY_WIN event most directly indicate?",
+      "options": [
+        {
+          "text": "An analyst ran a live query from the incident graph.",
+          "feedback": "Live query results are returned to the investigation and are not defined by that event prefix.",
+          "correct": false
+        },
+        {
+          "text": "The endpoint has no suspicious process or network activity.",
+          "feedback": "The event prefix identifies query output, not a universal clean-state conclusion.",
+          "correct": false
+        },
+        {
+          "text": "The Windows Agent is disconnected from FortiSIEM.",
+          "feedback": "The event indicates that query telemetry was generated and received.",
+          "correct": false
+        },
+        {
+          "text": "A scheduled Windows Agent osquery result entered the event pipeline.",
+          "feedback": "Scheduled template queries emit PH_OSQUERY_WIN events that can be used by reports and rules.",
+          "correct": true
+        }
+      ],
+      "correct_index": 3,
+      "correct_letter": "D"
+    },
+    {
+      "id": "Q41",
+      "product": "FortiSASE",
+      "question": "How many custom SPA applications can be defined for this monitoring feature?",
+      "options": [
+        {
+          "text": "Up to twenty custom applications with private IPv4 server addresses.",
+          "feedback": "FortiSASE documents a limit of 20 and requires a valid private IPv4 server address.",
+          "correct": true
+        },
+        {
+          "text": "Up to five applications using public DNS names.",
+          "feedback": "The documented limit and server-address requirement are different.",
+          "correct": false
+        },
+        {
+          "text": "Unlimited applications using IPv6-only addresses.",
+          "feedback": "The guide specifies up to 20 and a private IPv4 address.",
+          "correct": false
+        },
+        {
+          "text": "Up to fifty applications behind any Internet PoP.",
+          "feedback": "The limit is 20 custom applications hosted behind SPA Hubs.",
+          "correct": false
+        }
+      ],
+      "correct_index": 0,
+      "correct_letter": "A"
+    },
+    {
+      "id": "Q42",
+      "product": "FortiSASE",
+      "question": "Where do the SPA application monitoring probes originate and how often?",
+      "options": [
+        {
+          "text": "The remote endpoint agent sends TCP SYN probes hourly.",
+          "feedback": "The documented source is the Security PoP and the probe is ICMP.",
+          "correct": false
+        },
+        {
+          "text": "Fortinet Security PoPs initiate ICMP probes every second.",
+          "feedback": "The Feature Administration Guide describes one-second ICMP probes initiated by Security PoPs.",
+          "correct": true
+        },
+        {
+          "text": "The SPA Hub sends HTTP GET probes every minute.",
+          "feedback": "The guide specifies ICMP probes from Security PoPs, not HTTP from the hub.",
+          "correct": false
+        },
+        {
+          "text": "The private application sends UDP heartbeats to FortiSASE.",
+          "feedback": "The application is the probe target, not the monitoring source.",
+          "correct": false
+        }
+      ],
+      "correct_index": 1,
+      "correct_letter": "B"
+    },
+    {
+      "id": "Q43",
+      "product": "FortiSASE",
+      "question": "Which view exposes per-PoP measured latency, jitter and packet loss against thresholds?",
+      "options": [
+        {
+          "text": "The Connected Users page sorted by user group.",
+          "feedback": "Connected Users reports sessions, not application SLA measurements.",
+          "correct": false
+        },
+        {
+          "text": "The Device Manager inventory page for each FortiGate.",
+          "feedback": "Device Manager is not the SPA application monitoring metrics view.",
+          "correct": false
+        },
+        {
+          "text": "The SLA Failure tab, with historical Drilldown by Security PoP.",
+          "feedback": "The tab compares measured values and thresholds per PoP/hub connection; Drilldown shows history.",
+          "correct": true
+        },
+        {
+          "text": "The policy hit counter for the SPA firewall rule.",
+          "feedback": "Policy counters do not provide the per-PoP latency, jitter and loss series.",
+          "correct": false
+        }
+      ],
+      "correct_index": 2,
+      "correct_letter": "C"
+    },
+    {
+      "id": "Q44",
+      "product": "FortiSASE",
+      "question": "ICMP probes are healthy, but the internal web app returns TLS errors. What conclusion is correct?",
+      "options": [
+        {
+          "text": "The web application is fully healthy because ping succeeds.",
+          "feedback": "ICMP success does not test the web listener or its TLS handshake.",
+          "correct": false
+        },
+        {
+          "text": "The SPA Hub is necessarily routing to the wrong subnet.",
+          "feedback": "A healthy ICMP path does not establish a routing error.",
+          "correct": false
+        },
+        {
+          "text": "The monitoring feature automatically validates the application certificate.",
+          "feedback": "The feature uses ICMP and does not inspect the application's certificate.",
+          "correct": false
+        },
+        {
+          "text": "The IP path responds, but application-layer health remains unproven.",
+          "feedback": "ICMP validates host reachability and timing, not TCP listener, TLS certificate or application authentication.",
+          "correct": true
+        }
+      ],
+      "correct_index": 3,
+      "correct_letter": "D"
+    },
+    {
+      "id": "Q45",
+      "product": "Secure SD-WAN",
+      "question": "Which phase1 setting enables the peer bandwidth value exchange for this feature?",
+      "options": [
+        {
+          "text": "Enable peer-egress-shaping on an IKEv2 phase1 interface.",
+          "feedback": "The documented workflow requires IKEv2 and the peer-egress-shaping setting on the tunnel.",
+          "correct": true
+        },
+        {
+          "text": "Enable speedtest-server on the hub's WAN interface.",
+          "feedback": "Speed-test scheduling is a different mechanism from static peer shaping exchange.",
+          "correct": false
+        },
+        {
+          "text": "Enable sla-stickiness on the SD-WAN service rule.",
+          "feedback": "SLA stickiness controls session path persistence, not IKE shaping negotiation.",
+          "correct": false
+        },
+        {
+          "text": "Enable BGP add-path on the shortcut interface.",
+          "feedback": "BGP path advertisement is not the IKE peer-shaping exchange.",
+          "correct": false
+        }
+      ],
+      "correct_index": 0,
+      "correct_letter": "A"
+    },
+    {
+      "id": "Q46",
+      "product": "Secure SD-WAN",
+      "question": "When is the remote spoke's shaping value synchronized to the shortcut initiator?",
+      "options": [
+        {
+          "text": "Only after the first user packet crosses the tunnel.",
+          "feedback": "The value is exchanged during shortcut/IKE control-plane negotiation.",
+          "correct": false
+        },
+        {
+          "text": "The ADVPN shortcut-reply carries the peer value before regular IKE AUTH.",
+          "feedback": "The feature synchronizes the value in the shortcut reply, then exchanges it in IKE AUTH.",
+          "correct": true
+        },
+        {
+          "text": "During a DHCP lease renewal from the spoke LAN.",
+          "feedback": "DHCP is not involved in ADVPN peer egress shaping.",
+          "correct": false
+        },
+        {
+          "text": "Only when the hub sends a BGP route refresh.",
+          "feedback": "The documented value exchange is in IKEv2 notifications, not BGP.",
+          "correct": false
+        }
+      ],
+      "correct_index": 1,
+      "correct_letter": "B"
+    },
+    {
+      "id": "Q47",
+      "product": "Secure SD-WAN",
+      "question": "Spoke A is configured for 800 kbps and Spoke B for 500 kbps. What is the effective peer rate?",
+      "options": [
+        {
+          "text": "Use 800 kbps because the initiator controls the shortcut.",
+          "feedback": "The initiator does not override the remote peer's lower egress capability.",
+          "correct": false
+        },
+        {
+          "text": "Average both values to obtain 650 kbps.",
+          "feedback": "The documented behavior is minimum selection, not arithmetic averaging.",
+          "correct": false
+        },
+        {
+          "text": "Use 500 kbps, the lower of the two peer egress values.",
+          "feedback": "FortiOS applies the lower local/remote egress shaping value to the spoke-to-spoke shortcut.",
+          "correct": true
+        },
+        {
+          "text": "Use 1,300 kbps because both values are added.",
+          "feedback": "The feature does not sum the two peers' egress limits.",
+          "correct": false
+        }
+      ],
+      "correct_index": 2,
+      "correct_letter": "C"
+    },
+    {
+      "id": "Q48",
+      "product": "Secure SD-WAN",
+      "question": "The IKE SA is established, but no egress traffic-control counters appear. What should be checked?",
+      "options": [
+        {
+          "text": "Enable NPU offload on both peers to accelerate shaping.",
+          "feedback": "The documented limitation requires NPU offload to be disabled on the shaping device.",
+          "correct": false
+        },
+        {
+          "text": "Remove the traffic class and rely only on the IKE value.",
+          "feedback": "The IKE value advertises capacity; a shaping class/profile is still required.",
+          "correct": false
+        },
+        {
+          "text": "Replace IKEv2 with IKEv1 to restore negotiation.",
+          "feedback": "The feature depends on IKEv2 shortcut-reply and AUTH exchange.",
+          "correct": false
+        },
+        {
+          "text": "Disable NPU offload for shaping and verify the tunnel shaping profile.",
+          "feedback": "The guide states NPU offload is unsupported for this shaping path and requires the egress profile/class.",
+          "correct": true
+        }
+      ],
+      "correct_index": 3,
+      "correct_letter": "D"
+    },
+    {
+      "id": "Q49",
+      "product": "FortiGate",
+      "question": "A dynamic shaper entry exists, but the first device keeps its old rate after a second login. Which control-plane exchange matters most?",
+      "options": [
+        {
+          "text": "Inspect the RADIUS CoA update for the already authenticated device.",
+          "feedback": "The second login changes the concurrent-device count and requires CoA to revise the first device's VSA-derived rate.",
+          "correct": true
+        },
+        {
+          "text": "Inspect the FortiGate's DHCP lease renewal timer.",
+          "feedback": "DHCP lease timing does not recalculate the RADIUS subscriber share.",
+          "correct": false
+        },
+        {
+          "text": "Inspect the AP profile's VAP assignment list.",
+          "feedback": "Wireless VAP assignment is unrelated to the RADIUS dynamic shaper.",
+          "correct": false
+        },
+        {
+          "text": "Inspect the FortiAnalyzer parser for the RADIUS log.",
+          "feedback": "Parser normalization does not deliver the CoA update to FortiGate.",
+          "correct": false
+        }
+      ],
+      "correct_index": 0,
+      "correct_letter": "A"
+    },
+    {
+      "id": "Q50",
+      "product": "Secure SD-WAN",
+      "question": "Why should an operator test the spoke-to-spoke shortcut itself rather than only the parent tunnel?",
+      "options": [
+        {
+          "text": "The parent tunnel always carries all spoke-to-spoke data.",
+          "feedback": "ADVPN shortcuts can carry direct spoke-to-spoke traffic once established.",
+          "correct": false
+        },
+        {
+          "text": "The negotiated peer value and shaping profile apply to the shortcut overlay path.",
+          "feedback": "The feature exchanges values during shortcut formation and applies egress shaping to that tunnel interface.",
+          "correct": true
+        },
+        {
+          "text": "The hub automatically enforces both spoke egress limits.",
+          "feedback": "The documented feature applies the peer rate on each spoke's overlay egress.",
+          "correct": false
+        },
+        {
+          "text": "The shaping value is used only for underlay SLA probes.",
+          "feedback": "The value is used by the tunnel egress shaping mechanism, not SLA probe scheduling.",
+          "correct": false
+        }
+      ],
+      "correct_index": 1,
+      "correct_letter": "B"
+    }
+  ]
+}
