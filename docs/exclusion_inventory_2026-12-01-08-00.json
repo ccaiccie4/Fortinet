@@ -11,7 +11,7 @@
   },
   "discovery_before_topic_selection": true,
   "inventory_exists_before_topic_selection": true,
-  "topic_selection_started": false,
+  "topic_selection_started": true,
   "generation_started": false,
   "provenance": {
     "base_inventory_path": "docs/exclusion_inventory_2026-11-30-09-26.json",
@@ -7864,6 +7864,450 @@
     "topic_selection_not_started": true,
     "final_lesson_generation_started": false,
     "preselection_inventory_validation": "PASS",
-    "null_scenario_community_url_semantics": "null explicitly means no verified scenario/community URL was selected for that historical lesson; the required field is present."
+    "null_scenario_community_url_semantics": "null explicitly means no verified scenario/community URL was selected for that historical lesson; the required field is present.",
+    "topic_selection_started_after_inventory_publication": true
+  },
+  "selected_topics": [
+    {
+      "product": "FortiGate",
+      "lesson_subject": "Secure explicit proxy client-certificate blocklist enforcement at TLS handshake",
+      "primary_url": "https://docs.fortinet.com/document/fortigate/8.0.0/administration-guide/719300/secure-explicit-proxy-with-client-certificate-blocklist-enforcement-new",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "explicit-proxy-x509-client-certificate-validation-plus-fortiguard-mcdb-reputation-check-during-tls-handshake",
+      "workflow_transaction_fingerprint": "proxy-client-connects; FortiGate requests client certificate; validates trust and checks MCDB; listed certificate aborts TLS and denies proxy session; unlisted certificate continues to proxy policy evaluation and forwarding",
+      "failure_class": "malicious or revoked client certificate reaches secure explicit proxy because client-cert request, MCDB entitlement/connectivity, or blocklist enforcement is absent",
+      "evidence_pattern": "client-certificate and client-certificate-blocklist settings; FortiGuard MCDB entitlement and update status; TLS handshake alert; explicit-proxy event log; a valid CA chain alone does not prove MCDB clearance",
+      "remediation_path": "enable client-cert and client-certificate-blocklist; import issuing CA; maintain active FortiGuard subscription; test known-listed and unlisted certificates; inspect TLS and proxy logs",
+      "question_fingerprint": "identify the exact handshake-stage control that rejects a client certificate listed in MCDB versus ordinary CA-chain failure",
+      "diagram_topology_layout_fingerprint": "client with X509 cert -> FortiGate secure explicit proxy TLS gate -> MCDB reputation decision -> proxy policy -> internet; deny branch at handshake",
+      "comparison_notes": "Distinct from the historical explicit-web-proxy isolation/PAC workflow: this is certificate reputation enforcement inside TLS handshake, not user isolation or PAC handoff.",
+      "semantic_uniqueness": "PASS"
+    },
+    {
+      "product": "FortiManager",
+      "lesson_subject": "FortiManager 8.0 Firewall Users monitor: session visibility, method/group filtering, VDOM disambiguation and deauthentication",
+      "primary_url": "https://docs.fortinet.com/document/fortimanager/8.0.0/administration-guide/984148/firewall-users",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "centralized-live-firewall-user-session-monitor-aggregated-by-managed-fortigate-with-authentication-method-user-group-filters-and-deauthentication-action",
+      "workflow_transaction_fingerprint": "FortiManager Device Manager monitor queries currently logged-on firewall users; presents device/VDOM/method/group; filters table by method or user group; administrator selects session and issues deauthentication to owning FortiGate",
+      "failure_class": "user-session visibility is misread because same username exists in multiple VDOMs, filters hide the session, or deauthentication is attempted against the wrong device/context",
+      "evidence_pattern": "Device Manager > Monitor > Firewall Users; Method and User Group charts; VDOM column; compare with FortiGate user monitor and auth logs; a row proves a current reported session, not backend IdP health or end-to-end authorization",
+      "remediation_path": "filter by method and group; disambiguate device and VDOM; validate managed-device connectivity and admin profile; deauthenticate only the intended session; verify fresh authentication afterward",
+      "question_fingerprint": "choose the correct interpretation/action when the same username appears on two VDOMs with different authentication methods",
+      "diagram_topology_layout_fingerprint": "two FortiGate devices/VDOMs feed session rows to FortiManager monitor; method/group filters; targeted deauth command returns to selected FortiGate",
+      "comparison_notes": "Distinct from pxGrid connected-user enrichment and granular RBAC lessons: this is live FortiGate firewall-user session monitoring and deauthentication, not external identity enrichment or administrator permissions.",
+      "semantic_uniqueness": "PASS"
+    },
+    {
+      "product": "FortiAnalyzer",
+      "lesson_subject": "SIEM log parser lifecycle: priority matching, automatic device assignment, JSON field mapping and normalized Fabric log verification",
+      "primary_url": "https://docs.fortinet.com/document/fortianalyzer/8.0.0/administration-guide/353514/siem-log-parsers",
+      "scenario_community_url": "https://community.fortinet.com/blogs-103/bringing-cisco-meraki-mx-into-fortianalyzer-soc-third-party-log-parsing-with-fortiguard-soc-automation-plus-a-custom-parser-231260",
+      "feature_mechanism_fingerprint": "fortianalyzer-siem-log-parser-header-data_source-pattern-parser-rules-field_map-priority-and-assigned-parser-lifecycle",
+      "workflow_transaction_fingerprint": "raw third-party syslog arrives; enabled parsers are evaluated in priority order using data_source; matching parser rules extract fields and field_map writes normalized records to siemdb; assigned parser is associated with device/application; unmatched data falls to Generic SYSLOG parser",
+      "failure_class": "logs arrive but remain raw or are assigned to Generic SYSLOG because parser is missing, disabled, lower priority, wrong data_source, wrong application, or absent Fabric ADOM",
+      "evidence_pattern": "Incidents & Alerts > Log Parsers; parser priority/status/origin; Assigned Parsers; Data Parser Name filter; analyzer panel Parsed Fields/Activated Matcher/Activated Rules; No Data proves sample mismatch, not transport failure",
+      "remediation_path": "confirm Fabric ADOM and Security Automation entitlement; install FortiGuard parser or import JSON; validate sample; correct data_source and application; raise priority; confirm Assigned Parser and normalized Log View fields",
+      "question_fingerprint": "diagnose why syslog is visible but third-party events are absent from normalized SIEM views by tracing parser assignment and field_map",
+      "diagram_topology_layout_fingerprint": "Meraki/third-party syslog source -> FortiAnalyzer parser priority list -> data_source matcher -> rules/field_map -> siemdb/Fabric Log View; Generic SYSLOG fallback branch",
+      "comparison_notes": "Distinct from the 11/30 Syslog-over-TLS/OFTP ingestion lesson: transport and listener identity are not retaught; this lesson focuses on parser objects, matching priority, assignment and field normalization.",
+      "semantic_uniqueness": "PASS"
+    },
+    {
+      "product": "FortiSwitch",
+      "lesson_subject": "FortiSwitchOS 8.0 Layer-2 software NAT: VLAN-pair translation and host-map behavior",
+      "primary_url": "https://docs.fortinet.com/document/fortiswitch/8.0.0/fortiswitchos-cli-reference/912449/config-router",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortiswitch-layer2-software-ipv4-nat-vip-mapping-between-source-vlan-and-virtual-ip-vlan-using-host-map",
+      "workflow_transaction_fingerprint": "frame enters source VLAN; switch matches source IPv4 against host-map src/mask; forwarding uses configured VIP address on vip-if VLAN; return traffic is translated in reverse using the VLAN-pair mapping; no routed L3 gateway workflow is implied",
+      "failure_class": "overlapping endpoint address space or incorrect host-map/VLAN pairing causes translated host to be unreachable or identity to be inconsistent in the adjacent network",
+      "evidence_pattern": "config router nat show; src-if and vip-if VLAN membership; host-map src/vip/mask; test ARP/IP visibility on both VLANs; successful translation does not prove unrelated routing or firewall policy",
+      "remediation_path": "confirm supported FSR-108F/FSR-112F-POE/FSR-216F-POE model; define source and VIP VLANs; use explicit /32 host maps or deliberate subnet masks; validate both directions with packet capture and ARP tables",
+      "question_fingerprint": "select the correct source/VIP VLAN and host-map fields for translating overlapping IPv4 endpoints without creating an L3 routed interface",
+      "diagram_topology_layout_fingerprint": "inside VLAN with real host IPs -> FortiSwitch L2 NAT host-map -> outside VLAN with virtual IPs; bidirectional mapping arrows and model-support boundary",
+      "comparison_notes": "No prior FortiSwitch lesson covers L2 software NAT; historical PTP, routing and MAC-learning topics use different forwarding mechanisms.",
+      "semantic_uniqueness": "PASS"
+    },
+    {
+      "product": "FortiAP/Wireless",
+      "lesson_subject": "FortiAP 8.0 6-GHz channel-utilization visibility: radio-profile enablement and airtime interpretation",
+      "primary_url": "https://docs.fortinet.com/document/fortiap/8.0.0/fortiwifi-and-fortiap-configuration-guide/13665/whats-new-in-this-release",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortiap-8.0-gui-visibility-of-6ghz-channel-utilization-fed-by-radio-channel-utilization-monitoring-in-fortiap-profile",
+      "workflow_transaction_fingerprint": "administrator enables Monitor channel utilization on the selected FortiAP radio profile; managed AP samples channel occupancy; FortiGate wireless controller exposes per-radio 6-GHz utilization in GUI; engineer correlates utilization with clients, channel width, co-channel contention and RF environment",
+      "failure_class": "high 6-GHz channel utilization is misinterpreted as WAN congestion or raw throughput, or monitoring is disabled in the applied AP profile",
+      "evidence_pattern": "FortiAP profile radio setting Monitor channel utilization; 6-GHz radio channel-utilization display; client airtime and RF scan/counters; utilization indicates channel busy time, not application throughput or proof of malicious interference",
+      "remediation_path": "confirm AP model/firmware and profile binding; enable monitor channel utilization; correlate with client count, airtime, channel width and RF survey; change channel/power only after identifying contention or interference source",
+      "question_fingerprint": "distinguish channel-busy airtime from throughput and identify why 6-GHz utilization is unavailable when the radio profile lacks monitoring",
+      "diagram_topology_layout_fingerprint": "FortiGate wireless controller -> AP profile/radio -> 6-GHz channel occupancy samples -> GUI telemetry; parallel client airtime/interference inputs",
+      "comparison_notes": "Distinct from DARRP and CCA-threshold tuning: those change channel selection or assessment thresholds; this lesson teaches the 6-GHz utilization visibility/interpretation path.",
+      "semantic_uniqueness": "PASS"
+    },
+    {
+      "product": "FortiNAC",
+      "lesson_subject": "FortiNAC Global Model Configuration: vendor-scoped bulk model persistence and Save All versus Save Changed",
+      "primary_url": "https://docs.fortinet.com/document/fortinac/9.4.0/administration-guide/596815/global-model-configuration",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortinac-global-model-configuration-copies-vendor-specific-communication-isolation-vlan-radius-and-protocol-fields-into-database-device-models",
+      "workflow_transaction_fingerprint": "administrator selects same-vendor device models; copies model values from a reference device; Save All writes every displayed field including blanks, while Save only changed values writes orange-highlighted fields; FortiNAC later uses database model to communicate with devices",
+      "failure_class": "bulk model update overwrites valid per-device credentials or VLAN/RADIUS values because blank fields are included by Save All, or unsafe prompt characters break CLI polling",
+      "evidence_pattern": "Global Model Configuration warning and orange changed fields; model record values; subsequent CLI/SNMP poll and VLAN operation; successful save changes FortiNAC database model, not the physical device configuration",
+      "remediation_path": "use same-vendor selection; prefer Save only changed values for targeted credentials; review blanks before Save All; use supported characters; validate polling and isolation VLAN operations on a canary device",
+      "question_fingerprint": "choose Save All versus Save Changed when rotating shared switch credentials without erasing per-device isolation or RADIUS settings",
+      "diagram_topology_layout_fingerprint": "reference vendor device model -> bulk selector -> Save All or Save Changed branch -> FortiNAC model database -> later SNMP/SSH/VLAN interactions with devices",
+      "comparison_notes": "Distinct from interface-name preservation/model reconciliation: this is a bulk database-model write with blank-field semantics, not topology discovery or port-name reconciliation.",
+      "semantic_uniqueness": "PASS"
+    },
+    {
+      "product": "FortiNAC-F",
+      "lesson_subject": "FortiNAC-F 7.6.5 captive portal over NAT infrastructure: external portal, isolation VLAN DHCP and FortiGate policy return path",
+      "primary_url": "https://docs.fortinet.com/document/fortinac-f/7.6.5/captive-portal-over-nat-infrastructure/154158/use-cases",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortinac-f-external-captive-portal-session-correlation-for-windows-client-behind-natted-isolation-interface-with-fortinac-dhcp-and-fortigate-policy",
+      "workflow_transaction_fingerprint": "Windows client receives isolation address behind FortiGate NAT; FortiGate security-mode captive portal redirects to FortiNAC external portal; FortiNAC authenticates/authorizes client; FortiGate policy allows portal/DNS/DHCP and later production VLAN transition; DHCP provides new production address",
+      "failure_class": "portal loop or failed post-auth transition because FortiNAC is not exempted, DNS/DHCP path is blocked, FortiNAC is not DHCP server for isolation VLAN, or NAT hides/corrupts client session identity",
+      "evidence_pattern": "FortiGate isolation VLAN security-mode/captive portal external URL; DHCP lease and relay target; firewall policy hit counts for isolation-to-NAC, isolation-to-DNS/DHCP and production egress; FortiNAC portal/auth logs; portal page load alone does not prove production VLAN transition",
+      "remediation_path": "configure FortiNAC local portal; relay isolation VLAN DHCP to FortiNAC; configure FortiGate external portal URL and exempt FortiNAC/DNS; add required policies; verify client receives production VLAN lease after authentication",
+      "question_fingerprint": "trace why authentication succeeds at the external portal but the NATted client remains isolated because DHCP or FortiGate policy return path is missing",
+      "diagram_topology_layout_fingerprint": "Windows client -> NATted FortiGate isolation VLAN -> external captive portal on FortiNAC; DHCP relay to NAC; post-auth production VLAN and outbound policy branch",
+      "comparison_notes": "Distinct from VPN captive portal state-machine and SAML portal lessons: this is an L2 isolation VLAN/NAT/DHCP/external-portal topology with FortiGate policy dependencies.",
+      "semantic_uniqueness": "PASS"
+    },
+    {
+      "product": "FortiAuthenticator",
+      "lesson_subject": "FortiAuthenticator 8.0 SAML IdP custom multi-value assertion attributes sourced from user groups",
+      "primary_url": "https://docs.fortinet.com/document/fortiauthenticator/8.0.3/administration-guide/563028/fortiauthenticator-8-0-0",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortiauthenticator-user-group-scoped-custom-multi-value-saml-assertion-attribute-construction-and-logging",
+      "workflow_transaction_fingerprint": "user authenticates to FAC SAML IdP; FAC resolves local/LDAP group membership; configured user-group SAML Assertion Attributes are assembled into signed response; SP consumes multiple values for ADOM/role/authorization mapping; FAC records group/attribute changes and response-building debug events",
+      "failure_class": "SP receives missing or incomplete group/role values because user is not in expected FAC group, group source/filter is wrong, attribute name/value is misconfigured, or SP expects a different claim shape",
+      "evidence_pattern": "Authentication > User Management > User Groups > SAML Assertion Attributes; system logs for add/edit/delete; GUI debug logs identify groups used to build response; inspect decoded assertion at SP; SAML login success alone does not prove all multi-value claims were emitted or accepted",
+      "remediation_path": "verify user-group membership and LDAP filter; add exact attribute names and multiple values; test with local then LDAP user; inspect FAC debug logs and decoded SAML assertion; align SP claim mapping and admin profile",
+      "question_fingerprint": "determine why SAML authentication succeeds but a user receives only one ADOM or an incomplete role set when custom multi-value attributes are group-scoped",
+      "diagram_topology_layout_fingerprint": "local/LDAP user -> FAC group membership -> multi-value SAML attribute builder -> signed SAML response -> FortiManager/FortiAnalyzer SP ADOM/admin-profile mapping",
+      "comparison_notes": "Distinct from per-SP authorization and REST API provisioning of IdP resources: this is assertion payload construction from user-group attributes, not access gating or API resource management.",
+      "semantic_uniqueness": "PASS"
+    },
+    {
+      "product": "FortiPAM",
+      "lesson_subject": "FortiPAM 1.9 scheduled automatic password changing and verification through secret policies",
+      "primary_url": "https://docs.fortinet.com/document/fortipam/1.9.0/administration-guide/769846/creating-a-policy",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortipam-secret-policy-scheduler-for-daily-weekly-monthly-password-changing-plus-independent-password-verification-and-per-secret-overrides",
+      "workflow_transaction_fingerprint": "policy defines Automatic Password Changing state, start time, recurrence/repeat/occurs-on schedule and editability; policy is attached to target secret; password changer authenticates to target and changes account credential; secret stores new value; independent verification interval tests stored credential",
+      "failure_class": "scheduled rotation changes the wrong account or fails silently because policy is not attached to target secret, schedule is overridden, target changer cannot authenticate, or verification is disabled/misconfigured",
+      "evidence_pattern": "Secret Settings > Policies recurrence and Recursive preview; target secret policy assignment; Password Changer Status and audit logs; Automatic Password Verification result; a scheduled job entry does not prove the target accepted the new password",
+      "remediation_path": "attach policy to the target account secret, not launcher secret; validate changer template and target privilege; set start time/recurrence and editability intentionally; enable verification; reconcile credentials and test a controlled rotation",
+      "question_fingerprint": "distinguish target-account rotation from launcher-secret changes and choose a verification interval that detects failed password updates",
+      "diagram_topology_layout_fingerprint": "policy/scheduler -> target secret -> password changer session to target account -> new credential stored -> independent verification loop; launcher secret shown as separate object",
+      "comparison_notes": "Distinct from Web-API password changer scripting and AD password reconciliation: this is the secret-policy schedule engine and separate verification lifecycle.",
+      "semantic_uniqueness": "PASS"
+    },
+    {
+      "product": "FortiSIEM",
+      "lesson_subject": "FortiSIEM 7.5 license-embedded certificate for FortiGuard authentication and node mutual TLS",
+      "primary_url": "https://docs.fortinet.com/document/fortisiem/7.5.1/release-notes/385743/whats-new-in-7-5-1",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortisiem-new-license-file-embeds-client-certificate-used-for-fortiguard-authentication-and-mutual-authentication-during-node-addition",
+      "workflow_transaction_fingerprint": "administrator downloads non-legacy license key from FortiCare; uploads in Admin > License; embedded certificate becomes trust material for FortiGuard IOC/content/image-hash requests and mutual authentication in add-node workflow; node registration proceeds only with compatible license/cert state",
+      "failure_class": "post-upgrade FortiGuard content retrieval or node addition fails because pre-7.5 legacy license lacks the embedded certificate, or Supervisor resource prerequisite is unmet",
+      "evidence_pattern": "license type/file source; Admin > License upload status; FortiGuard authentication/content update logs; add-node mutual-auth logs; 7.5.1 Supervisor memory at least 32GB; license status alone does not prove the new certificate was installed",
+      "remediation_path": "after upgrade from pre-7.5, obtain the new non-legacy license key from FortiCare and upload it; verify FortiGuard and node-add workflows; increase Supervisor memory to 32GB before 7.5.1 upgrade",
+      "question_fingerprint": "diagnose why a FortiSIEM 7.5 node cannot be added after upgrade despite a nominally valid legacy license file",
+      "diagram_topology_layout_fingerprint": "FortiCare license download -> FortiSIEM license store/certificate -> FortiGuard mutual auth and new-node mutual TLS branches -> supervisor/collector node",
+      "comparison_notes": "Distinct from endpoint-agent certificates, API authentication, and ClickHouse retention/backup topics: this is license-file-embedded trust material for platform services and node enrollment.",
+      "semantic_uniqueness": "PASS"
+    },
+    {
+      "product": "FortiSASE",
+      "lesson_subject": "FortiSASE SCIM server provisioning from Entra ID, FortiAuthenticator or Okta SAML IdPs",
+      "primary_url": "https://docs.fortinet.com/document/fortisase/26.1.107/feature-administration-guide/678576/scim-server-support",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortisase-scim-server-as-service-provider-receiving-user-and-group-provisioning-from-external-saml-identity-provider",
+      "workflow_transaction_fingerprint": "FortiCare enables select-availability feature; IdP enterprise SCIM client is configured with FortiSASE SCIM endpoint/token; IdP pushes user/group create/update/deactivate operations; FortiSASE local SCIM objects feed remote-user identity and policy mapping; SAML authentication remains separate",
+      "failure_class": "users authenticate through SAML but are absent from FortiSASE group/policy mapping because SCIM provisioning is not enabled, instance mode is unsupported, or attribute/group mapping is wrong",
+      "evidence_pattern": "FortiSASE SCIM feature entitlement; IdP provisioning logs and endpoint/token status; local SCIM user/group objects; policy membership; successful SAML sign-in does not prove SCIM create/update/deprovision flow",
+      "remediation_path": "confirm select availability with FortiCare; verify IPsec remote-agent-only instance (not hybrid IPsec/SSL); configure correct SCIM client and token; test create/update/deactivate and group membership; reconcile unsupported delete behavior explicitly",
+      "question_fingerprint": "distinguish successful SAML authentication from failed SCIM provisioning when a new employee can log in but receives no group-based SPA policy",
+      "diagram_topology_layout_fingerprint": "Entra ID/Okta/FAC SCIM client -> SCIM endpoint/token -> FortiSASE user/group store -> SAML identity and access-policy mapping; IPsec-only eligibility gate",
+      "comparison_notes": "Distinct from FortiSASE SPA steering, BGP MED, or SAML remote-user identification: this is identity lifecycle provisioning via SCIM.",
+      "semantic_uniqueness": "PASS"
+    },
+    {
+      "product": "Secure SD-WAN",
+      "lesson_subject": "SD-WAN preferred source IP for local-out traffic on member egress interfaces",
+      "primary_url": "https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/486222/defining-a-preferred-source-ip-for-local-out-egress-interfaces-on-sd-wan-members",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "sdwan-member-preferred-source-ip-for-fortigate-originated-local-out-traffic-with-per-member-ecmp-egress-selection",
+      "workflow_transaction_fingerprint": "FortiGate local-out process selects SD-WAN zone route; member gateway ECMP routes are installed; each selected member applies preferred-source loopback IP instead of physical interface address; return routing must reach that loopback source through matching WAN path",
+      "failure_class": "FortiGate-originated DNS/FortiGuard/NTP/SNMP/syslog traffic exits the intended SD-WAN member but uses an unexpected source address or receives no return path because preferred source and routing are inconsistent",
+      "evidence_pattern": "config system sdwan member preferred-source; routing table ECMP routes to member gateways; packet capture on WAN shows source IP; compare local-out source selection with SLA probe source; a correct SD-WAN rule for transit traffic does not prove local-out source selection",
+      "remediation_path": "configure a stable loopback source per member; ensure provider/remote routing returns to each loopback; inspect ECMP and local-out packets; keep SLA probe source settings distinct; verify each local-out service",
+      "question_fingerprint": "identify why FortiGate-originated FortiGuard traffic fails over SD-WAN despite a healthy member when the selected egress uses an un-routable source IP",
+      "diagram_topology_layout_fingerprint": "FortiGate local-out process -> SD-WAN zone -> two member gateways with per-member loopback preferred-source IP -> WAN; return routes to loopbacks shown separately",
+      "comparison_notes": "Distinct from user-session egress NAT, underlay bandwidth steering, performance SLA tie-breaks and SD-WAN configuration portability: this is source-address selection for FortiGate-originated local-out traffic.",
+      "semantic_uniqueness": "PASS"
+    }
+  ],
+  "semantic_uniqueness_audit": {
+    "selected_topic_count": 12,
+    "passed": 12,
+    "failed": 0,
+    "method": "Manual feature/workflow/failure/evidence/remediation/question/diagram fingerprint review plus product-scoped lexical-neighbor scan against all 405 published lesson records.",
+    "comparisons": [
+      {
+        "product": "FortiGate",
+        "subject": "Secure explicit proxy client-certificate blocklist enforcement at TLS handshake",
+        "topHistoricalMatches": [
+          {
+            "date": "2026-11-25",
+            "subject": "Explicit web proxy isolation: PAC delivery, proxy-policy matching, and FortiIsolator handoff",
+            "score": 0.05405405405405406
+          },
+          {
+            "date": "2026-11-19",
+            "subject": "Proxy ARP on VLAN interfaces: turn intra-VLAN isolation into policy-controlled reachability",
+            "score": 0.029411764705882353
+          },
+          {
+            "date": "2026-11-30",
+            "subject": "FortiOS 8.0 custom tags and dynamic tag address groups: metadata-driven address membership without policy rewrites",
+            "score": 0.0196078431372549
+          }
+        ]
+      },
+      {
+        "product": "FortiManager",
+        "subject": "FortiManager 8.0 Firewall Users monitor: session visibility, method/group filtering, VDOM disambiguation and deauthentication",
+        "topHistoricalMatches": [
+          {
+            "date": "2026-11-27",
+            "subject": "Cisco pxGrid connected-user enrichment with Device Type and Session State",
+            "score": 0.15625
+          },
+          {
+            "date": "2026-11-29",
+            "subject": "Workspace Mode: add devices and policy packages without locking the ADOM",
+            "score": 0.08695652173913043
+          },
+          {
+            "date": "2026-11-21",
+            "subject": "FortiManager 8.0 time-based retention for Task Monitor and Event Log: log-max-days versus disk-quota retention",
+            "score": 0.08333333333333333
+          }
+        ]
+      },
+      {
+        "product": "FortiAnalyzer",
+        "subject": "SIEM log parser lifecycle: priority matching, automatic device assignment, JSON field mapping and normalized Fabric log verification",
+        "topHistoricalMatches": [
+          {
+            "date": "2026-11-20",
+            "subject": "FortiData incident ingestion: SIEM Xlog, siemdb insertion and event-handler boundaries",
+            "score": 0.11627906976744186
+          },
+          {
+            "date": "2026-11-30",
+            "subject": "Syslog-over-TLS ingestion: local certificate identity, OFTP listener and parser-to-SIEM normalization boundary",
+            "score": 0.1111111111111111
+          },
+          {
+            "date": "2026-11-13",
+            "subject": "FortiAnalyzer forwarding-mode log export: reliable TCP buffering, filters, exclusions and masking",
+            "score": 0.1
+          }
+        ]
+      },
+      {
+        "product": "FortiSwitch",
+        "subject": "FortiSwitchOS 8.0 Layer-2 software NAT: VLAN-pair translation and host-map behavior",
+        "topHistoricalMatches": [
+          {
+            "date": "2026-11-29",
+            "subject": "OSPF reference bandwidth and interface network type on routed VLAN interfaces",
+            "score": 0.1
+          },
+          {
+            "date": "2026-11-08",
+            "subject": "FortiLink-managed dual-signed FortiSwitchOS image verification: controller validation and pre-upgrade trust evidence",
+            "score": 0.08333333333333333
+          },
+          {
+            "date": "2026-11-13",
+            "subject": "OSPF on routed VLAN interfaces: reference bandwidth, cost consistency and network-type election",
+            "score": 0.08
+          }
+        ]
+      },
+      {
+        "product": "FortiAP/Wireless",
+        "subject": "FortiAP 8.0 6-GHz channel-utilization visibility: radio-profile enablement and airtime interpretation",
+        "topHistoricalMatches": [
+          {
+            "date": "2026-11-15",
+            "subject": "Clear Channel Assessment threshold tuning for high-density radios",
+            "score": 0.14814814814814814
+          },
+          {
+            "date": "2026-11-08",
+            "subject": "Wi-Fi 7 Multi-Link Operation: MLD link association, WPA3 prerequisites, radio-profile binding, and standalone behavior",
+            "score": 0.13636363636363635
+          },
+          {
+            "date": "2026-11-22",
+            "subject": "UNII-4 5GHz channels on FortiAP G-series Single-5G profiles",
+            "score": 0.1111111111111111
+          }
+        ]
+      },
+      {
+        "product": "FortiNAC",
+        "subject": "FortiNAC Global Model Configuration: vendor-scoped bulk model persistence and Save All versus Save Changed",
+        "topHistoricalMatches": [
+          {
+            "date": "2026-11-03",
+            "subject": "FortiNAC 9.4 RADIUS group ingestion: Fortinet-Group-Name parsing, profile-scoped group identity, and membership reconciliation",
+            "score": 0.18518518518518517
+          },
+          {
+            "date": "2026-11-27",
+            "subject": "MultiKnownHostEntries for SSH polling through device VIP failover",
+            "score": 0.10810810810810811
+          },
+          {
+            "date": "2026-11-20",
+            "subject": "Preserve Port Names and interface-model reconciliation: switch descriptions, Resync Interfaces and model rebuild boundaries",
+            "score": 0.10526315789473684
+          }
+        ]
+      },
+      {
+        "product": "FortiNAC-F",
+        "subject": "FortiNAC-F 7.6.5 captive portal over NAT infrastructure: external portal, isolation VLAN DHCP and FortiGate policy return path",
+        "topHistoricalMatches": [
+          {
+            "date": "2026-11-03",
+            "subject": "VPN captive portal state machine: identity-known versus agentless download, portal selection limits, and isolation release",
+            "score": 0.12121212121212122
+          },
+          {
+            "date": "2026-11-17",
+            "subject": "Dynamic Address Tags: REST API logon/logoff synchronization into FortiGate policy objects",
+            "score": 0.11904761904761904
+          },
+          {
+            "date": "2026-11-22",
+            "subject": "FortiNAC-F managed VDOM multi-tenancy with shared FortiLink infrastructure and tenant VLAN enforcement",
+            "score": 0.11904761904761904
+          }
+        ]
+      },
+      {
+        "product": "FortiAuthenticator",
+        "subject": "FortiAuthenticator 8.0 SAML IdP custom multi-value assertion attributes sourced from user groups",
+        "topHistoricalMatches": [
+          {
+            "date": "2026-11-27",
+            "subject": "FIDO authentication requirements for IdP-initiated SAML portal logins",
+            "score": 0.1111111111111111
+          },
+          {
+            "date": "2026-11-29",
+            "subject": "EAP-TLS Trusted CA mode: policy-level RADIUS response attributes",
+            "score": 0.1
+          },
+          {
+            "date": "2026-11-22",
+            "subject": "RADIUS client groups and authentication-profile separation in policy selection",
+            "score": 0.09375
+          }
+        ]
+      },
+      {
+        "product": "FortiPAM",
+        "subject": "FortiPAM 1.9 scheduled automatic password changing and verification through secret policies",
+        "topHistoricalMatches": [
+          {
+            "date": "2026-11-29",
+            "subject": "Access Authentication for secret viewing, editing and launch",
+            "score": 0.1875
+          },
+          {
+            "date": "2026-11-10",
+            "subject": "9. FortiPAM — Secret approval profiles, tiered review, time-bounded launch and revocation",
+            "score": 0.14814814814814814
+          },
+          {
+            "date": "2026-11-04",
+            "subject": "FortiPAM — Secret Gateway Chaining with reverse-service mutual TLS",
+            "score": 0.125
+          }
+        ]
+      },
+      {
+        "product": "FortiSIEM",
+        "subject": "FortiSIEM 7.5 license-embedded certificate for FortiGuard authentication and node mutual TLS",
+        "topHistoricalMatches": [
+          {
+            "date": "2026-11-23",
+            "subject": "Kubernetes audit-log webhook ingestion and collector TLS/authentication contract",
+            "score": 0.11363636363636363
+          },
+          {
+            "date": "2026-11-29",
+            "subject": "Security Fabric Discovery: root, shallow child and FortiClient user-store enrichment",
+            "score": 0.09523809523809523
+          },
+          {
+            "date": "2026-11-04",
+            "subject": "FortiSIEM — Automation Policies for incident notification, remediation and case creation",
+            "score": 0.09375
+          }
+        ]
+      },
+      {
+        "product": "FortiSASE",
+        "subject": "FortiSASE SCIM server provisioning from Entra ID, FortiAuthenticator or Okta SAML IdPs",
+        "topHistoricalMatches": [
+          {
+            "date": "2026-11-29",
+            "subject": "Secure Private Access server-to-client policy direction",
+            "score": 0.125
+          },
+          {
+            "date": "2026-11-07",
+            "subject": "FortiSASE pre-logon connectivity: get a new Windows device to Active Directory before first sign-in",
+            "score": 0.05555555555555555
+          },
+          {
+            "date": "2026-11-15",
+            "subject": "FortiSASE IP Management custom FortiExtender/LAN Extension control-plane subnet and BGP-save caveat",
+            "score": 0.05405405405405406
+          }
+        ]
+      },
+      {
+        "product": "Secure SD-WAN",
+        "subject": "SD-WAN preferred source IP for local-out traffic on member egress interfaces",
+        "topHistoricalMatches": [
+          {
+            "date": "2026-11-21",
+            "subject": "Session-affine SD-WAN load balancing using source-IP and source-destination-IP hash modes",
+            "score": 0.15151515151515152
+          },
+          {
+            "date": "2026-11-19",
+            "subject": "Monthly traffic quota steering for cost-aware SD-WAN members",
+            "score": 0.14285714285714285
+          },
+          {
+            "date": "2026-11-27",
+            "subject": "SD-WAN packet-duplication bandwidth thresholds across overlay or underlay interfaces",
+            "score": 0.125
+          }
+        ]
+      }
+    ],
+    "reviewed_at": "2026-12-01 08:00 America/Los_Angeles"
   }
 }
