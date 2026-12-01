@@ -103,16 +103,17 @@
     },
     {
       "product": "FortiAuthenticator",
-      "lesson_subject": "User-certificate private-key deletion after administrative export: one-time key custody control",
-      "primary_url": "https://docs.fortinet.com/document/fortiauthenticator/8.0.3/administration-guide/396299/policies",
+      "lesson_subject": "REST API bulk local-user provisioning, CSV reconciliation and request correlation",
+      "primary_url": "https://docs.fortinet.com/document/fortiauthenticator/8.0.0/rest-api-solution-guide/225090/fortiauthenticator-8-0-0",
       "scenario_community_url": null,
-      "feature_mechanism_fingerprint": "FortiAuthenticator 8.0 global Certificate Management > Policies > General deletes FAC-generated user private key after Export Key and Cert download (default enabled); public certificate remains and deletion is not revocation.",
-      "workflow_transaction_fingerprint": "FAC issues user cert/key -> administrator exports PKCS#12 -> global delete-after-download executes -> FAC key removed or retained -> endpoint copy remains separate; revocation separate.",
-      "failure_class": "Repeat PKCS#12 export expected after key deletion, or server-side key deletion mistaken for revoking endpoint copies.",
-      "evidence_pattern": "Global policy, End Entities user record, Export Key and Cert availability, certificate and revocation status; server-side deletion does not erase endpoint copies.",
-      "remediation_path": "Choose policy before mass export, secure delivery, back up keys only if policy requires re-download, verify endpoint installation, revoke separately for compromise.",
-      "question_fingerprint": "Distinguish private-key deletion after export from certificate revocation.",
-      "diagram_topology_layout_fingerprint": "FAC CA -> user cert/key -> PKCS#12 export -> delete/retain decision -> endpoint copy separate."
+      "feature_mechanism_fingerprint": "FortiAuthenticator 8.0 adds bulk POST/DELETE on `/api/v1/localusers/`, a `users` collection field, custom1/custom2/custom3 filters and an optional X-Request-ID header. The CSV endpoint imports/exports users asynchronously and supports `missing_users=keep|disable|delete` with task-status polling.",
+      "workflow_transaction_fingerprint": "Provisioning system authenticates with API-only admin -> POST users array -> FAC attempts each user -> 207 Multi-Status returns per-user codes/IDs -> GET reconciles; CSV POST creates task_id -> poll task endpoint -> import counts; bulk DELETE requires explicit filters.",
+      "failure_class": "HTTP 207 is mistaken for all-success, missing_users policy unintentionally disables/deletes accounts, unfiltered bulk DELETE is rejected, or request correlation is lost across distributed provisioning steps.",
+      "evidence_pattern": "Per-user status/ID in 207 response, GET reconciliation, X-Request-ID echoed in response metadata, CSV task_id and final inserted/updated/deleted counts, API-only admin trusted_hosts and API key. A 207 response is not atomic success.",
+      "remediation_path": "Use an API-only admin with trusted_hosts, test small batches, send X-Request-ID, inspect every per-user result, reconcile by GET, use missing_users=keep unless source-of-truth deletion is intended, poll CSV task to completion and use explicit delete filters.",
+      "question_fingerprint": "Explain why a bulk local-user POST can return HTTP 207 and how missing_users=delete changes CSV reconciliation risk.",
+      "diagram_topology_layout_fingerprint": "Provisioning source -> API-only admin auth -> localusers bulk POST -> per-user 207 outcomes -> GET reconcile; separate CSV import task -> task_id polling -> keep/disable/delete branch; X-Request-ID correlation rail.",
+      "comparison_notes": "Distinct from the historical REST API provisioning of external SAML IdP resources: this is local-user lifecycle/bulk reconciliation and per-record response semantics, not IdP object provisioning."
     },
     {
       "product": "FortiPAM",
@@ -217,6 +218,11 @@
       "product": "Secure SD-WAN",
       "candidate": "Overlay stickiness input-device tie-break",
       "reason": "Duplicate of existing zone service-SLA tie-break/input-device selection lesson."
+    },
+    {
+      "product": "FortiAuthenticator",
+      "candidate": "User-certificate private-key deletion after administrative export",
+      "reason": "Duplicate of 2026-11-12 certificate private-key lifecycle lesson: same delete-after-first-download mechanism."
     }
   ],
   "semantic_uniqueness_audit": {
@@ -275,10 +281,10 @@
       },
       {
         "product": "FortiAuthenticator",
-        "subject": "User-certificate private-key deletion after administrative export: one-time key custody control",
-        "max_same_product_jaccard": 0.365,
-        "closest_subject": "Certificate private-key lifecycle: delete generated user private key after first download",
-        "closest_date": "2026-11-12"
+        "subject": "REST API bulk local-user provisioning, CSV reconciliation and request correlation",
+        "max_same_product_jaccard": 0.095,
+        "closest_subject": "REST API self-service provisioning of external SAML IdP resources with Swagger-discovered schemas",
+        "closest_date": "2026-11-27"
       },
       {
         "product": "FortiPAM",
@@ -309,7 +315,7 @@
         "closest_date": "2026-11-20"
       }
     ],
-    "manual_review": "PASS: 10 semantically duplicate drafts were rejected before lesson generation; close-but-distinct pairs are explained per topic.",
+    "manual_review": "PASS after rejecting all same-product mechanism duplicates; the FortiAuthenticator topic is now bulk local-user API reconciliation, distinct from external SAML IdP resource provisioning.",
     "selection_gate": "PASS"
   }
 }
