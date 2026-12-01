@@ -1,0 +1,1270 @@
+{
+  "schema_version": "fortinet-question-bank-v3",
+  "generated_at_local": "2026-12-01 08:00 America/Los_Angeles",
+  "question_count": 50,
+  "choice_count": 200,
+  "feedback_count": 200,
+  "answer_distribution": {
+    "A": 13,
+    "B": 13,
+    "C": 13,
+    "D": 11
+  },
+  "choice_length_audit": {
+    "correct_average_words": 7.98,
+    "distractor_average_words": 7.17,
+    "maximum_within_question_spread_words": 5
+  },
+  "questions": [
+    {
+      "id": 1,
+      "product": "FortiGate",
+      "stem": "Which explicit-proxy settings create the certificate-reputation check during TLS negotiation?",
+      "options": [
+        {
+          "text": "Enable client-cert and keep client-certificate-blocklist enabled",
+          "feedback": "Correct. The proxy must request an X.509 client certificate; the blocklist option then checks it against MCDB during the TLS handshake."
+        },
+        {
+          "text": "Enable blocklist but leave client-cert disabled",
+          "feedback": "The blocklist switch alone does not request a certificate. Without the client-certificate exchange, there is no presented certificate for MCDB evaluation."
+        },
+        {
+          "text": "Disable empty-cert-action and enable proxy authentication",
+          "feedback": "Empty-certificate behavior is a separate decision. It does not turn on the client-certificate request or MCDB lookup."
+        },
+        {
+          "text": "Enable SSL inspection and URL category checks",
+          "feedback": "Those controls inspect traffic and destinations; they do not enable the explicit-proxy client-certificate reputation gate."
+        }
+      ],
+      "correct": "A",
+      "explanation": "The key dependency is the TLS client-certificate request followed by the MCDB check. The blocklist setting cannot evaluate a certificate that the proxy never requests."
+    },
+    {
+      "id": 2,
+      "product": "FortiGate",
+      "stem": "A presented client certificate is listed in MCDB. What should the proxy do?",
+      "options": [
+        {
+          "text": "Allow TLS, then deny only after URL classification",
+          "feedback": "That places the decision too late. FortiOS documents the MCDB check during the TLS handshake, before HTTP proxy policy processing."
+        },
+        {
+          "text": "Abort the TLS handshake and log the proxy denial",
+          "feedback": "Correct. A listed certificate causes the TLS handshake to be aborted, the proxy connection to be denied, and a log entry to be generated."
+        },
+        {
+          "text": "Replace the certificate with the FortiGate local certificate",
+          "feedback": "FortiGate does not rewrite a client identity into a trusted certificate. It rejects the handshake when the presented certificate is listed."
+        },
+        {
+          "text": "Redirect the user to a captive portal for reauthentication",
+          "feedback": "A captive portal is not the documented response to an MCDB hit. The secure explicit-proxy connection is denied at TLS setup."
+        }
+      ],
+      "correct": "B",
+      "explanation": "The blocklist is enforced during TLS negotiation. The expected outcome is an aborted handshake, denied proxy session, and log entry."
+    },
+    {
+      "id": 3,
+      "product": "FortiGate",
+      "stem": "Which evidence best separates a trust-chain failure from an MCDB block?",
+      "options": [
+        {
+          "text": "A successful DNS lookup for the proxy hostname",
+          "feedback": "DNS proves name resolution only. It says nothing about the certificate chain or FortiGuard certificate reputation."
+        },
+        {
+          "text": "A successful proxy policy match for the requested URL",
+          "feedback": "The HTTP policy stage may never be reached if TLS is aborted. A policy match does not isolate the certificate decision."
+        },
+        {
+          "text": "TLS capture plus proxy log and MCDB entitlement state",
+          "feedback": "Correct. The handshake trace shows when TLS stops, the proxy log records the denial, and subscription/update state establishes MCDB availability."
+        },
+        {
+          "text": "A ping to the FortiGate management interface",
+          "feedback": "Management reachability proves only that the appliance responds to ICMP; it does not validate the proxy TLS transaction."
+        }
+      ],
+      "correct": "C",
+      "explanation": "Use evidence from the same transaction: certificate request, TLS alert/abort, proxy event, and MCDB availability. A successful CA chain alone does not prove reputation clearance."
+    },
+    {
+      "id": 4,
+      "product": "FortiGate",
+      "stem": "What prerequisite makes the MCDB reputation lookup usable on the secure explicit proxy?",
+      "options": [
+        {
+          "text": "An active FortiGuard subscription for MCDB access",
+          "feedback": "Correct. Fortinet states that an active FortiGuard subscription is required to use the Malicious Certificate Database."
+        },
+        {
+          "text": "A separate SD-WAN health check for every proxy client",
+          "feedback": "SD-WAN health checks select WAN paths. They do not provide the certificate-reputation database."
+        },
+        {
+          "text": "A dedicated RADIUS accounting server for the proxy",
+          "feedback": "RADIUS accounting is not the MCDB entitlement or lookup mechanism used by the TLS proxy feature."
+        },
+        {
+          "text": "A local CRL file containing every endpoint certificate",
+          "feedback": "A CRL is a separate certificate-revocation mechanism. The documented feature checks FortiGuard MCDB."
+        }
+      ],
+      "correct": "A",
+      "explanation": "The MCDB is a FortiGuard service. A proxy configuration can be syntactically correct while the reputation data prerequisite is absent."
+    },
+    {
+      "id": 5,
+      "product": "FortiManager",
+      "stem": "What does the FortiManager 8.0 Firewall Users monitor primarily report?",
+      "options": [
+        {
+          "text": "All user accounts stored in the configured LDAP directory",
+          "feedback": "That describes an identity repository, not the live firewall-user monitor. The monitor displays users currently logged in to managed FortiGates."
+        },
+        {
+          "text": "Currently logged-in firewall users grouped by FortiGate",
+          "feedback": "Correct. It is a live operational view of firewall-user sessions, including method and group context."
+        },
+        {
+          "text": "Every firewall policy that references a user group",
+          "feedback": "Policy references are configuration objects. The monitor is about current sessions, not all policy definitions."
+        },
+        {
+          "text": "All historical authentication events from every ADOM",
+          "feedback": "Historical event search is a logging function. The Firewall Users monitor is a current-session view."
+        }
+      ],
+      "correct": "B",
+      "explanation": "The monitor is scoped to currently logged-in firewall users and organizes them by the managed FortiGate."
+    },
+    {
+      "id": 6,
+      "product": "FortiManager",
+      "stem": "The same username appears twice on one FortiGate. What should you inspect before deauthenticating?",
+      "options": [
+        {
+          "text": "The FortiGuard package version on the device",
+          "feedback": "Package version does not disambiguate a live firewall-user session."
+        },
+        {
+          "text": "The firewall policy sequence number only",
+          "feedback": "Policy order may affect traffic, but it does not identify which VDOM owns the displayed session."
+        },
+        {
+          "text": "The VDOM column and owning device context",
+          "feedback": "Correct. FortiManager exposes a VDOM column specifically to distinguish users that exist in different VDOMs."
+        },
+        {
+          "text": "The global administrator idle timeout setting",
+          "feedback": "That setting governs administrator sessions, not the VDOM identity of a firewall-user session."
+        }
+      ],
+      "correct": "C",
+      "explanation": "Always identify the owning FortiGate and VDOM before acting. A username is not necessarily unique across VDOMs."
+    },
+    {
+      "id": 7,
+      "product": "FortiManager",
+      "stem": "What does the Deauthenticate toolbar action do in this monitor?",
+      "options": [
+        {
+          "text": "Deletes the user from the external identity provider",
+          "feedback": "The monitor does not administer the directory account. It acts on the selected firewall-user session."
+        },
+        {
+          "text": "Removes the user from every firewall user group",
+          "feedback": "Group membership is an authorization source; deauthentication does not rewrite group membership."
+        },
+        {
+          "text": "Reinstalls the authentication policy on the FortiGate",
+          "feedback": "The action is a session operation, not a policy-package installation or configuration deployment."
+        },
+        {
+          "text": "Terminates the selected live firewall-user session",
+          "feedback": "Correct. It deauthenticates the selected user on the owning FortiGate; a later login evaluates the current authentication path."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Deauthentication forces a fresh session. It does not repair a bad group mapping or disable the external account."
+    },
+    {
+      "id": 8,
+      "product": "FortiManager",
+      "stem": "Which filters are explicitly available in the Firewall Users monitor?",
+      "options": [
+        {
+          "text": "Authentication Method and User Group",
+          "feedback": "Correct. The charts above the table can filter sessions by authentication method and user group."
+        },
+        {
+          "text": "Source country and destination application",
+          "feedback": "Those are traffic-analysis dimensions, not the documented Firewall Users monitor filters."
+        },
+        {
+          "text": "Firmware build and interface speed",
+          "feedback": "Those are device/port attributes and do not filter the live firewall-user session table."
+        },
+        {
+          "text": "Policy package and installation status",
+          "feedback": "Those are configuration-management attributes, not session-authentication filters."
+        }
+      ],
+      "correct": "A",
+      "explanation": "The documented filters are based on Method and User Group. Use them to narrow the live session table before selecting a user."
+    },
+    {
+      "id": 9,
+      "product": "FortiAnalyzer",
+      "stem": "Which three logical sections make up a custom SIEM log parser?",
+      "options": [
+        {
+          "text": "Transport, certificate, and listener configuration",
+          "feedback": "Those describe secure log ingestion. They are not the parser's documented JSON structure."
+        },
+        {
+          "text": "Header, data_source, and parser rules/field_map",
+          "feedback": "Correct. The header identifies the parser, data_source matches raw messages, and parser rules plus field_map normalize values."
+        },
+        {
+          "text": "Device inventory, report schedule, and alert email",
+          "feedback": "Those are management/reporting objects, not the parser schema."
+        },
+        {
+          "text": "ADOM, administrator, and retention quota",
+          "feedback": "Those describe administrative scope and storage, not message parsing."
+        }
+      ],
+      "correct": "B",
+      "explanation": "The parser schema separates identity, source matching, and extraction/normalization. Each section has a different troubleshooting purpose."
+    },
+    {
+      "id": 10,
+      "product": "FortiAnalyzer",
+      "stem": "Two parsers can match the same raw message. Which setting controls which parser is evaluated first?",
+      "options": [
+        {
+          "text": "The device serial number order",
+          "feedback": "Serial-number order does not define parser evaluation priority."
+        },
+        {
+          "text": "The ADOM creation timestamp",
+          "feedback": "ADOM age is not the parser ordering control."
+        },
+        {
+          "text": "The parser priority order in the Log Parsers table",
+          "feedback": "Correct. Parsers are listed in priority order and can be moved up or down."
+        },
+        {
+          "text": "The syslog source port number",
+          "feedback": "The source port is a transport attribute, not the parser priority setting."
+        }
+      ],
+      "correct": "C",
+      "explanation": "When patterns overlap, parser priority matters. A broad parser placed first can capture messages intended for a more specific parser."
+    },
+    {
+      "id": 11,
+      "product": "FortiAnalyzer",
+      "stem": "A third-party device appears in Assigned Parsers as Generic SYSLOG. What does that most strongly indicate?",
+      "options": [
+        {
+          "text": "The FortiAnalyzer transport listener is necessarily down",
+          "feedback": "If a device is assigned a parser, raw messages may already be arriving; Generic SYSLOG is a fallback assignment."
+        },
+        {
+          "text": "The device has been fully normalized into every Fabric field",
+          "feedback": "Generic SYSLOG does not prove that source-specific fields were extracted."
+        },
+        {
+          "text": "The device has an invalid FortiGate serial number",
+          "feedback": "Third-party SIEM devices do not require a FortiGate serial number for parser assignment."
+        },
+        {
+          "text": "No specific parser matched the raw messages",
+          "feedback": "Correct. Unmatched raw logs are assigned to Generic SYSLOG, so inspect parser patterns and application assignment."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Generic SYSLOG is a fallback for unmatched messages. It is not evidence that the intended vendor parser matched or normalized the events."
+    },
+    {
+      "id": 12,
+      "product": "FortiAnalyzer",
+      "stem": "The parser analyzer panel returns No Data for a pasted sample. What is the right next interpretation?",
+      "options": [
+        {
+          "text": "The sample did not match the parser's configured patterns",
+          "feedback": "Correct. No Data indicates a parser/sample mismatch; it does not prove that syslog transport is broken."
+        },
+        {
+          "text": "The FortiAnalyzer disk is necessarily full",
+          "feedback": "Storage pressure is a different failure class and is not established by a parser test result."
+        },
+        {
+          "text": "The device has been automatically authorized",
+          "feedback": "Authorization is separate from whether a sample matches the parser rules."
+        },
+        {
+          "text": "The parser's field_map has already written the event",
+          "feedback": "No Data means the analyzer did not produce parsed fields from that sample."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Use the analyzer panel to inspect parsed fields, matchers, and rules. No Data narrows the issue to sample matching or parser logic."
+    },
+    {
+      "id": 13,
+      "product": "FortiSwitch",
+      "stem": "Which fields define the Layer-2 NAT source and virtual-address VLAN pair?",
+      "options": [
+        {
+          "text": "The management VLAN and the FortiLink interface",
+          "feedback": "Those are management/control interfaces, not the documented L2 NAT VLAN pair."
+        },
+        {
+          "text": "The source VLAN in src-if and VIP VLAN in vip-if",
+          "feedback": "Correct. `src-if` contains original host addresses and `vip-if` contains the virtual addresses shown for those hosts."
+        },
+        {
+          "text": "A routed VLAN interface and a BGP neighbor",
+          "feedback": "Those are Layer-3 routing objects and are not the L2 NAT configuration pair."
+        },
+        {
+          "text": "A physical port and an IPsec tunnel interface",
+          "feedback": "The documented NAT object refers to VLAN names, not an IPsec tunnel."
+        }
+      ],
+      "correct": "B",
+      "explanation": "Layer-2 NAT is configured around a source VLAN and a VIP VLAN. The host-map entries connect original IPv4 addresses to virtual IPv4 addresses."
+    },
+    {
+      "id": 14,
+      "product": "FortiSwitch",
+      "stem": "When a host-map should translate one individual endpoint, which mask is appropriate?",
+      "options": [
+        {
+          "text": "A /24 mask for the entire source subnet",
+          "feedback": "A /24 applies a range, not an individual endpoint."
+        },
+        {
+          "text": "A /16 mask for all adjacent VLANs",
+          "feedback": "A /16 is broader still and may unintentionally map many addresses."
+        },
+        {
+          "text": "A /32 mask for the individual host",
+          "feedback": "Correct. The CLI reference specifies /32 for individual hosts."
+        },
+        {
+          "text": "A wildcard mask matching the physical port number",
+          "feedback": "The host-map mask applies to the source and VIP address ranges, not the port identifier."
+        }
+      ],
+      "correct": "C",
+      "explanation": "Use /32 for one host. Broader masks must be deliberate because they change the address range covered by the mapping."
+    },
+    {
+      "id": 15,
+      "product": "FortiSwitch",
+      "stem": "What is the documented NAT type accepted by config router nat?",
+      "options": [
+        {
+          "text": "PAT with dynamic port translation",
+          "feedback": "The documented FortiSwitch L2 NAT command accepts only the VIP type."
+        },
+        {
+          "text": "NPTv6 prefix translation",
+          "feedback": "The documented host-map fields are IPv4 addresses and do not describe NPTv6."
+        },
+        {
+          "text": "Transparent MAC rewrite",
+          "feedback": "The feature is described as Layer-2 software NAT, but its host-map fields are IPv4 src and VIP addresses."
+        },
+        {
+          "text": "VIP address translation",
+          "feedback": "Correct. The CLI reference states that `type vip` is required and is the only accepted value."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Do not import FortiGate NAT terminology blindly. FortiSwitchOS documents a specific VIP mapping type for this Layer-2 software NAT."
+    },
+    {
+      "id": 16,
+      "product": "FortiSwitch",
+      "stem": "Which hardware scope is documented for FortiSwitchOS 8.0 Layer-2 NAT?",
+      "options": [
+        {
+          "text": "FSR-108F, FSR-112F-POE, and FSR-216F-POE",
+          "feedback": "Correct. Those are the three models listed in the FortiSwitchOS 8.0 new-features guide."
+        },
+        {
+          "text": "All FortiSwitch 200-series and 400-series models",
+          "feedback": "The new-feature guide lists specific FSR models, not all 200/400-series devices."
+        },
+        {
+          "text": "Only FS-3032G and FS-2048F data-center switches",
+          "feedback": "Those models are listed for other features, not the Layer-2 NAT support statement."
+        },
+        {
+          "text": "Every FortiSwitch model running 8.0.0",
+          "feedback": "Firmware version alone does not make the feature available on every hardware platform."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Model support is a prerequisite. Verify the exact FSR model before designing around Layer-2 NAT."
+    },
+    {
+      "id": 17,
+      "product": "FortiAP/Wireless",
+      "stem": "What does a high channel-utilization value most directly describe?",
+      "options": [
+        {
+          "text": "The AP's measured Internet throughput in megabits per second",
+          "feedback": "Channel utilization is an airtime-occupancy signal, not a throughput counter."
+        },
+        {
+          "text": "The proportion of time the radio channel is busy",
+          "feedback": "Correct. Interpret it as channel busy time and correlate with clients, rates, contention, and interference."
+        },
+        {
+          "text": "The percentage of clients using WPA3 authentication",
+          "feedback": "Security mode distribution is unrelated to channel occupancy."
+        },
+        {
+          "text": "The percentage of CAPWAP control packets retransmitted",
+          "feedback": "CAPWAP reliability is a different control-plane metric."
+        }
+      ],
+      "correct": "B",
+      "explanation": "Channel utilization indicates busy airtime. It does not identify the cause of that airtime or directly measure application throughput."
+    },
+    {
+      "id": 18,
+      "product": "FortiAP/Wireless",
+      "stem": "Where is Monitor channel utilization enabled for the 6-GHz radio?",
+      "options": [
+        {
+          "text": "In the FortiGate firewall policy logging section",
+          "feedback": "Firewall policy logging does not configure AP radio measurements."
+        },
+        {
+          "text": "In the RADIUS server group assigned to the SSID",
+          "feedback": "RADIUS controls authentication and authorization, not radio channel monitoring."
+        },
+        {
+          "text": "In the FortiAP profile under the intended radio settings",
+          "feedback": "Correct. The FortiAP profile contains the per-radio Monitor channel utilization option."
+        },
+        {
+          "text": "In the DHCP server options for the client VLAN",
+          "feedback": "DHCP options do not enable AP channel-utilization monitoring."
+        }
+      ],
+      "correct": "C",
+      "explanation": "Check the model-specific profile and the specific radio. A setting on another radio does not prove the 6-GHz radio is monitored."
+    },
+    {
+      "id": 19,
+      "product": "FortiAP/Wireless",
+      "stem": "How does channel-utilization monitoring differ from DARRP?",
+      "options": [
+        {
+          "text": "Both functions only change transmit power automatically",
+          "feedback": "That does not describe either feature accurately."
+        },
+        {
+          "text": "DARRP disables all radios when a channel is busy",
+          "feedback": "DARRP evaluates utilization/interference and selects a clearer channel; it does not simply disable all radios."
+        },
+        {
+          "text": "Monitoring replaces the AP's channel-plan configuration",
+          "feedback": "Monitoring exposes a measurement; it does not replace the channel plan."
+        },
+        {
+          "text": "Monitoring exposes airtime; DARRP uses measurements to select channels",
+          "feedback": "Correct. One is observability, while DARRP is an automated channel-selection function."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Separate the measurement from the control loop. Use the utilization evidence before changing DARRP or manually moving channels."
+    },
+    {
+      "id": 20,
+      "product": "FortiAP/Wireless",
+      "stem": "A 6-GHz radio reports high utilization with few associated clients. What is the best next step?",
+      "options": [
+        {
+          "text": "Correlate airtime, retries, channel width and RF survey data",
+          "feedback": "Correct. A high value with few clients warrants investigation of interference, co-channel activity, rates, and measurement context."
+        },
+        {
+          "text": "Increase transmit power on every AP immediately",
+          "feedback": "Power changes can worsen co-channel contention and should follow evidence."
+        },
+        {
+          "text": "Assume the FortiGate WAN link is saturated",
+          "feedback": "Channel utilization is a radio metric and does not establish WAN congestion."
+        },
+        {
+          "text": "Disable the 6-GHz radio until the value falls",
+          "feedback": "Disabling the radio hides the symptom and may remove service without identifying the cause."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Use multiple radio observables and a survey to determine why the channel is busy. Do not equate airtime with WAN throughput."
+    },
+    {
+      "id": 21,
+      "product": "FortiNAC",
+      "stem": "What is the most important difference between Save All and Save only changed values?",
+      "options": [
+        {
+          "text": "Save All updates only orange fields; Save Changed copies blanks",
+          "feedback": "That reverses the documented behavior."
+        },
+        {
+          "text": "Save All copies every displayed field, including blanks",
+          "feedback": "Correct. Save only changed values copies only fields modified in the dialog and highlighted in orange."
+        },
+        {
+          "text": "Both options push the selected settings directly to the physical switches",
+          "feedback": "The values are stored in FortiNAC's device-model database; they are not sent to the device."
+        },
+        {
+          "text": "Save Changed copies the source model to every vendor family",
+          "feedback": "The operation is vendor/model-specific and applies to selected devices of the same vendor."
+        }
+      ],
+      "correct": "B",
+      "explanation": "Save All can overwrite populated fields with blanks. Use Save only changed values for a targeted credential update."
+    },
+    {
+      "id": 22,
+      "product": "FortiNAC",
+      "stem": "Why can Save All unexpectedly break polling after a bulk model update?",
+      "options": [
+        {
+          "text": "It changes the FortiNAC database encryption key",
+          "feedback": "That is not the behavior documented for Global Model Configuration."
+        },
+        {
+          "text": "It forces a firmware upgrade on every selected switch",
+          "feedback": "The operation does not perform firmware installation."
+        },
+        {
+          "text": "It copies blank fields from the dialog into selected models",
+          "feedback": "Correct. Save All writes every displayed field, including blanks, to each selected device model."
+        },
+        {
+          "text": "It automatically deletes the network-device inventory entries",
+          "feedback": "The operation updates model configuration records; it does not delete inventory devices."
+        }
+      ],
+      "correct": "C",
+      "explanation": "The warning about blank fields is central to safe use. Review the source model before using Save All."
+    },
+    {
+      "id": 23,
+      "product": "FortiNAC",
+      "stem": "What does a successful Global Model Configuration save prove?",
+      "options": [
+        {
+          "text": "The physical switch accepted every new CLI setting",
+          "feedback": "The feature stores model data in FortiNAC; it does not send the configuration to the device."
+        },
+        {
+          "text": "The switch rebooted with the new isolation VLAN",
+          "feedback": "A database-model save does not reboot or reconfigure the switch."
+        },
+        {
+          "text": "The device's running configuration was replaced",
+          "feedback": "The model is used for future interaction; the device running configuration is separate."
+        },
+        {
+          "text": "The FortiNAC database model was updated",
+          "feedback": "Correct. A subsequent SSH/SNMP poll or VLAN operation is needed to prove the device interaction works."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Model persistence and device configuration are separate stages. Verify the later communication and control operation."
+    },
+    {
+      "id": 24,
+      "product": "FortiNAC",
+      "stem": "Which credential naming practice reduces CLI prompt-parsing problems?",
+      "options": [
+        {
+          "text": "Use letters, numbers and hyphens in names and security strings",
+          "feedback": "Correct. Fortinet warns that characters such as # may be interpreted as a CLI prompt and that Cisco restricts @ and #."
+        },
+        {
+          "text": "Use # and @ as separators in every SNMP credential",
+          "feedback": "Those characters can interfere with prompt handling or be restricted by the device vendor."
+        },
+        {
+          "text": "Use spaces and shell metacharacters for readability",
+          "feedback": "Special characters can make device interaction unreliable."
+        },
+        {
+          "text": "Use a different punctuation set for every polling attempt",
+          "feedback": "Changing characters does not solve a prompt-parsing or vendor restriction."
+        }
+      ],
+      "correct": "A",
+      "explanation": "FortiNAC reads device output and prompts. Keep names and security strings within the documented safe character set."
+    },
+    {
+      "id": 25,
+      "product": "FortiNAC-F",
+      "stem": "In the documented NAT captive-portal design, where is the external portal hosted?",
+      "options": [
+        {
+          "text": "On the Windows client as a local service",
+          "feedback": "The Windows client is redirected to the external portal; it does not host the FortiNAC portal."
+        },
+        {
+          "text": "On the FortiNAC appliance",
+          "feedback": "Correct. FortiGate is configured for an external captive portal whose URL points to FortiNAC."
+        },
+        {
+          "text": "On the ISP's DNS resolver",
+          "feedback": "DNS assists name resolution but does not host the captive portal."
+        },
+        {
+          "text": "On the FortiSwitch management interface",
+          "feedback": "The documented topology uses FortiGate and FortiNAC, not a switch-hosted portal."
+        }
+      ],
+      "correct": "B",
+      "explanation": "FortiNAC hosts the portal while FortiGate enforces the captive-portal redirect on the isolation VLAN."
+    },
+    {
+      "id": 26,
+      "product": "FortiNAC-F",
+      "stem": "In the reference design, where does the isolation VLAN's DHCP service point?",
+      "options": [
+        {
+          "text": "To the production VLAN's default gateway only",
+          "feedback": "The design specifically uses FortiNAC as the DHCP server for the isolation VLAN."
+        },
+        {
+          "text": "To the FortiGate's local DHCP pool only",
+          "feedback": "FortiGate relays the isolation VLAN DHCP traffic to FortiNAC in the documented design."
+        },
+        {
+          "text": "To FortiNAC, which provides DHCP for the isolation VLAN",
+          "feedback": "Correct. DHCP relay must reach FortiNAC so the client receives its isolation address."
+        },
+        {
+          "text": "To the external SAML identity provider",
+          "feedback": "The identity provider handles authentication, not the DHCP lease."
+        }
+      ],
+      "correct": "C",
+      "explanation": "The client needs an isolation lease before it can reach the portal. The reference design makes FortiNAC the DHCP server for that VLAN."
+    },
+    {
+      "id": 27,
+      "product": "FortiNAC-F",
+      "stem": "The portal page loads, but the client loops back after authentication. Which path should be checked first?",
+      "options": [
+        {
+          "text": "The FortiNAC administrator's GUI idle timeout",
+          "feedback": "The administrator idle timeout does not explain the endpoint's captive-portal path."
+        },
+        {
+          "text": "The FortiSwitch firmware upgrade schedule",
+          "feedback": "Firmware scheduling is unrelated to the documented DHCP and policy sequence."
+        },
+        {
+          "text": "The endpoint's browser cache only",
+          "feedback": "A browser cache issue is possible but should not precede checking the required network path."
+        },
+        {
+          "text": "FortiNAC/DNS exemptions and isolation-to-NAC DHCP/DNS policies",
+          "feedback": "Correct. The portal must reach FortiNAC, and the client must obtain the required lease and policy access."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Portal reachability is only one stage. Verify the exemption and the isolation-to-NAC DNS/DHCP policies before changing portal content."
+    },
+    {
+      "id": 28,
+      "product": "FortiNAC-F",
+      "stem": "What is the strongest proof that post-authentication network admission completed?",
+      "options": [
+        {
+          "text": "The client receives a production-VLAN lease and reaches the intended egress path",
+          "feedback": "Correct. A portal success page alone does not prove the client transitioned to production addressing."
+        },
+        {
+          "text": "The external portal HTML rendered without an error",
+          "feedback": "That proves portal reachability, not the VLAN or DHCP transition."
+        },
+        {
+          "text": "FortiNAC displays the client MAC address in its logs",
+          "feedback": "Identity visibility does not prove the client received production network access."
+        },
+        {
+          "text": "The FortiGate management interface answers a ping",
+          "feedback": "Management reachability does not prove the endpoint's production path."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Verify the post-authentication lease and policy path. This proves more than the portal page alone."
+    },
+    {
+      "id": 29,
+      "product": "FortiAuthenticator",
+      "stem": "Where are custom multi-value SAML assertion attributes configured in FAC 8.0?",
+      "options": [
+        {
+          "text": "Under the RADIUS client secret only",
+          "feedback": "RADIUS client configuration is not where the SAML IdP group attributes are defined."
+        },
+        {
+          "text": "On the FortiGate firewall policy that uses the user",
+          "feedback": "The SP consumes SAML claims; FAC builds the custom attributes in its user-group configuration."
+        },
+        {
+          "text": "In Authentication > User Management > User Groups",
+          "feedback": "Correct. The SAML Assertion Attributes pane is available while configuring a user group."
+        },
+        {
+          "text": "In the FortiGuard license upload page",
+          "feedback": "Licensing is unrelated to SAML assertion construction."
+        }
+      ],
+      "correct": "C",
+      "explanation": "The attributes are group-scoped. The user's group membership determines which configured values contribute to the assertion."
+    },
+    {
+      "id": 30,
+      "product": "FortiAuthenticator",
+      "stem": "A user authenticates successfully but receives only one ADOM. What should be checked next?",
+      "options": [
+        {
+          "text": "The FortiAuthenticator appliance hostname only",
+          "feedback": "Hostname can affect service addressing but does not prove which group attributes were built."
+        },
+        {
+          "text": "The user's group membership and the group's multi-value attributes",
+          "feedback": "Correct. Verify the groups used to build the response and inspect the decoded SAML assertion."
+        },
+        {
+          "text": "The FortiGate's SD-WAN member preferred source IP",
+          "feedback": "That is unrelated to SAML authorization attributes."
+        },
+        {
+          "text": "The RADIUS accounting interim-update interval",
+          "feedback": "Accounting update intervals do not construct SAML claims."
+        }
+      ],
+      "correct": "B",
+      "explanation": "Authentication success and authorization attribute completeness are separate. Inspect group membership, FAC logs, and the decoded assertion."
+    },
+    {
+      "id": 31,
+      "product": "FortiAuthenticator",
+      "stem": "Which log evidence is specifically useful for determining groups used to build custom SAML attributes?",
+      "options": [
+        {
+          "text": "Only the FortiGate traffic forward log",
+          "feedback": "Traffic logs do not show the FAC group list used during assertion construction."
+        },
+        {
+          "text": "Only the SP's final admin login timestamp",
+          "feedback": "The timestamp proves a login occurred, not which groups contributed claims."
+        },
+        {
+          "text": "A switch's MAC address table",
+          "feedback": "Layer-2 forwarding state is unrelated to SAML assertion generation."
+        },
+        {
+          "text": "FAC GUI debug logs plus system attribute-change logs",
+          "feedback": "Correct. GUI debug logs identify groups used to build the response; system logs record attribute add/edit/delete operations."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Use FAC's own debug and system logs, then inspect the actual assertion at the SP."
+    },
+    {
+      "id": 32,
+      "product": "FortiAuthenticator",
+      "stem": "Which deployment limitation applies to the documented custom multi-value SAML feature?",
+      "options": [
+        {
+          "text": "It is not available in FortiAuthenticator Cloud",
+          "feedback": "Correct. Fortinet's example explicitly notes that the feature is not available in FortiAuthenticator Cloud."
+        },
+        {
+          "text": "It works only with FortiGate as the SAML service provider",
+          "feedback": "The example demonstrates FortiManager and FortiAnalyzer as SPs, and the guide describes general SP use."
+        },
+        {
+          "text": "It requires every user to be a local FAC user",
+          "feedback": "Fortinet states that the feature also works with LDAP users."
+        },
+        {
+          "text": "It replaces the need for an IdP signing certificate",
+          "feedback": "SAML response signing and SP trust remain required."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Check product form factor. The documented feature is available on FortiAuthenticator but not FortiAuthenticator Cloud."
+    },
+    {
+      "id": 33,
+      "product": "FortiPAM",
+      "stem": "Which policy fields define a weekly password-change schedule?",
+      "options": [
+        {
+          "text": "Only a verification interval and a session recording toggle",
+          "feedback": "Those fields govern verification and recording, not the rotation recurrence."
+        },
+        {
+          "text": "Start time, weekly recurrence, repeat-every and selected days",
+          "feedback": "Correct. Those fields define when the password changer should run."
+        },
+        {
+          "text": "Target hostname, VDOM and SD-WAN member priority",
+          "feedback": "Those are unrelated to FortiPAM secret-policy scheduling."
+        },
+        {
+          "text": "LDAP group filter and SAML assertion value",
+          "feedback": "Those belong to identity and federation configuration."
+        }
+      ],
+      "correct": "B",
+      "explanation": "The Recursive preview should show the schedule produced by the start time, recurrence, repeat interval, and selected day rules."
+    },
+    {
+      "id": 34,
+      "product": "FortiPAM",
+      "stem": "What is the purpose of Automatic Password Verification?",
+      "options": [
+        {
+          "text": "It schedules the next password rotation instead of the recurrence fields",
+          "feedback": "The rotation schedule is configured separately."
+        },
+        {
+          "text": "It records the privileged session video for every secret",
+          "feedback": "Session recording is a separate policy setting."
+        },
+        {
+          "text": "It periodically tests whether the stored secret password is still accurate",
+          "feedback": "Correct. Verification has its own interval and start time, separate from the rotation schedule."
+        },
+        {
+          "text": "It disables the target account after each successful password change",
+          "feedback": "The documented feature verifies the credential; it does not disable the target account."
+        }
+      ],
+      "correct": "C",
+      "explanation": "A rotation attempt and a later verification are separate events. Verification detects whether the stored credential still works."
+    },
+    {
+      "id": 35,
+      "product": "FortiPAM",
+      "stem": "Where should the automatic password-changing policy be applied?",
+      "options": [
+        {
+          "text": "To the FortiPAM administrator's own login account",
+          "feedback": "The policy is a secret policy and is associated with the secret credential record."
+        },
+        {
+          "text": "To the launcher secret used only to open a session",
+          "feedback": "A launcher credential is distinct from the target account credential being rotated."
+        },
+        {
+          "text": "To every secret in the folder without checking the target type",
+          "feedback": "Bulk application without checking target compatibility can cause unintended changes."
+        },
+        {
+          "text": "To the secret that stores the target account credential",
+          "feedback": "Correct. The policy and changer must act on the intended target account secret."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Confirm the secret object represents the target account. A launcher secret used to open a session is not necessarily the account to rotate."
+    },
+    {
+      "id": 36,
+      "product": "FortiPAM",
+      "stem": "A rotation job ran, but the target rejects the stored password. What evidence is most useful?",
+      "options": [
+        {
+          "text": "The later password-verification result and target authentication log",
+          "feedback": "Correct. The verification result and target-side authentication show whether the stored value actually works."
+        },
+        {
+          "text": "The policy's name and color in the folder tree",
+          "feedback": "A policy label does not prove the changer succeeded."
+        },
+        {
+          "text": "The FortiPAM dashboard theme setting",
+          "feedback": "The theme has no bearing on the target credential."
+        },
+        {
+          "text": "The number of available SD-WAN members",
+          "feedback": "WAN member count is unrelated to password rotation."
+        }
+      ],
+      "correct": "A",
+      "explanation": "A scheduled job entry is not success proof. Verify the credential against the target and inspect changer/verification logs."
+    },
+    {
+      "id": 37,
+      "product": "FortiSIEM",
+      "stem": "What does the new FortiSIEM license certificate enable from 7.5.0 onward?",
+      "options": [
+        {
+          "text": "Only HTTPS access to the FortiSIEM web console",
+          "feedback": "The release notes describe FortiGuard authentication and mutual authentication when adding nodes."
+        },
+        {
+          "text": "FortiGuard service authentication and mutual authentication for node addition",
+          "feedback": "Correct. The embedded certificate supports IOC/content/image-hash downloads and node enrollment mutual authentication."
+        },
+        {
+          "text": "Automatic decryption of all endpoint TLS sessions",
+          "feedback": "The license certificate is not a traffic-inspection certificate."
+        },
+        {
+          "text": "RADIUS authentication for every administrator login",
+          "feedback": "The license certificate is not an administrator RADIUS credential."
+        }
+      ],
+      "correct": "B",
+      "explanation": "The certificate is part of the FortiSIEM license artifact and supports platform-service trust, including node addition."
+    },
+    {
+      "id": 38,
+      "product": "FortiSIEM",
+      "stem": "After upgrading from pre-7.5.0, which license file should be uploaded?",
+      "options": [
+        {
+          "text": "The old legacy license key because it preserves the previous serial",
+          "feedback": "Fortinet specifically warns not to use the FortiSIEM Legacy License Key file."
+        },
+        {
+          "text": "A new local CA certificate generated on the Supervisor",
+          "feedback": "The required certificate is included in the new license key file obtained from FortiCare."
+        },
+        {
+          "text": "The new non-legacy license key downloaded from FortiCare",
+          "feedback": "Correct. Upload it under Admin > License > Upload License after the upgrade."
+        },
+        {
+          "text": "A Collector agent image hash bundle",
+          "feedback": "Agent image hashes are a service authenticated by the license certificate, not the license itself."
+        }
+      ],
+      "correct": "C",
+      "explanation": "The upgrade procedure requires a newly obtained, non-legacy license key. A legacy license may lack the embedded certificate."
+    },
+    {
+      "id": 39,
+      "product": "FortiSIEM",
+      "stem": "What hardware prerequisite is specifically called out for a 7.5.1 Supervisor upgrade?",
+      "options": [
+        {
+          "text": "At least two 10-Gigabit interfaces",
+          "feedback": "The cited release note specifies memory, not interface count."
+        },
+        {
+          "text": "A dedicated 100-Gigabit Collector link",
+          "feedback": "That is not the stated Supervisor prerequisite."
+        },
+        {
+          "text": "A second license certificate on each Collector",
+          "feedback": "The release note calls for Supervisor memory and a new license file after upgrade."
+        },
+        {
+          "text": "32 GB of Supervisor memory",
+          "feedback": "Correct. Increase memory to 32 GB before upgrading to 7.5.1 if the Supervisor has less."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Treat the 32-GB memory requirement as a separate upgrade gate from replacing the legacy license."
+    },
+    {
+      "id": 40,
+      "product": "FortiSIEM",
+      "stem": "Which test best proves the embedded certificate is usable after license replacement?",
+      "options": [
+        {
+          "text": "Complete a FortiGuard content update and a test node-add mutual-auth flow",
+          "feedback": "Correct. These exercise the two documented certificate-dependent workflows."
+        },
+        {
+          "text": "Open the dashboard and confirm the license expiry date",
+          "feedback": "A valid-looking dashboard license state does not prove the certificate is used by service workflows."
+        },
+        {
+          "text": "Ping the Supervisor from a Collector",
+          "feedback": "ICMP reachability does not exercise certificate authentication."
+        },
+        {
+          "text": "Change a user password and sign in again",
+          "feedback": "User-password authentication is not the license certificate's documented purpose."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Test the services that depend on the certificate: FortiGuard authentication/content retrieval and node-add mutual authentication."
+    },
+    {
+      "id": 41,
+      "product": "FortiSASE",
+      "stem": "What is the role of FortiSASE in the documented SCIM design?",
+      "options": [
+        {
+          "text": "SCIM client pushing its user database into Entra ID",
+          "feedback": "The guide describes FortiSASE as the SCIM server/service provider."
+        },
+        {
+          "text": "SCIM server receiving user and group data from an IdP client",
+          "feedback": "Correct. Entra ID, FortiAuthenticator, or Okta acts as the SCIM client and pushes provisioning data."
+        },
+        {
+          "text": "SAML identity provider replacing the external IdP",
+          "feedback": "SCIM does not replace the external SAML identity provider."
+        },
+        {
+          "text": "RADIUS proxy translating group attributes into VLAN IDs",
+          "feedback": "That is not the documented FortiSASE SCIM role."
+        }
+      ],
+      "correct": "B",
+      "explanation": "FortiSASE acts as the SCIM service provider. The external IdP's provisioning client sends user/group lifecycle data."
+    },
+    {
+      "id": 42,
+      "product": "FortiSASE",
+      "stem": "Which instance configuration is required for SCIM server support?",
+      "options": [
+        {
+          "text": "Any hybrid IPsec/SSL remote-agent deployment",
+          "feedback": "The guide explicitly says hybrid IPsec/SSL is not supported."
+        },
+        {
+          "text": "A proxy-only instance without remote agents",
+          "feedback": "The feature is documented for instances with IPsec remote-agent support."
+        },
+        {
+          "text": "An IPsec remote-agent-enabled instance, with select availability enabled",
+          "feedback": "Correct. FortiCare must enable the select-availability feature, and the instance must use IPsec remote-agent support."
+        },
+        {
+          "text": "A FortiSASE instance with no external identity provider",
+          "feedback": "SCIM requires a client IdP to provision users and groups."
+        }
+      ],
+      "correct": "C",
+      "explanation": "Check entitlement and deployment mode before troubleshooting the IdP. The feature is not available in hybrid IPsec/SSL instances."
+    },
+    {
+      "id": 43,
+      "product": "FortiSASE",
+      "stem": "Which test best validates the SCIM lifecycle rather than only SAML login?",
+      "options": [
+        {
+          "text": "A successful browser redirect to the SAML IdP",
+          "feedback": "That proves a sign-in redirect, not user/group provisioning."
+        },
+        {
+          "text": "A successful DNS lookup of the FortiSASE portal",
+          "feedback": "DNS does not exercise SCIM."
+        },
+        {
+          "text": "A successful FortiClient IPsec tunnel without checking users",
+          "feedback": "Tunnel establishment does not prove SCIM user/group objects were created."
+        },
+        {
+          "text": "Create/update a test user and group through IdP provisioning, then inspect FortiSASE objects",
+          "feedback": "Correct. The provisioning transaction and resulting local objects are the evidence for SCIM."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Exercise SCIM create/update/group membership separately from SAML authentication, then verify the local user/group objects."
+    },
+    {
+      "id": 44,
+      "product": "FortiSASE",
+      "stem": "A user completes SAML login but receives no group-based SPA policy. What should be investigated?",
+      "options": [
+        {
+          "text": "SCIM provisioning status, group mapping and local FortiSASE objects",
+          "feedback": "Correct. Successful SAML authentication does not prove SCIM provisioning or group policy mapping succeeded."
+        },
+        {
+          "text": "The FortiGate client-certificate blocklist setting",
+          "feedback": "That feature controls explicit-proxy TLS client certificates, not FortiSASE SCIM groups."
+        },
+        {
+          "text": "The FortiSwitch Layer-2 NAT host-map",
+          "feedback": "Layer-2 address translation is unrelated to user provisioning."
+        },
+        {
+          "text": "The FortiSIEM Supervisor memory setting",
+          "feedback": "Supervisor memory is a FortiSIEM upgrade prerequisite, not a FortiSASE identity issue."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Separate authentication from lifecycle provisioning and policy mapping. Inspect the IdP provisioning job and FortiSASE user/group objects."
+    },
+    {
+      "id": 45,
+      "product": "Secure SD-WAN",
+      "stem": "Where is the preferred source IP configured for local-out traffic on an SD-WAN member?",
+      "options": [
+        {
+          "text": "Under the firewall policy's NAT settings",
+          "feedback": "That controls transit-session NAT, not the member's local-out preferred source."
+        },
+        {
+          "text": "Under config system sdwan, config members",
+          "feedback": "Correct. The preferred-source value is configured on each SD-WAN member."
+        },
+        {
+          "text": "Under the FortiAP profile's radio settings",
+          "feedback": "Wireless radio profiles are unrelated to local-out routing."
+        },
+        {
+          "text": "Under the FortiAnalyzer log parser's field_map",
+          "feedback": "Parser mappings do not affect FortiGate source-address selection."
+        }
+      ],
+      "correct": "B",
+      "explanation": "The setting is per SD-WAN member. Keep it separate from firewall policy NAT and service-specific source-IP commands."
+    },
+    {
+      "id": 46,
+      "product": "Secure SD-WAN",
+      "stem": "Why must the SD-WAN member's source field still be considered when preferred-source is configured?",
+      "options": [
+        {
+          "text": "It controls the client's DHCP lease",
+          "feedback": "The source field is used for health-check probes, not DHCP lease assignment."
+        },
+        {
+          "text": "It disables ECMP when a loopback address is selected",
+          "feedback": "Fortinet's example retains ECMP routes and configures a separate probe source."
+        },
+        {
+          "text": "It defines the health-check probe source separately",
+          "feedback": "Correct. The guide says configuring `source` for health-check probes is still required where specified."
+        },
+        {
+          "text": "It replaces the member gateway address",
+          "feedback": "The gateway remains the next hop; source and preferred-source have different roles."
+        }
+      ],
+      "correct": "C",
+      "explanation": "Preferred-source controls local-out source selection; `source` controls health-check probe sourcing. Validate both independently."
+    },
+    {
+      "id": 47,
+      "product": "Secure SD-WAN",
+      "stem": "Which output best proves each SD-WAN member uses its intended loopback source?",
+      "options": [
+        {
+          "text": "The SD-WAN rule name shown in the GUI",
+          "feedback": "A rule name does not prove the kernel route's preferred source."
+        },
+        {
+          "text": "The FortiGate administrator login event",
+          "feedback": "Administrator authentication is unrelated to local-out egress."
+        },
+        {
+          "text": "The FortiGuard subscription expiry date",
+          "feedback": "Entitlement does not show route source selection."
+        },
+        {
+          "text": "Routing-table prefsrc per member plus WAN packet capture",
+          "feedback": "Correct. The route detail shows the preferred source, and a capture confirms the packet leaves with it."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Use both control-plane and packet evidence: route `prefsrc` and the actual source address on the selected WAN interface."
+    },
+    {
+      "id": 48,
+      "product": "Secure SD-WAN",
+      "stem": "A FortiGate local-out service ignores the member preferred-source value. What documented precedence should be checked?",
+      "options": [
+        {
+          "text": "A service-specific source-IP command may take precedence",
+          "feedback": "Correct. Fortinet notes individual source-IP commands, such as FortiManager or FortiAnalyzer source IP, take precedence."
+        },
+        {
+          "text": "The FortiAP radio profile always overrides local-out source selection",
+          "feedback": "Wireless profiles do not participate in FortiGate local-out routing."
+        },
+        {
+          "text": "The DHCP server option 82 setting has higher priority",
+          "feedback": "DHCP Option 82 is unrelated to local-out source selection."
+        },
+        {
+          "text": "The FortiSwitch Layer-2 NAT host map changes the source",
+          "feedback": "A FortiSwitch host-map does not control FortiGate local-out traffic."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Check service-specific source-IP settings before assuming the SD-WAN member configuration is ignored."
+    },
+    {
+      "id": 49,
+      "product": "Cross-product",
+      "stem": "A raw third-party syslog packet reaches FortiAnalyzer, but no normalized fields appear. Which layer should be examined first?",
+      "options": [
+        {
+          "text": "FortiSIEM license-embedded certificate enrollment",
+          "feedback": "That certificate controls FortiSIEM service authentication and node addition, not FortiAnalyzer parsing."
+        },
+        {
+          "text": "FortiAnalyzer parser matching, assignment and field_map",
+          "feedback": "Correct. Transport arrival and parser normalization are separate; inspect parser priority, data_source, assignment and field mapping."
+        },
+        {
+          "text": "FortiNAC Global Model Configuration Save All behavior",
+          "feedback": "That changes FortiNAC's database model for network devices, not log normalization."
+        },
+        {
+          "text": "FortiGate explicit-proxy MCDB subscription",
+          "feedback": "That subscription governs client-certificate reputation checks, not third-party log parsing."
+        }
+      ],
+      "correct": "B",
+      "explanation": "The packet proves transport only. Follow the parser pipeline from data_source matching through rules and field_map."
+    },
+    {
+      "id": 50,
+      "product": "Cross-product",
+      "stem": "Which statement correctly distinguishes FortiNAC-F NAT captive portal from FortiManager Firewall Users monitoring?",
+      "options": [
+        {
+          "text": "Both functions create SAML assertions for user authorization",
+          "feedback": "Neither feature is a SAML assertion-construction function."
+        },
+        {
+          "text": "Both functions change a FortiGate policy package before login",
+          "feedback": "The portal design uses runtime captive-portal/policy/DHCP flow; the monitor is a live session view."
+        },
+        {
+          "text": "The portal design controls endpoint admission; the monitor observes existing firewall-user sessions",
+          "feedback": "Correct. One is an access-enforcement transaction, the other is centralized monitoring and targeted deauthentication."
+        },
+        {
+          "text": "The monitor provides DHCP for the isolation VLAN",
+          "feedback": "DHCP for the documented NAT captive-portal design is provided by FortiNAC, not FortiManager's user monitor."
+        }
+      ],
+      "correct": "C",
+      "explanation": "Keep control and observability separate. The FortiNAC-F design admits an endpoint; FortiManager reports current firewall-user sessions."
+    }
+  ]
+}
