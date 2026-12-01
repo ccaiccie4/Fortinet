@@ -1,0 +1,350 @@
+{
+  "schema_version": "fortinet-selected-fingerprints-v4",
+  "generated_at_local": "2026-12-01 08:57 America/Los_Angeles",
+  "inventory_path": "docs/exclusion_inventory_2026-12-01-08-57.json",
+  "inventory_blob_sha": "47cc506754909f28154bc3eeb35e632e3d579c68",
+  "window": {
+    "start": "2026-11-01",
+    "end": "2026-11-30"
+  },
+  "published_report_artifacts_inspected": 36,
+  "historical_records_compared": 405,
+  "unpublished_candidate_exclusions_compared": 60,
+  "selected_topics": [
+    {
+      "product": "FortiGate",
+      "lesson_subject": "Access-proxy mTLS client-certificate authentication and backend certificate propagation",
+      "primary_url": "https://docs.fortinet.com/document/fortigate/8.0.0/administration-guide/789422/mtls-client-certificate-authentication",
+      "scenario_community_url": "https://community.fortinet.com/fortigate-3/technical-tip-understanding-tls-vs-mtls-on-fortigate-219812",
+      "feature_mechanism_fingerprint": "An HTTPS access-proxy VIP terminates the client TLS leg, requests a client certificate, validates its chain against configured CA trust and an authentication scheme/rule, then matches the certificate by common name or trusted issuer. A web-proxy profile can add X-Forwarded-Client-Cert so the backend receives certificate metadata without participating in the client-side mTLS handshake.",
+      "workflow_transaction_fingerprint": "Client opens HTTPS to access-proxy VIP -> FortiGate presents server certificate and requests client certificate -> CA-chain validation and certificate-user match -> access-proxy authentication/policy decision -> request is proxied to backend; optional XFCC header carries encoded client certificate metadata.",
+      "failure_class": "Client certificate is rejected by trust or identity matching, the wrong proxy type is used, or the backend incorrectly expects a direct mTLS handshake rather than a forwarded certificate header.",
+      "evidence_pattern": "Inspect authentication scheme method=cert and user-cert enable, authentication rule, user-cert-ca, user certificate CN/issuer objects, access-proxy VIP client-cert setting, WAD/auth logs, TLS handshake, and backend XFCC header. A completed TLS handshake alone does not prove access-proxy policy authorization; XFCC presence does not prove the backend independently validated the certificate.",
+      "remediation_path": "Import the issuing CA, configure a certificate authentication scheme and rule, select user-cert-ca, create CN- or issuer-matched certificate users, enable client-cert on the HTTPS access-proxy VIP, attach a web-proxy profile with XFCC add if required, and verify both the proxy decision and backend header.",
+      "question_fingerprint": "Distinguish mTLS termination at an access-proxy VIP from TLS passthrough and from explicit-proxy certificate reputation blocklisting; identify what XFCC does and does not prove.",
+      "diagram_topology_layout_fingerprint": "Client certificate -> FortiGate access-proxy TLS termination gate -> CA and certificate-user match -> proxy policy -> internal web server; separate deny branch at certificate/authentication gate and optional XFCC metadata path.",
+      "comparison_notes": "Distinct from the 30-day explicit-proxy MCDB certificate blocklist candidate: this lesson is access-proxy client identity authentication and optional backend certificate metadata, not explicit-proxy reputation screening."
+    },
+    {
+      "product": "FortiManager",
+      "lesson_subject": "Recurring policy-package installation schedules with target and interface validation",
+      "primary_url": "https://docs.fortinet.com/document/fortimanager/8.0.0/administration-guide/958981/schedule-a-policy-package-install-recurring-or-one-time",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "FortiManager 8.0 attaches a one-time or recurring schedule to a policy-package installation. Recurrence can be daily, weekly, or monthly, with a start date/time and optional end date. The schedule installs the latest package changes to selected devices; device, interface, policy/object, and installation-preparation validation occur before execution, and devices with validation errors are skipped.",
+      "workflow_transaction_fingerprint": "Select the package in its ADOM -> open Install Wizard for Policy Package & Device Settings -> define recurrence/start/end -> select devices/groups -> validate interface mappings and policy/object state -> schedule -> scheduled task runs against the latest package revision -> inspect install progress and per-device results.",
+      "failure_class": "The schedule is attached to the wrong ADOM/package or target set, recurrence window is incorrect, or one or more devices are skipped because policy/object/interface validation fails.",
+      "evidence_pattern": "Clock icon beside package, schedule detail dialog, Install Wizard preview, validation results, progress report, task/install logs, and per-device success/skip state. A saved schedule proves intent, not that a later installation succeeded.",
+      "remediation_path": "Confirm the active ADOM and package, review target devices and interface mappings, run the wizard validation, download the preview, set recurrence and end date deliberately, then inspect the clock-icon schedule and task logs after each run.",
+      "question_fingerprint": "Differentiate recurring policy-package install scheduling from script scheduling and from the existence of a schedule versus successful per-device installation.",
+      "diagram_topology_layout_fingerprint": "ADOM policy package -> recurrence scheduler -> device/group selection -> interface and policy validation gate -> per-device install branches with success and skipped/error outcomes -> task monitor.",
+      "comparison_notes": "No historical lesson or same-day unpublished candidate used the recurring policy-package install scheduler; this is distinct from workspace locking, workflow sessions, and device blueprints."
+    },
+    {
+      "product": "FortiAnalyzer",
+      "lesson_subject": "FortiAnalyzer-to-SOCaaS log forwarding: reliable transport, filters, buffering and cache sizing",
+      "primary_url": "https://docs.fortinet.com/document/fortianalyzer/8.0.0/administration-guide/430463/log-forwarding-to-socaas",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "FortiAnalyzer forwards selected logs to SOCaaS as a FortiAnalyzer remote-server type using the SOC-provided FQDN, reliable TCP, and real-time sending. Device/log filters, exclusions and masking can reduce or redact forwarded data. During an abrupt disconnect, logs are buffered only within the configured log-forward cache; data beyond the available cache window is dropped. Fortinet's sizing formula is Average Lograte * 200 * 86400 * 1.2.",
+      "workflow_transaction_fingerprint": "FortiGate and Fabric logs arrive at FortiAnalyzer -> forwarding client applies device/log filters, exclusions and masks -> reliable TCP sends to SOCaaS -> disconnect queues records locally -> connection recovery drains the buffer -> cache exhaustion produces loss.",
+      "failure_class": "Forwarding lag grows because the remote endpoint is unreachable or slow, cache is undersized, filters exclude expected records, or the operator confuses successful local ingestion with downstream SOCaaS receipt.",
+      "evidence_pattern": "Check show system log-forward, log-forwarding configuration, Insert Rate vs Receive Rate, cache size, remote reachability, and `diag test app logfwd 4` lag-behind output where applicable. A local receive rate does not prove SOCaaS ingestion; a low lag metric does not prove the selected filters include every required log.",
+      "remediation_path": "Use the SOC-provided FQDN and required ports, enable reliable connection and real-time sending, review filters/exclusions/masking, measure peak log rate over 24 hours, calculate cache capacity using Fortinet's formula, set log-forward-cache-size, and verify backlog drains after a controlled disconnect test.",
+      "question_fingerprint": "Calculate a forwarding cache from observed log rate and distinguish transport backlog, filter exclusion, and downstream indexing failures.",
+      "diagram_topology_layout_fingerprint": "FortiGate log sources -> FortiAnalyzer receive/analytics -> filter/exclusion/masking stage -> reliable TCP forwarding -> SOCaaS; bounded local buffer branches to resend or drop on exhaustion.",
+      "comparison_notes": "Distinct from Syslog-over-TLS ingestion: this is FortiAnalyzer egress forwarding to SOCaaS and its queue/cache contract, not inbound TLS listener identity or parser normalization."
+    },
+    {
+      "product": "FortiSwitch",
+      "lesson_subject": "FortiSwitch DNS over TLS with server-CA validation and DNS cache sizing",
+      "primary_url": "https://docs.fortinet.com/document/fortiswitch/8.0.0/fortiswitchos-administration-guide/490125/dns",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "FortiSwitchOS 8.0 supports DNS over TLS using TCP port 853. `config system dns set protocol dot` selects DoT. When `server-ca-cert` is configured, FortiSwitch validates the DNS server certificate before establishing the TLS connection; without a CA certificate, the transport is encrypted but the server certificate is not validated. In 8.0, dns-cache-limit is a memory size in KB (1-1023, default 512), not an entry count.",
+      "workflow_transaction_fingerprint": "Switch management process creates DNS query -> resolver connection uses TLS on TCP/853 -> configured CA validates server certificate -> query/response travels inside TLS -> response is cached under configured TTL and cache-size limit.",
+      "failure_class": "Resolver lookup fails because TCP/853 is blocked, certificate chain or system time is wrong, or operators assume DoT automatically authenticates the resolver when no CA is configured.",
+      "evidence_pattern": "Inspect `show system dns`, protocol=dot, primary/secondary resolvers, server-ca-cert, certificate validity/trust, TCP/853 reachability, and DNS lookup behavior. Successful name resolution without a configured CA proves reachability and encryption but not server identity validation.",
+      "remediation_path": "Configure DoT, install the correct CA certificate, reference it with server-ca-cert, verify time and resolver certificate chain, allow TCP/853, and size dns-cache-limit in KB while separately setting cache TTL.",
+      "question_fingerprint": "Explain the security difference between encrypted DoT with and without CA validation and identify the 8.0 dns-cache-limit unit change.",
+      "diagram_topology_layout_fingerprint": "FortiSwitch DNS client -> TLS handshake on TCP/853 -> optional CA trust validation gate -> recursive resolver -> encrypted response -> bounded local DNS cache; separate warning path when CA trust is absent.",
+      "comparison_notes": "No historical lesson or same-day candidate covered DoT, resolver certificate validation, or the 8.0 cache-size unit change."
+    },
+    {
+      "product": "FortiAP/Wireless",
+      "lesson_subject": "Agile Multiband Operation information elements and cellular-data connection preference",
+      "primary_url": "https://docs.fortinet.com/document/fortiap/8.0.0/fortiwifi-and-fortiap-configuration-guide/630853/configuring-agile-multiband-operation",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "Wi-Fi Alliance Agile Multiband Operation (MBO) lets a managed FortiGate push MBO settings to APs; the AP advertises an MBO information element in beacon and probe-response frames for 802.11ax clients. VAP controls include mbo enable/disable, GAS comeback delay, GAS fragmentation limit, and cellular-data connection preference values excluded, prefer-not, or prefer-use.",
+      "workflow_transaction_fingerprint": "Administrator configures MBO on a VAP -> FortiGate pushes VAP state to managed FortiAP -> AP includes MBO information in beacons/probe responses -> capable client uses the advertised preference in band/roaming/cellular-data decisions -> GAS comeback and fragmentation controls affect ANQP response handling.",
+      "failure_class": "MBO is not advertised because the VAP/profile is not applied or the client does not support the relevant behavior; GAS timing/fragmentation is mis-tuned; operator assumes an advertised preference forces client behavior.",
+      "evidence_pattern": "Verify VAP `mbo` state, FortiAP profile binding, AP management state, and over-the-air beacon/probe-response MBO information element. The frame proves advertisement, not that every client obeyed the preference or roamed as intended.",
+      "remediation_path": "Enable MBO on the intended VAP, apply it through the correct FortiAP profile, set GAS comeback delay and fragmentation limit only when the client/ANQP behavior requires it, and validate with a wireless capture and supported client.",
+      "question_fingerprint": "Differentiate MBO client-preference signaling from 802.11r key-context roaming and 802.11be Multi-Link Operation.",
+      "diagram_topology_layout_fingerprint": "FortiGate VAP configuration -> managed FortiAP radio -> beacon/probe response carrying MBO IE -> client decision node with cellular-data preference and multiband choice; GAS response timing shown as a side path.",
+      "comparison_notes": "Distinct from the historical 802.11r and Wi-Fi 7 MLO lessons: MBO advertises client steering/preferences via an information element; it does not create FT key context or simultaneous links."
+    },
+    {
+      "product": "FortiNAC",
+      "lesson_subject": "Host Inventory portal self-service registration with online and endpoint-compliance gates",
+      "primary_url": "https://docs.fortinet.com/document/fortinac/9.4.0/administration-guide/297569/host-inventory",
+      "scenario_community_url": "https://community.fortinet.com/fortinac-f-57/technical-tip-choosing-register-as-user-versus-register-as-device-in-fortinac-228244",
+      "feature_mechanism_fingerprint": "Host Inventory is an alternate success page shown after authentication when the current endpoint is registered and does not require remediation. The user can register or delete other hosts and view counts. A host must be online; hosts matching endpoint-compliance policies that require an agent cannot be registered there, and agent-bypass policies can also prevent host-inventory registration. OUI validity is configurable.",
+      "workflow_transaction_fingerprint": "Endpoint authenticates and is already registered -> policy assessment confirms no remediation -> portal selects Host Inventory success page -> user views owned/registered hosts and counts -> user registers or deletes an eligible online host -> FortiNAC updates host/user ownership and registration state.",
+      "failure_class": "The inventory page is not selected, the current host is not in the required state, an agent/compliance rule blocks registration, the host is offline, or user-versus-device ownership is misunderstood.",
+      "evidence_pattern": "Success Page Type=Host Inventory, Host Inventory Content Editor controls, registration counts, host online state, endpoint-compliance/agent policy result, vendor OUI, and Users & Hosts host/user relationship. Page visibility does not prove the new host has been granted the expected VLAN or network access.",
+      "remediation_path": "Set Host Inventory as the intended success page, configure Register Host/Delete Host/Valid Vendor OUI/count controls and Host Role, ensure the host is online, resolve agent/compliance policy conflicts, and verify the host record and user association after registration.",
+      "question_fingerprint": "Determine why a user can authenticate yet cannot register another host in Host Inventory, and distinguish a host registered to a user from a device record.",
+      "diagram_topology_layout_fingerprint": "Current endpoint -> authentication -> registered/no-remediation gate -> Host Inventory portal -> online/OUI/agent-policy eligibility checks -> host DB add/delete and ownership update.",
+      "comparison_notes": "Distinct from rogue DHCP discovery, host identity hierarchy, and MDM polling: this is the post-authentication self-service host inventory page and its eligibility gates."
+    },
+    {
+      "product": "FortiNAC-F",
+      "lesson_subject": "ServiceNow CMDB as an MDM source: OAuth Table API polling and endpoint-policy enrichment",
+      "primary_url": "https://docs.fortinet.com/document/fortinac-f/7.6.0/mdm-ot-security-integration/210307/servicenow-cmdb",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "FortiNAC-F 7.6.5 adds ServiceNow CMDB integration as an MDM service connector. It collects Wi-Fi/wired MAC, user ID, OS/version, system ID, model, hostname, serial number, compliance status and role. OAuth 2.0 uses a ServiceNow REST API Auth Scope for Table API v1 resource `/now/v1/table/{tableName}` and an OAuth Application Registry; tokens are obtained from `/oauth_token.do` with password or refresh_token grant. API key is an alternative.",
+      "workflow_transaction_fingerprint": "ServiceNow CMDB administrator creates narrow Table API v1 auth scope and OAuth application -> FortiNAC-F connector obtains access token -> connector polls configured CMDB table -> host attributes are imported/updated -> Managed by MDM/OT and compliance columns populate -> User/Host Profiles and policies consume the imported identity/compliance state.",
+      "failure_class": "OAuth scope/resource or token grant is wrong, API access is insufficient, CMDB identifiers do not map to endpoint MACs, polling is stale, or proxy communication is assumed to be supported.",
+      "evidence_pattern": "Inspect OAuth token response, connector status/poll results, ServiceNow table records, FortiNAC Users & Hosts with Managed by MDM/OT and MDM/OT Compliant columns, and subsequent policy/enforcement events. Imported CMDB presence does not prove switch/AP enforcement completed.",
+      "remediation_path": "Use the least-privilege Table API v1 scope for `/now/v1/table/{tableName}`, register the OAuth application, configure password or refresh-token grant and credentials, configure the FortiNAC-F connector, validate MAC and host-field mapping, then test policy and network enforcement. Do not place the connector behind an unsupported proxy path.",
+      "question_fingerprint": "Distinguish ServiceNow CMDB-to-NAC inventory enrichment from ServiceNow ITSM alarm-to-incident forwarding and identify which evidence proves inventory versus enforcement.",
+      "diagram_topology_layout_fingerprint": "ServiceNow CMDB table -> OAuth token endpoint -> FortiNAC-F MDM connector polling -> host identity/compliance fields -> User/Host Profile policy -> switch/AP enforcement; token and policy validation gates shown separately.",
+      "comparison_notes": "Distinct from the historical ServiceNow ITSM Log Receiver and from the unpublished FortiEMS MDM connector candidate: this is ServiceNow CMDB inventory-to-NAC policy enrichment, not alarm ticketing or EMS polling."
+    },
+    {
+      "product": "FortiAuthenticator",
+      "lesson_subject": "Exclude Windows AD computer accounts from FSSO user-session population",
+      "primary_url": "https://docs.fortinet.com/document/fortiauthenticator/8.0.3/administration-guide/563028/fortiauthenticator-8-0-0",
+      "scenario_community_url": "https://community.fortinet.com/fortiauthenticator-8/technical-tip-clarification-of-the-cannot-get-dns-name-of-domain-x-x-x-x-from-domain-manager-in-fsso-debug-log-when-entra-id-is-being-used-230170",
+      "feature_mechanism_fingerprint": "FortiAuthenticator 8.0 adds an Exclude Windows AD computer accounts from SSO option under Fortinet SSO > Settings > Methods. When enabled, FAC performs an AD lookup for accounts ending in `$` to determine whether the directory object is a computer or a user; computer objects are excluded from FSSO.",
+      "workflow_transaction_fingerprint": "FSSO login event arrives from Event Log/DC Agent/other enabled source -> FAC processes account identity -> accounts ending `$` trigger AD object lookup -> computer objects are excluded -> user accounts continue through group lookup, session creation and FortiGate filtering/forwarding.",
+      "failure_class": "Machine accounts create misleading user SSO sessions and can match user-group firewall policies, or an AD lookup failure prevents correct computer-versus-user classification.",
+      "evidence_pattern": "Inspect FSSO Methods setting, remote AD connectivity, SSO Sessions, DC/TS Agent or Event Log Sources, FSSO debug log and account object type in AD. A missing session alone does not prove event collection is broken; first establish whether the account was intentionally excluded.",
+      "remediation_path": "Enable the exclusion option, verify FAC can query the correct AD domain and object class, confirm collection methods and filters, then test one known computer account and one human user account while checking FSSO session/debug evidence.",
+      "question_fingerprint": "Explain why a trailing `$` is only a candidate signal and why FortiAuthenticator performs an AD lookup before excluding the account.",
+      "diagram_topology_layout_fingerprint": "Windows logon source -> FortiAuthenticator FSSO event intake -> `$` suffix decision -> AD object-type lookup -> computer exclusion branch or user group/session branch -> FortiGate FSSO filter.",
+      "comparison_notes": "Distinct from prior OAuth/PKCE, EAP-TLS, and FSSO group propagation lessons: this is a directory object-type classification gate for Windows computer accounts."
+    },
+    {
+      "product": "FortiPAM",
+      "lesson_subject": "Force Checkout Idle Time: exclusive secret checkout and active-launch session boundary",
+      "primary_url": "https://docs.fortinet.com/document/fortipam/1.9.0/administration-guide/549807/creating-a-secret",
+      "scenario_community_url": "https://community.fortinet.com/fortipam-52/technical-tip-the-behavior-and-configuration-of-check-in-and-check-out-feature-in-fortipam-229607",
+      "feature_mechanism_fingerprint": "A checked-out secret is exclusive to one user. Force Checkout Idle time is configurable from 0-30 minutes (default 5) and is available only when Proxy Mode and Session Recording are enabled. Another user can force checkout only after the current holder has no active launch session for the configured idle period; a super administrator can force checkin after the timer elapses.",
+      "workflow_transaction_fingerprint": "User A checks out secret -> launches target through FortiPAM proxy -> active launch session holds exclusive checkout -> launch terminates -> idle timer runs -> another authorized user may force checkout or super administrator may force checkin -> next launch uses the same secret under the new holder.",
+      "failure_class": "A secret appears idle in the browser but the proxied launch session remains active, so the checkout cannot be reclaimed; operators confuse checkout duration with Force Checkout Idle time.",
+      "evidence_pattern": "Inspect secret Checkout, Proxy Mode, Session Recording and Force Checkout Idle time settings; current checkout owner; active launch-session list; session termination and elapsed idle timer. A closed-looking browser window does not prove the server-side launch session ended.",
+      "remediation_path": "Enable Proxy Mode and Session Recording, set a bounded idle interval, confirm the prior launch session has actually terminated, wait the configured period, then use force checkout/checkin. Keep checkout duration and force-idle interval as separate controls.",
+      "question_fingerprint": "Determine why an administrator cannot force checkout a secret while the previous holder's launch session is still active, even after the user appears idle.",
+      "diagram_topology_layout_fingerprint": "Secret policy/secret checkout lock -> User A proxied launch session -> active-session hold gate -> session termination -> idle timer -> force-checkout/force-checkin path -> User B launch.",
+      "comparison_notes": "Distinct from approval-profile revocation, access-authentication, WebSSH target-issued 2FA, and secret permission inheritance: this is exclusive checkout concurrency and active-launch lifecycle."
+    },
+    {
+      "product": "FortiSIEM",
+      "lesson_subject": "Analytics query functions for extraction, conditional fields, moving averages and nested aggregation",
+      "primary_url": "https://docs.fortinet.com/document/fortisiem/7.5.1/user-guide/909482/functions-in-analytics",
+      "scenario_community_url": "https://community.fortinet.com/fortisiem-34/technical-tip-how-to-run-analytics-query-for-checking-incidents-triggered-by-rules-230212",
+      "feature_mechanism_fingerprint": "FortiSIEM Analytics query functions include aggregation (MEDIAN, MODE, PCTILE, STDDEV, VARIANCE), time-window SMA/EMA, string normalization, numeric conversion, EXTRACT from raw historical event text, and IF conditional values. Function availability depends on engine: new query functions are supported in ClickHouse and Elasticsearch queries, not EventDB queries or rules; nesting has function-specific restrictions and is limited to five levels in the documented new-feature set.",
+      "workflow_transaction_fingerprint": "Parsed or raw historical events -> Analytics Search filters/time window -> query engine selection -> Group By/Display Fields expression builder -> EXTRACT/IF/string/conversion/time-window functions -> aggregation and result table/chart; parser remains unchanged unless a separate parser update is made.",
+      "failure_class": "A function is used in an unsupported query engine or rule, nesting combination is unsupported, EXTRACT regex returns no value, or the analyst mistakes query-time extraction for a persistent parser-created event attribute.",
+      "evidence_pattern": "Use Expression Builder and Validate, confirm selected engine, inspect raw event text and extracted result, compare grouped output, and review query time range. A query result proves the expression evaluated for that search, not that the parser schema or rule engine gained the field/function.",
+      "remediation_path": "Select ClickHouse or Elasticsearch for supported functions, build and validate expressions, respect function-specific nesting limits, test EXTRACT against raw messages, use IF for conditional query fields, and update the parser separately when a normalized field must be reusable in rules.",
+      "question_fingerprint": "Distinguish query-time EXTRACT from parser normalization and identify why a valid function can work in Analytics Search but not in EventDB or a correlation rule.",
+      "diagram_topology_layout_fingerprint": "Raw/parsed event store -> query engine selector (ClickHouse/Elasticsearch vs EventDB) -> filter/time window -> function-expression pipeline (EXTRACT/IF/SMA/EMA/aggregate) -> grouped result; unsupported engine branch rejected.",
+      "comparison_notes": "Distinct from the historical ML Workbench, ClickHouse scheduled rule evaluation and asynchronous incident-triggering API: this lesson is expression/function semantics and engine-specific query support."
+    },
+    {
+      "product": "FortiSASE",
+      "lesson_subject": "Agentless ZTNA private applications with custom domain, CNAME and certificate binding",
+      "primary_url": "https://docs.fortinet.com/document/fortisase/26.1.107/feature-administration-guide/550845",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "Agentless ZTNA private applications identify an internal web server by IP/FQDN and port and appear as bookmark-portal entries. A custom domain can replace the FortiSASE-generated private-application domain when the administrator owns the domain, creates a DNS CNAME pointing to the FortiSASE application domain, and uploads a public-CA certificate with private key in PKCS#12 or PEM format as a FortiSASE local certificate.",
+      "workflow_transaction_fingerprint": "Administrator creates private application and FortiSASE subdomain -> optionally binds custom domain and local certificate -> public DNS CNAME maps custom hostname to FortiSASE application domain -> remote user authenticates through proxy SSO -> bookmark portal opens custom hostname -> FortiSASE agentless ZTNA policy forwards to private server through configured access path.",
+      "failure_class": "Custom CNAME points to the wrong generated domain, certificate SAN/private key is mismatched, application server IP/FQDN/port is wrong, bookmark portal SSO is incomplete, or PoP-to-SPA-hub firewall policy blocks the private path.",
+      "evidence_pattern": "Check private-application Configuration State, DNS CNAME resolution, certificate SAN/chain/private key import, bookmark portal entry, proxy SSO, application policy and backend reachability. A Completed configuration state does not prove DNS, TLS or backend application reachability.",
+      "remediation_path": "Create the private application, publish the exact CNAME, import a valid public-CA certificate with private key, select it for the custom domain, configure server type/address/port, attach the application to the correct user/security-profile policy and bookmark portal, then verify SSO, DNS, TLS and backend path.",
+      "question_fingerprint": "Identify why an agentless ZTNA bookmark fails after a custom domain is enabled and distinguish DNS aliasing, edge certificate identity, user authentication and private-server reachability.",
+      "diagram_topology_layout_fingerprint": "Remote user -> proxy SSO -> bookmark portal -> custom DNS CNAME -> FortiSASE custom-domain TLS certificate -> agentless ZTNA policy -> private application server; separate DNS and backend reachability checks.",
+      "comparison_notes": "Distinct from agent-based ZTNA host-tag sharing and IP-range destination objects, and from Private Proxy steering; this is agentless web-app naming and TLS certificate binding."
+    },
+    {
+      "product": "Secure SD-WAN",
+      "lesson_subject": "VRF-aware SD-WAN health checks and input-device overlay stickiness",
+      "primary_url": "https://docs.fortinet.com/document/fortigate/8.0.0/administration-guide/810981/sd-wan-segmentation-over-a-single-overlay",
+      "scenario_community_url": "https://community.fortinet.com/fortigate-3/technical-tip-using-sd-wan-rules-to-steer-bgp-connections-on-fortigate-230530",
+      "feature_mechanism_fingerprint": "On a spoke, an SD-WAN health check can set a VRF ID and source address so probes traverse a multi-VRF tunnel and reach the health-check server in the matching hub VRF. On a hub with multiple overlays, `service-sla-tie-break input-device` plus service `input-zone` and `tie-break input-device` keeps traffic that arrived on an overlay in that zone/member when SLA-eligible, preserving overlay affinity.",
+      "workflow_transaction_fingerprint": "Health-check probe is tagged with configured VRF/source -> hub forwards it within the matching VRF -> SLA state marks eligible members -> packet arrives on an overlay zone -> service rule matches input-zone -> input-device tie-break prefers the same ingress overlay among SLA-eligible members -> return traffic exits the corresponding overlay.",
+      "failure_class": "A health check is sourced from or routed through the wrong VRF, or hub service selection chooses a different healthy overlay and causes asymmetric return path or tenant-path confusion.",
+      "evidence_pattern": "Inspect health-check `vrf` and `source`, probe source/destination and hub VRF route, SD-WAN zone service-sla-tie-break, service input-zone/tie-break, SLA member state and session egress. A probe success in one VRF does not prove other VRFs are healthy; BGP established does not prove end-to-end SLA.",
+      "remediation_path": "Create per-VRF health checks with the correct source address, verify hub route/VRF path, configure zone and service input-device tie-break, ensure SLA members are eligible, and test traffic in both directions for each VRF/overlay.",
+      "question_fingerprint": "Distinguish tenant VRF encapsulation from VRF-tagged health probes and explain how input-device tie-break preserves overlay affinity without overriding SLA failure.",
+      "diagram_topology_layout_fingerprint": "Spoke VRF-A/VRF-B health probes -> shared multi-VRF overlay -> hub VRF-specific health servers; separate data path enters overlay member -> SD-WAN SLA gate -> input-device tie-break -> same overlay egress.",
+      "comparison_notes": "Distinct from the historical IPv6 VPN-ID/IPIP segmentation mechanism: this lesson is health-probe VRF context and input-device egress affinity, not tenant encapsulation or route isolation."
+    }
+  ],
+  "semantic_uniqueness_audit": {
+    "selected_count": 12,
+    "expected_count": 12,
+    "duplicate_count": 0,
+    "all_same_product_comparisons": [
+      {
+        "product": "FortiGate",
+        "lesson_subject": "Access-proxy mTLS client-certificate authentication and backend certificate propagation",
+        "max_same_product_token_jaccard": 0.1,
+        "closest_prior_subject": "Secure explicit proxy client-certificate blocklist enforcement at TLS handshake",
+        "comparison_notes": "Distinct from the 30-day explicit-proxy MCDB certificate blocklist candidate: this lesson is access-proxy client identity authentication and optional backend certificate metadata, not explicit-proxy reputation screening."
+      },
+      {
+        "product": "FortiManager",
+        "lesson_subject": "Recurring policy-package installation schedules with target and interface validation",
+        "max_same_product_token_jaccard": 0.341,
+        "closest_prior_subject": "FortiManager 8.0 recurring policy-package installation scheduling",
+        "comparison_notes": "No historical lesson or same-day unpublished candidate used the recurring policy-package install scheduler; this is distinct from workspace locking, workflow sessions, and device blueprints."
+      },
+      {
+        "product": "FortiAnalyzer",
+        "lesson_subject": "FortiAnalyzer-to-SOCaaS log forwarding: reliable transport, filters, buffering and cache sizing",
+        "max_same_product_token_jaccard": 0.175,
+        "closest_prior_subject": "FortiAnalyzer forwarding-mode log export: reliable TCP buffering, filters, exclusions and masking",
+        "comparison_notes": "Distinct from Syslog-over-TLS ingestion: this is FortiAnalyzer egress forwarding to SOCaaS and its queue/cache contract, not inbound TLS listener identity or parser normalization."
+      },
+      {
+        "product": "FortiSwitch",
+        "lesson_subject": "FortiSwitch DNS over TLS with server-CA validation and DNS cache sizing",
+        "max_same_product_token_jaccard": 0.238,
+        "closest_prior_subject": "FortiSwitchOS 8.0 DNS-over-TLS and explicit resolver CA validation",
+        "comparison_notes": "No historical lesson or same-day candidate covered DoT, resolver certificate validation, or the 8.0 cache-size unit change."
+      },
+      {
+        "product": "FortiAP/Wireless",
+        "lesson_subject": "Agile Multiband Operation information elements and cellular-data connection preference",
+        "max_same_product_token_jaccard": 0.05,
+        "closest_prior_subject": "802.11r Fast BSS Transition key context and FT-over-DS versus FT-over-the-air",
+        "comparison_notes": "Distinct from the historical 802.11r and Wi-Fi 7 MLO lessons: MBO advertises client steering/preferences via an information element; it does not create FT key context or simultaneous links."
+      },
+      {
+        "product": "FortiNAC",
+        "lesson_subject": "Host Inventory portal self-service registration with online and endpoint-compliance gates",
+        "max_same_product_token_jaccard": 0.102,
+        "closest_prior_subject": "Role assignment precedence and inheritance: users, hosts, groups, captive portal and device profiler",
+        "comparison_notes": "Distinct from rogue DHCP discovery, host identity hierarchy, and MDM polling: this is the post-authentication self-service host inventory page and its eligibility gates."
+      },
+      {
+        "product": "FortiNAC-F",
+        "lesson_subject": "ServiceNow CMDB as an MDM source: OAuth Table API polling and endpoint-policy enrichment",
+        "max_same_product_token_jaccard": 0.083,
+        "closest_prior_subject": "FortiNAC-F Mist Service Connector: site polling, inventory creation and controlled migration",
+        "comparison_notes": "Distinct from the historical ServiceNow ITSM Log Receiver and from the unpublished FortiEMS MDM connector candidate: this is ServiceNow CMDB inventory-to-NAC policy enrichment, not alarm ticketing or EMS polling."
+      },
+      {
+        "product": "FortiAuthenticator",
+        "lesson_subject": "Exclude Windows AD computer accounts from FSSO user-session population",
+        "max_same_product_token_jaccard": 0.235,
+        "closest_prior_subject": "FSSO filtering of Windows AD computer accounts: object lookup, not suffix-only filtering",
+        "comparison_notes": "Distinct from prior OAuth/PKCE, EAP-TLS, and FSSO group propagation lessons: this is a directory object-type classification gate for Windows computer accounts."
+      },
+      {
+        "product": "FortiPAM",
+        "lesson_subject": "Force Checkout Idle Time: exclusive secret checkout and active-launch session boundary",
+        "max_same_product_token_jaccard": 0.069,
+        "closest_prior_subject": "Active Directory LDAP password reconciliation using a privileged reconcile secret",
+        "comparison_notes": "Distinct from approval-profile revocation, access-authentication, WebSSH target-issued 2FA, and secret permission inheritance: this is exclusive checkout concurrency and active-launch lifecycle."
+      },
+      {
+        "product": "FortiSIEM",
+        "lesson_subject": "Analytics query functions for extraction, conditional fields, moving averages and nested aggregation",
+        "max_same_product_token_jaccard": 0.317,
+        "closest_prior_subject": "FortiSIEM Analytics query functions: extraction, normalization, aggregation and moving averages",
+        "comparison_notes": "Distinct from the historical ML Workbench, ClickHouse scheduled rule evaluation and asynchronous incident-triggering API: this lesson is expression/function semantics and engine-specific query support."
+      },
+      {
+        "product": "FortiSASE",
+        "lesson_subject": "Agentless ZTNA private applications with custom domain, CNAME and certificate binding",
+        "max_same_product_token_jaccard": 0.118,
+        "closest_prior_subject": "Agentless ZTNA: bookmark portal, proxy SSO and SPA-backed HTTPS private application access",
+        "comparison_notes": "Distinct from agent-based ZTNA host-tag sharing and IP-range destination objects, and from Private Proxy steering; this is agentless web-app naming and TLS certificate binding."
+      },
+      {
+        "product": "Secure SD-WAN",
+        "lesson_subject": "VRF-aware SD-WAN health checks and input-device overlay stickiness",
+        "max_same_product_token_jaccard": 0.143,
+        "closest_prior_subject": "Zone service-SLA tie-break: configuration order versus FIB best match",
+        "comparison_notes": "Distinct from the historical IPv6 VPN-ID/IPIP segmentation mechanism: this lesson is health-probe VRF context and input-device egress affinity, not tenant encapsulation or route isolation."
+      }
+    ],
+    "manual_semantic_review": "PASS: all 12 feature/workflow fingerprints differ materially from the 405 published historical lesson records and 60 prior unpublished candidate exclusions. Product-specific comparisons include explicit distinctions for mTLS versus explicit-proxy blocklisting, MBO versus MLO/802.11r, ServiceNow CMDB MDM versus ITSM alarm forwarding, query-time EXTRACT versus parser/ML/API work, and VRF-aware health probes/overlay stickiness versus VPN-ID/IPIP tenant encapsulation.",
+    "selection_gate": "PASS",
+    "similarity_check": [
+      {
+        "product": "FortiGate",
+        "subject": "Access-proxy mTLS client-certificate authentication and backend certificate propagation",
+        "max_same_product_similarity": 0.1,
+        "closest": "Secure explicit proxy client-certificate blocklist enforcement at TLS handshake"
+      },
+      {
+        "product": "FortiManager",
+        "subject": "Recurring policy-package installation schedules with target and interface validation",
+        "max_same_product_similarity": 0.341,
+        "closest": "FortiManager 8.0 recurring policy-package installation scheduling"
+      },
+      {
+        "product": "FortiAnalyzer",
+        "subject": "FortiAnalyzer-to-SOCaaS log forwarding: reliable transport, filters, buffering and cache sizing",
+        "max_same_product_similarity": 0.175,
+        "closest": "FortiAnalyzer forwarding-mode log export: reliable TCP buffering, filters, exclusions and masking"
+      },
+      {
+        "product": "FortiSwitch",
+        "subject": "FortiSwitch DNS over TLS with server-CA validation and DNS cache sizing",
+        "max_same_product_similarity": 0.238,
+        "closest": "FortiSwitchOS 8.0 DNS-over-TLS and explicit resolver CA validation"
+      },
+      {
+        "product": "FortiAP/Wireless",
+        "subject": "Agile Multiband Operation information elements and cellular-data connection preference",
+        "max_same_product_similarity": 0.05,
+        "closest": "802.11r Fast BSS Transition key context and FT-over-DS versus FT-over-the-air"
+      },
+      {
+        "product": "FortiNAC",
+        "subject": "Host Inventory portal self-service registration with online and endpoint-compliance gates",
+        "max_same_product_similarity": 0.102,
+        "closest": "Role assignment precedence and inheritance: users, hosts, groups, captive portal and device profiler"
+      },
+      {
+        "product": "FortiNAC-F",
+        "subject": "ServiceNow CMDB as an MDM source: OAuth Table API polling and endpoint-policy enrichment",
+        "max_same_product_similarity": 0.083,
+        "closest": "FortiNAC-F Mist Service Connector: site polling, inventory creation and controlled migration"
+      },
+      {
+        "product": "FortiAuthenticator",
+        "subject": "Exclude Windows AD computer accounts from FSSO user-session population",
+        "max_same_product_similarity": 0.235,
+        "closest": "FSSO filtering of Windows AD computer accounts: object lookup, not suffix-only filtering"
+      },
+      {
+        "product": "FortiPAM",
+        "subject": "Force Checkout Idle Time: exclusive secret checkout and active-launch session boundary",
+        "max_same_product_similarity": 0.069,
+        "closest": "Active Directory LDAP password reconciliation using a privileged reconcile secret"
+      },
+      {
+        "product": "FortiSIEM",
+        "subject": "Analytics query functions for extraction, conditional fields, moving averages and nested aggregation",
+        "max_same_product_similarity": 0.317,
+        "closest": "FortiSIEM Analytics query functions: extraction, normalization, aggregation and moving averages"
+      },
+      {
+        "product": "FortiSASE",
+        "subject": "Agentless ZTNA private applications with custom domain, CNAME and certificate binding",
+        "max_same_product_similarity": 0.118,
+        "closest": "Agentless ZTNA: bookmark portal, proxy SSO and SPA-backed HTTPS private application access"
+      },
+      {
+        "product": "Secure SD-WAN",
+        "subject": "VRF-aware SD-WAN health checks and input-device overlay stickiness",
+        "max_same_product_similarity": 0.143,
+        "closest": "Zone service-SLA tie-break: configuration order versus FIB best match"
+      }
+    ]
+  }
+}
