@@ -11,7 +11,7 @@
   },
   "discovery_before_topic_selection": true,
   "inventory_exists_before_topic_selection": true,
-  "topic_selection_started": false,
+  "topic_selection_started": true,
   "generation_started": false,
   "provenance": {
     "base_inventory_path": "docs/exclusion_inventory_2026-11-30-08-23.json",
@@ -7948,5 +7948,213 @@
     "current_09_26_report_lessons_added": 12,
     "historical_record_count": 405,
     "same_day_previous_report_record_count": 0
+  },
+  "selected_topics": [
+    {
+      "product": "FortiGate",
+      "lesson_subject": "FortiClient EMS vulnerability synchronization and CISA Known Exploited Vulnerability correlation",
+      "primary_url": "https://docs.fortinet.com/document/fortigate/8.0.0/new-features/38453/display-known-exploited-vulnerabilities-from-forticlient",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "EMS-managed FortiClient endpoint vulnerability findings are synchronized through EMS to FortiGate; FortiGate correlates CVEs with the CISA KEV catalog and marks known-exploited findings in Asset Identity Center.",
+      "workflow_transaction_fingerprint": "FortiClient vulnerability scan -> EMS receives endpoint findings -> FortiGate receives synchronized vulnerability inventory -> KEV catalog correlation -> Asset Identity Center display and Security Rating check state.",
+      "failure_class": "Endpoint findings absent, stale, uncorrelated, or incorrectly attributed to endpoint identity.",
+      "evidence_pattern": "Asset Identity Center Vulnerabilities column; per-endpoint CVE/KEV detail; Security Rating check failure; diagnose user-device-store device memory FortiClient-vulnerability-query <mac> <ip>.",
+      "remediation_path": "Verify endpoint is EMS-managed, scan has completed, EMS synchronization is healthy, MAC/IP identity matches, and FortiGate has received the finding; rerun scan/sync before treating absence as clean.",
+      "question_fingerprint": "Distinguish endpoint scan source, EMS transport, FortiGate KEV correlation, and the difference between visibility and inline blocking.",
+      "diagram_topology_layout_fingerprint": "Four-stage left-to-right endpoint-to-EMS-to-FortiGate-to-KEV-correlation flow with Asset Identity Center evidence branch."
+    },
+    {
+      "product": "FortiManager",
+      "lesson_subject": "Live Firewall Users monitoring and targeted deauthentication across managed FortiGates",
+      "primary_url": "https://docs.fortinet.com/document/fortimanager/8.0.0/administration-guide/984148/firewall-users",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "FortiManager Device Manager monitor aggregates currently logged-in firewall users by FortiGate and exposes authentication method, user group, VDOM, filtering charts, and deauthentication action.",
+      "workflow_transaction_fingerprint": "Managed FortiGate user-authentication state -> FortiManager Device Manager monitor collection -> filter by method/group/VDOM -> select one session -> deauthenticate on target FortiGate.",
+      "failure_class": "Wrong user/VDOM attribution, stale session view, or mistaken use of a live-session monitor as an authentication-failure log.",
+      "evidence_pattern": "Device Manager > Monitor > Firewall Users; Method and User Group columns/charts; VDOM column; session row and deauthentication action.",
+      "remediation_path": "Scope by FortiGate and VDOM, verify the active user session on the device, then deauthenticate only the intended session; use FortiGate authentication logs for failed-login root cause.",
+      "question_fingerprint": "Differentiate live authenticated-session inventory from historical authentication logs and pxGrid external session enrichment.",
+      "diagram_topology_layout_fingerprint": "Managed FortiGate session sources feeding a central FortiManager live-user monitor with filters and targeted deauthentication return arrow."
+    },
+    {
+      "product": "FortiAnalyzer",
+      "lesson_subject": "Incident and alert administrator profiles with read-only module access and selective analyst actions",
+      "primary_url": "https://docs.fortinet.com/document/fortianalyzer/8.0.0/administration-guide/110235/creating-administrator-profiles-for-incident-alert-management",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "FortiAnalyzer administrator profile separates Incidents & Alerts module Read-Only access from selective Read-Write permissions for incident updates, event triage, playbook execution, and report execution.",
+      "workflow_transaction_fingerprint": "Create admin profile -> set Incidents & Alerts Read-Only -> enable only selected action permissions -> assign profile to administrator -> GUI actions are gated by profile permissions.",
+      "failure_class": "Overprivileged SOC role, analyst blocked from required action, or mistaken assumption that module Read-Only means all sub-actions are disabled.",
+      "evidence_pattern": "System Settings > Admin Profiles permission matrix; administrator profile assignment; successful/denied Create/Update Incident, Triage Event, Execute Playbook, Run Report actions.",
+      "remediation_path": "Grant the narrow action permission required while retaining read-only module baseline; re-login/test with a non-super-admin account and audit effective access.",
+      "question_fingerprint": "Separate data visibility, module read-only mode, and individual incident/triage/playbook/report action rights.",
+      "diagram_topology_layout_fingerprint": "Role-permission matrix feeding analyst GUI actions with a read-only baseline and four selective write-action gates."
+    },
+    {
+      "product": "FortiSwitch",
+      "lesson_subject": "FortiSwitchOS 7.6 MRP dual-ring operation, ring-check mode, manager election, and FortiLink prerequisites",
+      "primary_url": "https://docs.fortinet.com/document/fortiswitch/7.6.5/fortiswitchos-administration-guide/222614/media-redundancy-protocol",
+      "scenario_community_url": "https://community.fortinet.com/support-forum-92/fortiswitch-rugged-112f-poe-with-siemens-s7-1500r-mrp-ring-profinet-traffic-issues-231197",
+      "feature_mechanism_fingerprint": "Layer-2 Media Redundancy Protocol ring uses manager/client roles, dedicated ring ports, MRP_Test/MRP_LinkChange/MRP_TopologyChange frames, manager election, and FortiSwitchOS 7.6 support for two rings and ring-check mode.",
+      "workflow_transaction_fingerprint": "Standalone switch auto-network bootstrap on VLAN 4094 -> configure matching domain/VLAN/ring ports -> elect automanager -> MRP test frames maintain blocked/forwarding ring state -> topology change unblocks alternate path.",
+      "failure_class": "Ring fails to form, duplicate managers, mismatched domain/VLAN/ports, STP interference, unsupported MIM/MIC, or MRP/other L2 feature interoperability issue.",
+      "evidence_pattern": "diagnose switch mrp status; manager/client role; ring-port forwarding/blocking state; MRP domain and VLAN; topology-change events.",
+      "remediation_path": "Verify model feature matrix, standalone preconfiguration, VLAN 4094 auto-network, unique domain IDs per ring, physical/static-trunk ring ports, matching parameters, no more than two automanagers per ring, and disable conflicting intra-VLAN blocking when required.",
+      "question_fingerprint": "Explain manager election, MRP frame roles, two-ring uniqueness, and why active ring state does not prove PROFINET real-time traffic compatibility.",
+      "diagram_topology_layout_fingerprint": "Two distinct FortiSwitch MRP rings with one elected manager per ring, blocked/forwarding ring ports, FortiGate FortiLink controller, and OT PLC/I-O endpoints."
+    },
+    {
+      "product": "FortiAP/Wireless",
+      "lesson_subject": "FortiOS 8.0 6 GHz channel-utilization telemetry for FortiAP G/K radios",
+      "primary_url": "https://docs.fortinet.com/document/fortigate/8.0.0/new-features/999672/add-gui-support-for-6-ghz-channel-utilization",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "FortiOS 8.0 adds a dedicated 6 GHz channel-utilization chart for supported FortiAP G/K-series radios in Managed FortiAPs and Dashboard WiFi FortiAP Status, with customizable chart layout.",
+      "workflow_transaction_fingerprint": "FortiAP radio monitors channel utilization -> FortiGate wireless controller collects per-radio status/telemetry -> Managed FortiAPs or FortiAP Status widget renders 6 GHz utilization chart -> operator correlates channel occupancy with clients/interference and invokes diagnostics.",
+      "failure_class": "Missing chart due unsupported AP/model/firmware or monitoring disabled; utilization misread as proof of RF interference source or client airtime alone.",
+      "evidence_pattern": "Managed FortiAPs 6 GHz chart; Dashboard > WiFi > FortiAP Status; monitor-channel-utilization profile option; per-radio status and Diagnostics and Tools.",
+      "remediation_path": "Verify supported G/K model and FortiOS version, enable channel-utilization monitoring in the AP profile where required, confirm AP is connected, and use spectrum analysis/client/radio diagnostics for attribution.",
+      "question_fingerprint": "Distinguish channel-utilization telemetry from DARRP channel selection, CCA threshold tuning, spectrum analysis, and client-count metrics.",
+      "diagram_topology_layout_fingerprint": "Three 6 GHz FortiAP radio telemetry sources feeding FortiGate controller and two GUI chart surfaces, with diagnostic drill-down branch."
+    },
+    {
+      "product": "FortiNAC",
+      "lesson_subject": "FortiNAC Host View identity hierarchy: user-to-host-to-adapter relationships and adapter-scoped search",
+      "primary_url": "https://docs.fortinet.com/document/fortinac/9.4.0/administration-guide/487466/host-view",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "FortiNAC Host View maintains a hierarchy in which users associate with one or more hosts and each host contains one or more network adapters; IP/MAC searches resolve to adapter records while the UI groups them under the parent host/user.",
+      "workflow_transaction_fingerprint": "Host or adapter identity enters Host View search -> matching adapter record is resolved -> parent host is displayed -> operator drills into adapter and associated user -> policy, session, health, and registration actions operate on the appropriate object.",
+      "failure_class": "Operator treats host and adapter as the same object, searches the wrong identity, or interprets adapter state as whole-host/user state.",
+      "evidence_pattern": "Host View hierarchy drill-down; adapter IP/MAC details; user association; displayed-versus-total counts; Policy Details and Host Health panels.",
+      "remediation_path": "Search using the correct adapter identifier, expand the host, inspect each adapter's online state and associated user, then inspect policy/health/session details before changing registration or access.",
+      "question_fingerprint": "Identify which object owns an IP address, why one host can have several adapters, and why a host-level record can persist while one adapter is offline.",
+      "diagram_topology_layout_fingerprint": "User node above host node with multiple adapter child nodes; IP/MAC search resolves to adapter and drill-down returns to parent host/user."
+    },
+    {
+      "product": "FortiNAC-F",
+      "lesson_subject": "FortiNAC-F 7.6.5 Allowed Hosts: per-user host-registration caps inherited from user-group settings",
+      "primary_url": "https://docs.fortinet.com/document/fortinac-f/7.6.5/release-notes/629218/whats-new-in-fortinac-f-7-6-5",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "FortiNAC-F 7.6.5 adds user-group-level control over the maximum number of host records associated with a user; prior controls were per-user and global. The setting governs registered host records, not concurrent authenticated sessions.",
+      "workflow_transaction_fingerprint": "Administrator configures Allowed Hosts/host-registration limit on user group -> user authenticates/registers endpoint -> FortiNAC-F evaluates applicable global, per-user, and group controls -> registration is accepted or rejected based on host-record allowance.",
+      "failure_class": "User cannot register another endpoint because a durable host-record quota is reached, or operators confuse registration quota with simultaneous session accounting.",
+      "evidence_pattern": "User-group Allowed Hosts/Set Host Registration Limit setting; registered host count for the user; registration denial and host inventory records.",
+      "remediation_path": "Verify the user's effective group membership and group-level limit, compare registered host records with active sessions, remove stale host records only after ownership review, or adjust the intended group cap.",
+      "question_fingerprint": "Differentiate per-user registered-host quotas from global limits and accounting-backed concurrent-session caps.",
+      "diagram_topology_layout_fingerprint": "Global allowance and per-user allowance feeding user-group host-registration cap, then endpoint registration decision and host inventory."
+    },
+    {
+      "product": "FortiAuthenticator",
+      "lesson_subject": "FortiAuthenticator 8.0 custom multi-value SAML assertion attributes at user-group scope",
+      "primary_url": "https://docs.fortinet.com/document/fortiauthenticator/8.0.3/administration-guide/563028/fortiauthenticator-8-0-0",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "FortiAuthenticator SAML IdP can add custom assertion attributes to the SAML response using attributes configured in user groups; multiple values can be emitted for supported group/user data, with system and GUI debug logging for attribute construction.",
+      "workflow_transaction_fingerprint": "User authenticates to FortiAuthenticator IdP -> user/group membership is resolved and filtered -> configured user-group SAML Assertion Attributes are assembled -> SAML response carries named attribute values to service provider -> IdP logs configuration and attribute-source activity.",
+      "failure_class": "SP receives missing/empty/duplicate attribute, group filter excludes expected membership, or attribute name/value contract differs from SP mapping.",
+      "evidence_pattern": "User Groups SAML Assertion Attributes pane; SAML response assertion values; system log add/edit/delete events; GUI debug log showing user groups used to build attributes.",
+      "remediation_path": "Validate attribute name and source, verify remote/local group membership and global/SP filters, inspect generated assertion and debug logs, and align the SP claim mapping with exact attribute names and multi-value behavior.",
+      "question_fingerprint": "Separate group membership filtering from custom attribute construction and distinguish assertion content from local user profile display fields.",
+      "diagram_topology_layout_fingerprint": "User authentication and group-filter stages feeding SAML attribute builder, multi-value assertion, service provider claim mapper, and audit/debug log branch."
+    },
+    {
+      "product": "FortiPAM",
+      "lesson_subject": "FortiPAM Dependency Updater: propagate rotated secrets into dependent Windows service logon credentials",
+      "primary_url": "https://docs.fortinet.com/document/fortipam/1.9.0/administration-guide/504277/dependency-updater",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "FortiPAM dependency updater associates a secret with a service identifier/type so that after the secret password changer rotates a service-account credential, FortiPAM updates the dependent Windows service credential and optionally restarts the service.",
+      "workflow_transaction_fingerprint": "Create win-service dependency updater -> attach updater and target to secret Dependency tab -> password changer rotates secret -> dependency updater uses privileged WinRM access to update service logon credential -> optional restart -> Check/Refresh status.",
+      "failure_class": "Secret rotates successfully but dependent service continues using old credential, service fails authentication, or updater targets display name rather than actual service name.",
+      "evidence_pattern": "Dependency Updater list; service name/type/restart setting; secret Dependency tab; init/pending/success/failure/last-update statuses; Check Dependency result.",
+      "remediation_path": "Verify WinRM and privileged target account, use the actual Windows service name, attach the correct target/updater to the secret, check dependency state, and decide whether a service restart is required.",
+      "question_fingerprint": "Distinguish changing the secret from updating dependent service configuration and identify the role of WinRM, service name, restart setting, and dependency status.",
+      "diagram_topology_layout_fingerprint": "FortiPAM secret/password changer feeding dependency updater, WinRM control channel to Windows service configuration, optional service restart, and status feedback."
+    },
+    {
+      "product": "FortiSIEM",
+      "lesson_subject": "FortiSIEM 7.4 ClickHouse STARTS_WITH and NOT STARTS_WITH search predicates",
+      "primary_url": "https://docs.fortinet.com/document/fortisiem/7.4.2/user-guide/46107",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "FortiSIEM 7.4 adds prefix-positive and prefix-negative search-filter operators for ClickHouse deployments, extending event-attribute filtering beyond equality, contains, and regular expressions.",
+      "workflow_transaction_fingerprint": "Analytics Search selects event attribute and time range -> user chooses STARTS_WITH or NOT STARTS_WITH and prefix -> Boolean filters combine with AND/OR -> ClickHouse evaluates the prefix predicate -> result set feeds grouping, display fields, trends, or saved query.",
+      "failure_class": "Operator unavailable on EventDB/non-ClickHouse deployment, wrong attribute data type, or broad prefix query causes unexpected volume/false exclusions.",
+      "evidence_pattern": "Analytics > Search filter editor; selected event attribute/operator/value; ClickHouse deployment/version; result counts and grouped event results.",
+      "remediation_path": "Confirm ClickHouse deployment and 7.4+ version, use a string attribute, narrow time range, test positive and negative predicates separately, and validate null/normalization behavior with known records.",
+      "question_fingerprint": "Distinguish prefix matching from substring/regex/equality and recognize ClickHouse-only availability and string-attribute constraints.",
+      "diagram_topology_layout_fingerprint": "Search UI filter builder feeding ClickHouse event index, positive/negative prefix predicate, Boolean AND/OR expression, and grouped results."
+    },
+    {
+      "product": "FortiSASE",
+      "lesson_subject": "FortiSASE endpoint profile assignment by Active Directory and non-AD user groups",
+      "primary_url": "https://docs.fortinet.com/document/fortisase/26.1.107/feature-administration-guide/209451/endpoint-profiles",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "FortiSASE endpoint management assigns endpoint profiles using matched AD domain users/groups or non-AD groups; AD membership is synchronized from configured domain connections and unmatched endpoints fall back to the non-deletable Default profile.",
+      "workflow_transaction_fingerprint": "Configure AD domain connection and synchronize directory -> create endpoint profiles and select AD users/groups or non-AD groups -> endpoint management evaluates logged-in identity/group membership -> prioritized matching profile is assigned -> profile controls tunnel, SSO, removable media and endpoint behavior.",
+      "failure_class": "Endpoint receives Default or wrong profile because AD connection is stale, user not domain-connected, group membership changed, or non-AD assignment is mis-scoped.",
+      "evidence_pattern": "Endpoint management > Endpoint profiles; Groups & AD Users tab; domain card Sync status; assigned profile on endpoint; profile-specific connection/settings behavior.",
+      "remediation_path": "Verify domain connection and sync, confirm endpoint is locally connected to the LDAP domain and user is logged in, inspect exact group membership and profile priority, then confirm assigned profile on the endpoint.",
+      "question_fingerprint": "Differentiate AD group matching, non-AD group assignment, Default fallback, and FortiSASE policy enforcement after profile assignment.",
+      "diagram_topology_layout_fingerprint": "AD/LDAP domain and non-AD group sources feeding endpoint identity matcher, prioritized profile selector, Default fallback, and FortiClient endpoint."
+    },
+    {
+      "product": "Secure SD-WAN",
+      "lesson_subject": "IPv4/IPv6 multicast steering over SLA-selected SD-WAN overlay members using PIM-SM",
+      "primary_url": "https://docs.fortinet.com/document/fortigate/8.0.0/administration-guide/243964/use-sd-wan-rules-to-steer-multicast-traffic",
+      "scenario_community_url": "https://community.fortinet.com/fortigate-3/troubleshooting-tip-error-no-rpf-neighbor-when-steering-multicast-traffic-via-sd-wan-rules-148981",
+      "feature_mechanism_fingerprint": "FortiOS enables SD-WAN selection for PIM RP-neighbor checks and multicast forwarding through pim-use-sdwan; service rules can match PIM protocol 103 and use SLA-selected overlay members for IPv4/IPv6 multicast failover.",
+      "workflow_transaction_fingerprint": "Enable multicast routing and PIM-SM/RP -> add overlay interfaces as SD-WAN members -> configure health checks and PIM service rule -> PIM join/register traffic matches rule -> SLA changes select alternate overlay -> multicast stream fails over and returns when preferred member recovers.",
+      "failure_class": "PIM neighbor/RPF failure, multicast policy or RP mismatch, SLA rule not matching PIM protocol, or unsupported ADVPN shortcut interaction.",
+      "evidence_pattern": "get router info multicast pim sparse-mode neighbor; diagnose sys sdwan service4; health-check status; multicast routing and PIM interface state; multicast-policy counters.",
+      "remediation_path": "Verify RP reachability and PIM-SM neighbors, use protocol 103 in service rule, ensure health checks cover each overlay, validate multicast firewall policy, and disable ADVPN shortcuts for the multicast service.",
+      "question_fingerprint": "Separate PIM control-plane neighbor/RPF state from SD-WAN SLA member selection and explain why ADVPN shortcut support is disabled for this steering mode.",
+      "diagram_topology_layout_fingerprint": "Multicast source at hub and receiver at spoke with two IPsec overlays, PIM RP, per-overlay SLA probes, SD-WAN PIM service rule, and failover arrow."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "candidate": "FortiGate FortiGuard server preference and load balancing",
+      "reason": "Substantially overlaps the published 2026-11-14 FortiGate FortiGuard server preference lesson."
+    },
+    {
+      "candidate": "FortiAP radio disable without deleting SSIDs",
+      "reason": "Exact mechanism already published on 2026-11-15."
+    },
+    {
+      "candidate": "FortiAP DARRP with FortiAIOps",
+      "reason": "Same DARRP channel-selection mechanism and control loop taught in the prior 30-day window."
+    },
+    {
+      "candidate": "FortiNAC Kerberos support",
+      "reason": "Same authentication mechanism already taught in the prior 30-day window."
+    },
+    {
+      "candidate": "FortiAnalyzer playbook editor improvements",
+      "reason": "Playbook debugging/replay/partial-run mechanism already taught in the prior 30-day window."
+    },
+    {
+      "candidate": "FortiPAM Secret Gateway Chaining",
+      "reason": "Same reverse-gateway/mTLS chain mechanism already taught in the prior 30-day window."
+    },
+    {
+      "candidate": "FortiSASE SAML IdP/user-group synchronization through FortiManager",
+      "reason": "Same one-way FortiManager-to-FortiSASE central-management transaction as the prior FortiManager multi-instance central-management lessons."
+    },
+    {
+      "candidate": "FortiSASE Inline-CASB application/filter overrides",
+      "reason": "Same inline application detection and per-app override mechanism already taught in the prior 30-day window."
+    },
+    {
+      "candidate": "Secure SD-WAN graceful BGP shutdown",
+      "reason": "Same graceful BGP shutdown workflow already published in the prior 30-day window."
+    },
+    {
+      "candidate": "FortiAP RADIUS authentication survivability",
+      "reason": "Exact local credential-hash cache and bounded outage window already published on 2026-11-20."
+    }
+  ],
+  "selection_audit": {
+    "selected_topic_count": 12,
+    "semantic_duplicate_count": 0,
+    "comparison_record_count": 405,
+    "all_topics_passed": true,
+    "selected_fingerprints_path": "docs/selected_fingerprints_2026-12-01-08-28.json",
+    "selected_fingerprints_commit": "a7d1a4a672c73d05dc26fc354475d941332617e5"
   }
 }
