@@ -1,0 +1,609 @@
+{
+  "schema_version": "fortinet-lesson-content-v1",
+  "generated_at_local": "2026-12-01 08:00 America/Los_Angeles",
+  "lesson_count": 12,
+  "lessons": [
+    {
+      "id": "01-fortigate",
+      "product": "FortiGate",
+      "title": "Secure explicit proxy client-certificate blocklist enforcement",
+      "primary": "https://docs.fortinet.com/document/fortigate/8.0.0/administration-guide/719300/secure-explicit-proxy-with-client-certificate-blocklist-enforcement-new",
+      "scenario": null,
+      "version": "FortiOS 8.0.0+",
+      "sections": [
+        {
+          "heading": "Purpose and security boundary",
+          "paragraphs": [
+            "A secure explicit proxy can require an X.509 client certificate before it accepts a proxy session. FortiOS 8.0 adds a second decision to that handshake: the presented client certificate is checked against FortiGuard's Malicious Certificate Database (MCDB). This is a reputation gate on the client identity presented to the proxy, not a replacement for ordinary certificate-chain validation and not a URL-category decision made after HTTP parsing.",
+            "The order matters. The browser first connects to the explicit-proxy listener and negotiates TLS. When client-certificate request is enabled, FortiGate asks the client for its certificate. The certificate must satisfy the configured trust requirements; with blocklist enforcement enabled, FortiGate also checks it against MCDB during the TLS handshake. If MCDB lists the certificate, FortiGate aborts TLS, denies the proxy connection, and generates a log entry. A certificate that is not listed continues to the normal explicit-proxy authentication and policy path. A successful handshake therefore means the certificate passed this check; it does not mean the requested URL is allowed."
+          ]
+        },
+        {
+          "heading": "Configuration mechanics",
+          "paragraphs": [
+            "The relevant object is the global explicit-proxy configuration. `client-cert` controls whether the proxy requests a client certificate. `client-certificate-blocklist` controls the FortiGuard MCDB check and is enabled by default in the documented 8.0 CLI reference, but `client-cert` is disabled by default. Enabling only the blocklist switch does not create a client-certificate exchange if the proxy is not requesting a certificate.",
+            "A minimal configuration shape is shown below. The issuing CA must also be imported into the appropriate certificate store, the explicit proxy listener and proxy policy must exist, and the endpoint must present a certificate that chains to the configured trust anchor."
+          ],
+          "code": "config web-proxy explicit\n    set client-cert enable\n    set client-certificate-blocklist enable\n    set empty-cert-action block\nend"
+        },
+        {
+          "heading": "Evidence and troubleshooting",
+          "paragraphs": [
+            "Start with `show full-configuration web-proxy explicit`. Confirm that client-certificate requests are enabled and that the blocklist option is not disabled. Then verify the FortiGuard subscription and MCDB update/connectivity state. A packet capture around the client TLS handshake can show whether the proxy requested a certificate and whether the handshake was terminated before an HTTP request was sent. Correlate the timestamp with the explicit-proxy event log, because Fortinet documents a log entry for a blocklisted certificate.",
+            "Separate three failure classes. If the proxy never requests a certificate, inspect `client-cert` and the listener path. If the client sends no certificate, inspect the client certificate selection and `empty-cert-action`. If the certificate is presented but the handshake fails, inspect the trust chain and MCDB result separately. A successful CA-chain validation alone does not prove that the certificate is absent from MCDB; conversely, a blocklist result does not diagnose a missing intermediate CA."
+          ]
+        },
+        {
+          "heading": "Operational caveats",
+          "paragraphs": [
+            "MCDB enforcement requires an active FortiGuard subscription. Treat loss of FortiGuard connectivity or entitlement as a loss of current reputation data, not as evidence that every client certificate is safe. Test the proxy with a known-good certificate and a controlled test certificate supplied through an approved Fortinet test process; do not introduce an untrusted production certificate merely to exercise the deny path. Keep certificate issuance, renewal, revocation, and proxy policy testing as separate controls.",
+            "The feature is documented for FortiOS 8.0.0 and later. Confirm the target build and platform support before standardizing the configuration. The proxy blocklist decision occurs during TLS setup, so a denied session should not be debugged first as an HTTP policy or URL-filtering problem."
+          ]
+        }
+      ],
+      "field_checks": [
+        "`client-cert` is enabled",
+        "`client-certificate-blocklist` is enabled",
+        "Active FortiGuard subscription and MCDB availability",
+        "TLS handshake requested a certificate and logged the block decision",
+        "Proxy policy is evaluated only after the TLS gate succeeds"
+      ],
+      "caveats": [
+        "FortiOS 8.0.0 or later",
+        "Active FortiGuard subscription required for MCDB",
+        "Blocklist enforcement does not replace CA-chain validation, CRL/OCSP policy, or proxy authorization"
+      ]
+    },
+    {
+      "id": "02-fortimanager",
+      "product": "FortiManager",
+      "title": "Firewall Users monitor: live session visibility and controlled deauthentication",
+      "primary": "https://docs.fortinet.com/document/fortimanager/8.0.0/administration-guide/984148/firewall-users",
+      "scenario": null,
+      "version": "FortiManager 8.0.0",
+      "sections": [
+        {
+          "heading": "Purpose and data model",
+          "paragraphs": [
+            "The FortiManager 8.0 Firewall Users monitor gives an operator a centralized view of firewall users that are currently logged in to managed FortiGates. It is a monitoring and operational-control surface: it helps identify which authentication method produced a session, which user groups are associated with the user, and where the session lives. It is not an identity provider, a RADIUS server, or a policy compiler. The authoritative user session still exists on the FortiGate that authenticated the user.",
+            "The monitor is under Device Manager > Monitor > Firewall Users. Entries are organized by FortiGate. The Method column and chart expose the authentication method; the User Group column and chart expose group membership. Filters above the table can narrow the results by authentication method or user group. The VDOM column is important because the same username can exist in more than one VDOM on the same physical FortiGate."
+          ]
+        },
+        {
+          "heading": "Operational transaction",
+          "paragraphs": [
+            "The useful sequence is observe, disambiguate, act, and verify. First filter the monitor to the authentication method or group that is relevant to the incident. Next identify the owning FortiGate and VDOM. Only then select the session and use Deauthenticate in the toolbar. The deauthentication action targets the selected live firewall-user session; it is not the same as disabling a directory account, removing a user from a group, or changing a firewall policy.",
+            "A practical case is a contractor whose old session remains active after their group assignment changes. The monitor can show the current session and its reported group context. Deauthentication forces the user to establish a new session, at which point the current authentication and authorization path is evaluated. It does not itself repair an incorrect LDAP group filter or a broken RADIUS/SSO backend."
+          ]
+        },
+        {
+          "heading": "Evidence and troubleshooting",
+          "paragraphs": [
+            "Use the Method and User Group filters to reduce noise, then compare the row with the FortiGate's own firewall-user monitor and authentication logs. If a username appears twice, inspect the VDOM column rather than assuming the records are duplicates. If the expected user is absent, check whether the session is actually logged in, whether the correct managed device is selected, and whether FortiManager can communicate with that device. A chart filtered to a group can hide a session whose group data is missing or stale.",
+            "After deauthentication, confirm that the old session disappears and that a subsequent login produces a new session with the expected method and group. The monitor proves what FortiManager currently reports about the session; it does not prove the health of the identity provider, the correctness of group synchronization, or that all downstream policies now match."
+          ]
+        },
+        {
+          "heading": "Dependencies and safe use",
+          "paragraphs": [
+            "The feature is introduced in the FortiManager 8.0 new-features guide and documented in the 8.0 Administration Guide. The administrator needs sufficient Device Manager monitor and action permissions, and the managed FortiGate must be reachable for the live session operation. In multi-VDOM deployments, always include both device and VDOM in the incident record.",
+            "Use deauthentication as a targeted session action. Broadly deauthenticating users to clear a dashboard symptom can create an outage without correcting the cause. If the problem is a wrong group mapping, fix the identity mapping and then reauthenticate a single test user before applying the change to a larger population."
+          ]
+        }
+      ],
+      "field_checks": [
+        "Device Manager > Monitor > Firewall Users",
+        "Method and User Group charts/filters",
+        "VDOM and owning FortiGate identified before action",
+        "Deauthenticate action removes the intended session",
+        "New login reflects corrected authentication/group state"
+      ],
+      "caveats": [
+        "Monitor reports live sessions; it does not replace the FortiGate authentication backend",
+        "Same username can appear in multiple VDOMs",
+        "Deauthentication is a session action, not an account-disable operation"
+      ]
+    },
+    {
+      "id": "03-fortianalyzer",
+      "product": "FortiAnalyzer",
+      "title": "SIEM log parser lifecycle: matching, assignment and Fabric normalization",
+      "primary": "https://docs.fortinet.com/document/fortianalyzer/8.0.0/administration-guide/353514/siem-log-parsers",
+      "scenario": "https://community.fortinet.com/blogs-103/bringing-cisco-meraki-mx-into-fortianalyzer-soc-third-party-log-parsing-with-fortiguard-soc-automation-plus-a-custom-parser-231260",
+      "version": "FortiAnalyzer 8.0.0",
+      "sections": [
+        {
+          "heading": "Purpose and parser pipeline",
+          "paragraphs": [
+            "FortiAnalyzer SIEM log parsers turn raw product and third-party messages into normalized fields that can be searched, reported on, and consumed by alert handlers. The 8.0 Administration Guide documents built-in parsers, FortiGuard-delivered parsers, and custom JSON parsers. The parser pane is available in Fabric ADOMs, which is a meaningful boundary: seeing a raw syslog packet arrive at the appliance does not prove that the message has entered the normalized SIEM data path.",
+            "A parser has three conceptual parts. The header identifies the parser, category, and application. `data_source` contains patterns used to decide whether an incoming message belongs to the parser. The parser section contains rules and a `field_map`; rules are trigger/action logic, while the field map writes extracted values into FortiAnalyzer's normalized SIEM fields. Parser priority matters because the table is evaluated in priority order. A more general parser placed above a specific parser can capture a message first."
+          ]
+        },
+        {
+          "heading": "Assignment and lifecycle",
+          "paragraphs": [
+            "FortiAnalyzer can assign devices/applications automatically based on the matching patterns in `data_source`. The Assigned Parsers view shows the device/application and its current parser. A third-party integration can create a SIEM-Device automatically. If no parser matches, FortiAnalyzer assigns the Generic SYSLOG parser; this is a fallback, not proof that the source's security events have been normalized correctly.",
+            "Administrators can create, clone, import, export, validate, enable, disable, and reorder custom parsers. Custom parsers are JSON. A parser that is assigned and in use cannot simply be disabled. For a new third-party source, the safe sequence is: establish transport, authorize/assign the device to the intended Fabric ADOM, install or create the parser, validate a representative raw message, check the automatic or manual assignment, and then inspect the normalized fields in Log View."
+          ]
+        },
+        {
+          "heading": "Scenario and verification",
+          "paragraphs": [
+            "A recent Fortinet Community blog describes bringing Cisco Meraki MX logs into FortiAnalyzer. The scenario uses a FortiGuard third-party parser from the SOC Automation content pack, a dedicated Fabric ADOM, and a custom JSON parser for richer Meraki event mapping. The key diagnostic boundary is that Meraki syslog can arrive while remaining raw text. The community article is scenario material; the FortiAnalyzer Administration Guide remains the primary source for parser objects and lifecycle.",
+            "Use the Toggle Analyzer Panel with one representative raw line. Parsed Fields shows extracted content; Activated Matcher shows which pattern matched; Activated Rules shows which rules ran. If the panel says `No Data`, the sample did not match the parser; that result does not prove the network transport is broken. In Log View > Logs > All, filter on `Data Parser Name` to isolate messages produced by the parser. Also inspect Assigned Parsers to confirm the device/application binding."
+          ]
+        },
+        {
+          "heading": "Failure analysis and caveats",
+          "paragraphs": [
+            "When logs are visible but normalized events are absent, inspect the Fabric ADOM first, then parser status and priority, then `data_source`, application, rule triggers, and field-map names. A Generic SYSLOG assignment often points to a pattern mismatch rather than a syslog transport failure. Check time synchronization and the source's actual message format before editing a regular expression. Keep the raw sample used for validation so later firmware changes can be regression-tested.",
+            "FortiGuard parsers require the appropriate Security Automation Service entitlement and content availability. Third-party parsers may be delivered in content packages; custom parser changes should be versioned and tested against representative allow, deny, threat, and event messages. Do not treat a parser's existence in the table as proof that the expected device is assigned to it or that every message type is covered."
+          ]
+        }
+      ],
+      "field_checks": [
+        "Fabric ADOM is selected",
+        "Parser is enabled and ordered appropriately",
+        "data_source matches the actual raw line",
+        "Assigned Parsers shows the intended device/application/parser",
+        "Analyzer panel and Data Parser Name filter show normalized fields"
+      ],
+      "caveats": [
+        "Log Parsers pane is available only in Fabric ADOMs",
+        "Unmatched raw logs fall back to Generic SYSLOG",
+        "FortiGuard third-party parser delivery requires the relevant Security Automation entitlement"
+      ]
+    },
+    {
+      "id": "04-fortiswitch",
+      "product": "FortiSwitch",
+      "title": "Layer-2 software NAT with VLAN-pair host maps",
+      "primary": "https://docs.fortinet.com/document/fortiswitch/8.0.0/fortiswitchos-cli-reference/912449/config-router",
+      "scenario": null,
+      "version": "FortiSwitchOS 8.0.0",
+      "sections": [
+        {
+          "heading": "Purpose and forwarding model",
+          "paragraphs": [
+            "FortiSwitchOS 8.0 adds Layer-2 software network address translation on the FSR-108F, FSR-112F-POE, and FSR-216F-POE models. The feature presents a virtual IPv4 address for a host on a designated VLAN instead of exposing the host's original source address on the paired VLAN. It is useful when two adjacent network domains need a controlled address representation without turning the switch into a conventional routed NAT gateway.",
+            "The object is configured under `config router nat`. A NAT entry has a `src-if` VLAN containing the original host addresses, a `vip-if` VLAN that contains the virtual addresses, and one or more host-map entries. Each host map defines the original `src`, translated `vip`, and a mask applied to both address ranges. The only accepted NAT type is `vip`. The documentation explicitly calls this Layer-2 software NAT; do not confuse it with FortiGate firewall VIPs, static routes, or FortiSwitch Layer-3 routing in hardware."
+          ]
+        },
+        {
+          "heading": "Configuration example",
+          "paragraphs": [
+            "For individual endpoints, use a /32 mask. The following example follows the FortiSwitchOS CLI reference structure and maps three original addresses in VLAN 10 to three virtual addresses in VLAN 20. Replace the VLAN names and addresses with the actual site plan, and verify model support before applying it."
+          ],
+          "code": "config router nat\n    edit \"NAT\"\n        set type vip\n        set src-if \"inside.vid.10\"\n        set vip-if \"outside.vid.20\"\n        config host-map\n            edit \"host-1\"\n                set src 192.168.10.1\n                set vip 192.168.20.1\n                set mask 255.255.255.255\n            next\n        end\n    next\nend"
+        },
+        {
+          "heading": "Verification and troubleshooting",
+          "paragraphs": [
+            "Start with `show router nat` or the relevant `config router nat` entry. Confirm that `src-if` and `vip-if` name the intended VLAN interfaces, and that the host-map contains the correct original and virtual addresses. Test from both sides of the VLAN boundary and capture traffic on each VLAN. Verify which address is visible on the VIP side; also inspect ARP tables and host routes so that an address-plan mistake is not mistaken for a translation failure.",
+            "If a single host fails, compare its `src`, `vip`, and mask with a known-good map. A /32 entry is exact; a broader mask changes the address range that the map applies to. If all hosts fail, check the source and VIP VLAN interfaces and the hardware model/firmware first. The feature's presence in a CLI reference does not mean every FortiSwitch model supports it."
+          ]
+        },
+        {
+          "heading": "Design constraints",
+          "paragraphs": [
+            "The new-feature guide lists support for the FSR-108F, FSR-112F-POE, and FSR-216F-POE. Keep the mapping deterministic and document the real-to-virtual address table as part of the network design. Avoid overlapping host-map ranges unless the intended behavior is explicitly validated. A successful test for one mapped host does not prove that all addresses in a subnet are mapped or that unrelated VLAN routing, DHCP, DNS, or firewall policy is correct.",
+            "This is a software NAT function on supported switch platforms. Account for the platform's capacity and forwarding behavior before using it as a substitute for a routed firewall or a general-purpose NAT service. Validate throughput and failure behavior in a representative environment before deploying it to a critical path."
+          ]
+        }
+      ],
+      "field_checks": [
+        "Supported FSR model and FortiSwitchOS 8.0",
+        "`src-if` and `vip-if` VLANs are correct",
+        "Host-map src/vip/mask entries are deterministic",
+        "Packet capture shows intended virtual address on VIP side",
+        "Return path and ARP state are valid"
+      ],
+      "caveats": [
+        "Supported only on FSR-108F, FSR-112F-POE, FSR-216F-POE",
+        "Only `type vip` is accepted",
+        "Layer-2 software NAT is not a general FortiGate routed NAT replacement"
+      ]
+    },
+    {
+      "id": "05-fortiap",
+      "product": "FortiAP/Wireless",
+      "title": "6-GHz channel-utilization visibility and airtime interpretation",
+      "primary": "https://docs.fortinet.com/document/fortiap/8.0.0/fortiwifi-and-fortiap-configuration-guide/13665/whats-new-in-this-release",
+      "scenario": null,
+      "version": "FortiAP/FortiWiFi 8.0.0",
+      "sections": [
+        {
+          "heading": "What the feature exposes",
+          "paragraphs": [
+            "FortiAP 8.0 adds GUI support for 6-GHz channel utilization. The relevant control is part of a FortiAP profile: for each radio, the profile can enable `Monitor channel utilization`. A FortiAP profile is model-specific, defines radio behavior, and selects which SSIDs the AP carries. The profile may control multiple radios, so the engineer must confirm that the 6-GHz radio is actually using the profile where monitoring is enabled.",
+            "Channel utilization is an airtime-occupancy signal, not a direct measure of application throughput. A channel can be busy because many clients are transmitting, because clients use low PHY rates and consume more airtime per byte, because co-channel networks contend, or because non-Wi-Fi energy causes deferral. A high utilization value is therefore a symptom to correlate, not a diagnosis by itself."
+          ]
+        },
+        {
+          "heading": "Configuration and telemetry path",
+          "paragraphs": [
+            "In the GUI, go to WiFi and Switch Controller > FortiAP Profiles, edit the profile for the relevant FortiAP model, select the radio, and enable Monitor channel utilization. Confirm the AP is managed by the intended controller and that the profile is applied to the AP. FortiAP 8.0's release notes identify the new 6-GHz GUI support; the configuration guide documents the profile-level monitor setting.",
+            "The telemetry path is radio profile -> AP radio measurement -> wireless-controller view. Do not assume that a setting on one radio enables it on every radio. A tri-radio AP may have separate 2.4-, 5-, and 6-GHz roles, and the platform's radio capabilities and regulatory domain affect which channels can be used. Channel width and channel selection should be considered alongside utilization."
+          ]
+        },
+        {
+          "heading": "Interpretation and evidence",
+          "paragraphs": [
+            "Compare 6-GHz utilization with the client count, airtime consumption, channel width, PHY rates, retry behavior, and neighboring APs. A busy channel with few clients may indicate interference or an unexpected transmitter; a busy channel with many active clients may simply indicate demand. The measurement does not identify the source of energy and does not prove malicious interference. A channel-utilization display also does not prove that the WAN, firewall, or application path is congested.",
+            "FortiAP's DARRP feature uses utilization and interference measurements to score channels and select a clearer channel. That is a control function; the 6-GHz utilization GUI support is an observability function. Keep those concepts separate. If the objective is to understand why a radio is busy, collect the utilization evidence before changing DARRP settings or manually moving the channel."
+          ]
+        },
+        {
+          "heading": "Troubleshooting sequence",
+          "paragraphs": [
+            "If 6-GHz utilization is missing, verify FortiAP/FortiWiFi 8.0 support, the model's 6-GHz radio capability, country/region settings, the active profile, and the Monitor channel utilization option. Confirm that the AP has received the profile. If the metric is present but unexpectedly high, compare multiple APs and channels, inspect client rates and retry counts, and perform an RF survey before changing channel width or transmit power.",
+            "Use the measurement to guide a targeted RF investigation. It is not a substitute for a site survey, spectrum analysis, client experience metrics, or a performance SLA. The useful operational outcome is a defensible distinction between airtime contention, client demand, RF interference, and an upstream network problem."
+          ]
+        }
+      ],
+      "field_checks": [
+        "FortiAP 8.0 and 6-GHz-capable AP model",
+        "Correct model-specific profile is applied",
+        "Monitor channel utilization enabled on the intended radio",
+        "Per-radio 6-GHz utilization correlated with client/airtime/retry data",
+        "DARRP channel selection is not confused with monitoring"
+      ],
+      "caveats": [
+        "6-GHz GUI support is a FortiAP/FortiWiFi 8.0 feature",
+        "Channel utilization is not throughput",
+        "Profile settings are per radio and model"
+      ]
+    },
+    {
+      "id": "06-fortinac",
+      "product": "FortiNAC",
+      "title": "Global Model Configuration: bulk device-model persistence",
+      "primary": "https://docs.fortinet.com/document/fortinac/9.4.0/administration-guide/596815/global-model-configuration",
+      "scenario": null,
+      "version": "FortiNAC 9.4.0",
+      "sections": [
+        {
+          "heading": "The model is a FortiNAC database object",
+          "paragraphs": [
+            "FortiNAC maintains a database model for each managed network device. The model stores how FortiNAC communicates with the device, which VLANs are used for isolation, which RADIUS server is used for authentication, and which communication protocol is selected. Device-specific fields vary by vendor. The Global Model Configuration option lets an administrator copy selected model parameters across multiple devices of the same vendor.",
+            "A critical boundary is that model configuration is stored in the FortiNAC database; it is not sent to the physical switch or router. It supplies the credentials and protocol settings FortiNAC later uses for polling, discovery, and VLAN operations. A successful Save therefore proves that the model record changed, not that the switch accepted a new CLI password or changed its running configuration."
+          ]
+        },
+        {
+          "heading": "Save All versus Save only changed values",
+          "paragraphs": [
+            "Open Network > Inventory, expand the container, right-click a device from the vendor family, and choose Global Model Configuration. Use Ctrl-click to select the target devices. FortiNAC offers two save modes. Save all values copies every displayed field to each selected device model, including blank fields. Save only changed values copies only fields modified in the dialog; FortiNAC highlights those changed fields in orange.",
+            "The difference is operationally significant. If you use Save All while the source model contains blank VLAN, RADIUS, or credential fields, those blanks are copied too. Save only changed values is safer when the task is to rotate a shared username/password across several switches while preserving each device's existing isolation and RADIUS values. Use Save All only when the intent is to make the selected device models identical."
+          ]
+        },
+        {
+          "heading": "Communication and security implications",
+          "paragraphs": [
+            "The model can include CLI username/password, enable credentials, Telnet/SSH protocol selection, connection timeout, CLI command timeout, VLAN display format, RADIUS enablement, and other vendor-specific parameters. FortiNAC encrypts passwords in the database. However, device-side naming rules still matter: Fortinet warns to use letters, numbers, and hyphens in names, security strings, and SNMP credentials because characters such as `#` may be interpreted as a CLI prompt; Cisco also restricts `@` and `#` in relevant contexts.",
+            "For devices accessed through a virtual IP, the controlling appliance may change during failover and present a different SSH host key. FortiNAC 9.4.3 and later provides the `MultiKnownHostEntries` model attribute to check multiple known-host entries for that VIP. This is a host-key continuity feature, not a replacement for correct credentials or device discovery."
+          ]
+        },
+        {
+          "heading": "Verification and safe rollout",
+          "paragraphs": [
+            "Before a bulk save, record the current model fields and identify which fields are intentionally shared. Use Save only changed values for credential rotation, then inspect each selected model record. Test a CLI or SNMP poll against one canary device, confirm that VLAN information can be read, and perform a controlled isolation-VLAN change where supported. If the model save succeeds but polling fails, inspect protocol, username, prompt behavior, enable password, timeout, and known-host state.",
+            "The useful evidence chain is model record -> successful management connection -> correct topology/port information -> successful VLAN operation. Do not skip directly from the save confirmation to assuming that the device itself was configured. This feature is a database-model administration workflow, not a switch configuration push."
+          ]
+        }
+      ],
+      "field_checks": [
+        "Select only same-vendor device models",
+        "Review blanks before Save All",
+        "Use orange-field Save only changed values for targeted updates",
+        "Model record reflects intended values",
+        "Canary SSH/SNMP poll and VLAN operation succeed"
+      ],
+      "caveats": [
+        "Model configuration is stored in FortiNAC and is not pushed to the device",
+        "Save All copies blank fields",
+        "Use supported CLI/security-string characters; VIP host-key behavior may require MultiKnownHostEntries"
+      ]
+    },
+    {
+      "id": "07-fortinac-f",
+      "product": "FortiNAC-F",
+      "title": "Captive portal over NAT infrastructure: isolation DHCP and external portal flow",
+      "primary": "https://docs.fortinet.com/document/fortinac-f/7.6.5/captive-portal-over-nat-infrastructure/154158/use-cases",
+      "scenario": null,
+      "version": "FortiNAC-F 7.6.5",
+      "sections": [
+        {
+          "heading": "Topology and intended use",
+          "paragraphs": [
+            "FortiNAC-F 7.6.5 documents a captive-portal design for a Windows client behind a NATted isolation interface. FortiGate is configured to use an external captive portal hosted on the FortiNAC appliance, and FortiNAC provides DHCP services for the isolation VLAN. This is a different access path from VPN captive portal workflows: the client is physically or wirelessly attached to an isolation VLAN, FortiGate enforces the portal, and the portal service is external to the FortiGate.",
+            "The documented example uses an isolation VLAN (VLAN 21) and a production VLAN (VLAN 22) under an SSID. The client initially receives an isolation address, reaches the FortiGate security-mode captive portal, and is redirected to the FortiNAC portal. After authentication, the client must be able to obtain its production VLAN address and reach the allowed destination path."
+          ]
+        },
+        {
+          "heading": "Control and packet flow",
+          "paragraphs": [
+            "The isolation VLAN's DHCP service is relayed to FortiNAC, which acts as the DHCP server for that VLAN. On the FortiGate interface, enable Security Mode and select Captive Portal; choose External and enter the FortiNAC portal URL. Configure the intended user group restriction. Add the FortiNAC address to Exempt Destinations/Services so the redirect can reach the portal, and include DNS as an exempt service where required.",
+            "The FortiGate policy set must allow isolation-VLAN traffic to reach the FortiNAC portal, allow DHCP/DNS communication to the FortiNAC service, and permit the production VLAN's intended egress. The reference guide's policy examples distinguish isolation-to-NAC portal traffic, isolation-to-NAC DHCP/DNS traffic, production-to-WAN traffic, and the implicit deny. If any one of these legs is missing, the portal can appear to work while the post-authentication network transition fails."
+          ]
+        },
+        {
+          "heading": "Configuration and evidence",
+          "paragraphs": [
+            "On FortiNAC-F, configure the portal to use Local as described in the guide. On FortiGate, configure the isolation VLAN interface, DHCP relay to the FortiNAC IP, external captive-portal URL, allowed user group, and exemptions. On the Windows client, follow the documented client configuration step. Then verify the DHCP lease on the isolation network, the portal redirect, FortiGate policy hit counters, and the FortiNAC authentication result.",
+            "A successful portal page load proves only that the client can reach the external portal. It does not prove that the client can obtain a production lease after authentication. Check the client address before and after authentication, DHCP relay counters, policy hits for DNS/DHCP, and the production VLAN path. If the client loops back to the portal, inspect the exemption and post-auth policy. If authentication succeeds but the address never changes, inspect DHCP and VLAN transition rather than changing the portal page."
+          ]
+        },
+        {
+          "heading": "Operational caveats",
+          "paragraphs": [
+            "The guide's use case is explicitly a Windows client behind a NATted isolation interface. Validate the exact FortiGate, FortiNAC-F, SSID, VLAN, DHCP, and policy combination in a lab before generalizing it to other endpoint types or NAT designs. Do not assume the portal's source address is the endpoint's original address when NAT is involved; preserve the required identity/session information through the documented integration path.",
+            "The most reliable troubleshooting order is isolation lease -> DNS/DHCP reachability -> external redirect -> FortiNAC authentication -> production VLAN lease -> production egress. This follows the actual transaction and prevents an authentication success from being mistaken for full network admission."
+          ]
+        }
+      ],
+      "field_checks": [
+        "FortiNAC-F local portal configured",
+        "Isolation VLAN DHCP relayed to FortiNAC",
+        "FortiGate external captive portal URL and group restriction set",
+        "FortiNAC/DNS exemptions and policies present",
+        "Client obtains production VLAN lease after successful authentication"
+      ],
+      "caveats": [
+        "Documented feature is FortiNAC-F 7.6.5",
+        "Use case specifically documents a Windows client behind NATted isolation interface",
+        "Portal page success does not prove post-authentication DHCP/VLAN transition"
+      ]
+    },
+    {
+      "id": "08-fortiauthenticator",
+      "product": "FortiAuthenticator",
+      "title": "SAML IdP custom multi-value assertion attributes from user groups",
+      "primary": "https://docs.fortinet.com/document/fortiauthenticator/8.0.3/administration-guide/563028/fortiauthenticator-8-0-0",
+      "scenario": null,
+      "version": "FortiAuthenticator 8.0.0 feature in 8.0.3 guide",
+      "sections": [
+        {
+          "heading": "Why group-scoped multi-value claims matter",
+          "paragraphs": [
+            "FortiAuthenticator 8.0.0 adds custom SAML assertion attributes to the SAML response sent to service providers. The configuration is attached to a user group under Authentication > User Management > User Groups. A group can contain local users or users sourced from LDAP, and the group becomes a place to define the attribute name and one or more values that the IdP should emit.",
+            "This is useful when a service provider needs multiple authorization values in one assertion. Fortinet's example uses FortiManager and FortiAnalyzer as service providers: users belong to different ADOMs, and the custom multi-value attributes allow the SPs to map the user to multiple ADOMs and administrative profiles. This is assertion construction, not the same feature as per-SP authorization filters or REST API creation of remote SAML IdP resources."
+          ]
+        },
+        {
+          "heading": "Authentication and assertion flow",
+          "paragraphs": [
+            "The user authenticates to FortiAuthenticator as the SAML IdP. FAC resolves the user's source and group membership. It then builds the SAML response using the configured group-scoped assertion attributes and signs the response with the configured IdP certificate. The service provider validates the SAML response and maps the attribute values to its own authorization model, such as ADOM membership or an admin profile.",
+            "To configure it, create or edit a user group, open SAML Assertion Attributes, add the attribute name and value, and add additional values where required. The SP must be configured to trust the FAC IdP certificate and to interpret the attribute name/value shape. A multi-value claim is only useful if the receiving SP maps each value to a valid object and the user's group membership is correct."
+          ]
+        },
+        {
+          "heading": "Evidence and troubleshooting",
+          "paragraphs": [
+            "FortiAuthenticator records system logs when custom SAML assertion attributes are added, edited, or deleted. GUI debug logs include information about the user groups used to build the list of custom attributes for the SAML response. Use those events to confirm which groups contributed to the response, then decode a test assertion at the SP and verify that the expected attribute appears with all intended values.",
+            "If SAML authentication succeeds but the user receives only one ADOM or an incomplete role set, do not start by changing the IdP certificate. Check group membership, remote LDAP group filter subtype, the attribute name/value entries, and the SP's claim mapping. A successful login proves that the SAML transaction completed; it does not prove that the authorization attributes were complete or mapped correctly."
+          ]
+        },
+        {
+          "heading": "Dependencies and limitations",
+          "paragraphs": [
+            "The feature is documented in the FortiAuthenticator 8.0.0 Administration Guide and remains available in the 8.0.3 guide. Fortinet's example confirms support with local users and LDAP users. The same example explicitly notes that the feature is not available in FortiAuthenticator Cloud, so do not assume parity between the appliance/VM product and the cloud service.",
+            "Keep authentication, assertion construction, and SP authorization as three separate checks. First prove the user authenticated. Next prove the expected group(s) built the multi-value assertion. Finally prove the SP maps each value to the intended ADOM or role. This decomposition makes SAML failures much easier to isolate."
+          ]
+        }
+      ],
+      "field_checks": [
+        "User group contains the expected local/LDAP user",
+        "SAML Assertion Attributes has exact names and multiple values",
+        "FAC system/debug logs show groups used to build response",
+        "Decoded assertion contains all expected values",
+        "SP maps each value to intended ADOM/admin profile"
+      ],
+      "caveats": [
+        "Feature is in FortiAuthenticator 8.0.0+",
+        "Not available in FortiAuthenticator Cloud per example guide",
+        "Successful SAML login does not prove authorization attributes are complete"
+      ]
+    },
+    {
+      "id": "09-fortipam",
+      "product": "FortiPAM",
+      "title": "Scheduled automatic password changing and verification through secret policies",
+      "primary": "https://docs.fortinet.com/document/fortipam/1.9.0/administration-guide/769846/creating-a-policy",
+      "scenario": null,
+      "version": "FortiPAM 1.9.0",
+      "sections": [
+        {
+          "heading": "Policy object and scheduling model",
+          "paragraphs": [
+            "FortiPAM 1.9 secret policies can enable automatic password changing for secrets and define when the password changer runs. The policy is created under Secret Settings > Policies. Automatic Password Changing can be Enable, Disable, or Not Set. The schedule is defined by a start time, recurrence (daily, weekly, or monthly), repeat-every value, and an optional day/occurrence selection. The Recursive preview shows the resulting schedule before it is applied.",
+            "The repeat-every value ranges from 1 to 400 days, weeks, or months depending on the recurrence. For weekly and monthly schedules, the administrator can select days of the week or occurrences such as first, second, third, last, last day, or a specific day. Editable in Secret controls whether users may customize the password-changing schedule at the secret level. This is a policy/scheduler workflow, not the same as a custom Web API password-changer script."
+          ]
+        },
+        {
+          "heading": "Rotation versus verification",
+          "paragraphs": [
+            "Automatic Password Verification is a separate policy setting. When enabled, the password changer periodically tests whether the stored secret credential is still accurate. The documented default verification interval is 60 minutes, with a range of 5 to 44,640 minutes, and it has its own start time and Editable in Secret control. Do not assume that a successful rotation job proves the target account accepted the new password; verification is the separate check that detects a mismatch.",
+            "The secret object is the credential record associated with the target account. Ensure the policy is attached to the secret whose credential must rotate, and confirm the correct password changer/template and target permissions are configured. If a launcher secret is used to open a session to another system, distinguish that launcher credential from the target account credential being rotated."
+          ]
+        },
+        {
+          "heading": "Operational workflow",
+          "paragraphs": [
+            "A safe rollout begins with a non-production target account. Create the policy, choose a start time that avoids maintenance conflicts, select the recurrence, inspect the Recursive preview, and decide whether users can override the schedule. Enable verification with a separate interval. Attach the policy to the intended secret and confirm the target's password changer method is supported.",
+            "When the schedule fires, FortiPAM uses the configured password changer to authenticate to the target and perform the password update, then stores the new credential in the secret. The independent verification task later checks whether that stored value still works. If the target rejects the new password or the changer cannot complete its workflow, the verification stage should expose the mismatch rather than allowing operators to treat the schedule entry as proof of success."
+          ]
+        },
+        {
+          "heading": "Evidence and troubleshooting",
+          "paragraphs": [
+            "Inspect the policy fields and Recursive schedule, then inspect the secret's effective policy and password-changer status. Correlate the change attempt and verification timestamps with the target's authentication/audit logs. If rotation is skipped, check the start time, recurrence, policy assignment, and whether the setting is explicitly enabled. If the stored password no longer works, inspect the changer's target login, privilege, password policy requirements, and any reconciliation procedure.",
+            "Avoid scheduling many privileged accounts at the same minute. Stagger high-impact targets, test password complexity requirements, preserve a controlled break-glass path, and monitor verification failures. The schedule is a trigger; the target's acceptance and the subsequent verification result are the evidence of a successful rotation."
+          ]
+        }
+      ],
+      "field_checks": [
+        "Automatic Password Changing enabled on the intended policy",
+        "Start time/recurrence/repeat/occurs-on reviewed in Recursive preview",
+        "Policy attached to target account secret",
+        "Automatic Password Verification enabled with separate interval",
+        "Target authentication succeeds with the newly stored password"
+      ],
+      "caveats": [
+        "Password changing and password verification are separate policy functions",
+        "Verification interval range is 5-44640 minutes; default 60",
+        "Editable in Secret determines whether secret-level schedule overrides are allowed"
+      ]
+    },
+    {
+      "id": "10-fortisiem",
+      "product": "FortiSIEM",
+      "title": "License-embedded certificate for FortiGuard and node mutual authentication",
+      "primary": "https://docs.fortinet.com/document/fortisiem/7.5.1/release-notes/385743/whats-new-in-7-5-1",
+      "scenario": null,
+      "version": "FortiSIEM 7.5.0+ / 7.5.1",
+      "sections": [
+        {
+          "heading": "What changed in the trust model",
+          "paragraphs": [
+            "Starting with FortiSIEM 7.5.0, a newly obtained FortiSIEM license includes its own certificate. Fortinet documents two uses: authenticating to FortiGuard for IOC downloads, Collector/Agent image-hash downloads, and content updates; and setting up mutual authentication while adding a new FortiSIEM node. The certificate is embedded in the license file, so the license artifact is now part of the platform's service-to-service trust material.",
+            "This is not a user certificate, an endpoint agent certificate, or a TLS certificate manually imported into a web listener. It is delivered with the new license key. A pre-7.5.0 deployment that upgrades without replacing its legacy license file can therefore have a version-compatible application but still lack the certificate material needed by FortiGuard and node-enrollment workflows."
+          ]
+        },
+        {
+          "heading": "Upgrade and installation transaction",
+          "paragraphs": [
+            "For an upgrade from a release earlier than 7.5.0, Fortinet instructs administrators to download the new FortiSIEM License Key file from FortiCare and not to use the FortiSIEM Legacy License Key file. Upload the new license in Admin > License > Upload License immediately after the upgrade. The embedded certificate is then available for FortiGuard authentication and mutual authentication when adding a node.",
+            "FortiSIEM 7.5.1 also requires 32 GB of memory on the Supervisor. If an older Supervisor has less than 32 GB, increase memory before upgrading to 7.5.1. Treat this as a separate prerequisite from the license certificate: replacing the license does not satisfy the memory requirement, and increasing memory does not install the new certificate."
+          ]
+        },
+        {
+          "heading": "Verification and failure isolation",
+          "paragraphs": [
+            "After uploading the non-legacy license, verify the license status and then test the actual dependent workflows: retrieve FortiGuard IOC/content updates and add a test node through the supported node-add workflow. Correlate the FortiSIEM logs for the FortiGuard authentication and node mutual-authentication stages. A license page that shows a valid expiry date is not sufficient proof that the correct new license file was uploaded.",
+            "If node addition fails after an upgrade, first establish whether the license file is legacy or new. Then verify that the Supervisor and node versions are supported, that network reachability and time synchronization are sound, and that the certificate-based mutual-authentication stage completes. Avoid treating every TLS failure as a generic firewall port issue before checking the license artifact."
+          ]
+        },
+        {
+          "heading": "Operational and lifecycle caveats",
+          "paragraphs": [
+            "The release note applies the certificate requirement beginning with FortiSIEM 7.5.0. Keep the FortiCare download source and license-file version in the change record, and include the license replacement in the post-upgrade checklist. For HA or distributed deployments, validate the documented license handling and node-add behavior for the specific topology rather than assuming one successful Supervisor upload proves every Collector/Worker is enrolled.",
+            "A clean operational sequence is: upgrade software -> obtain the new non-legacy license -> upload it -> verify FortiGuard service authentication -> add or revalidate nodes -> confirm 7.5.1 Supervisor memory. This separates software upgrade, license trust, external service authentication, and node enrollment into independently testable stages."
+          ]
+        }
+      ],
+      "field_checks": [
+        "New non-legacy license key downloaded from FortiCare",
+        "License uploaded under Admin > License > Upload License",
+        "FortiGuard IOC/content update succeeds",
+        "Node-add mutual authentication succeeds",
+        "Supervisor has 32GB RAM before 7.5.1 upgrade"
+      ],
+      "caveats": [
+        "New license with embedded certificate required from 7.5.0",
+        "Do not use the FortiSIEM Legacy License Key file",
+        "FortiSIEM 7.5.1 requires 32GB Supervisor memory"
+      ]
+    },
+    {
+      "id": "11-fortisase",
+      "product": "FortiSASE",
+      "title": "SCIM server provisioning from Entra ID, FortiAuthenticator and Okta",
+      "primary": "https://docs.fortinet.com/document/fortisase/26.1.107/feature-administration-guide/678576/scim-server-support",
+      "scenario": null,
+      "version": "FortiSASE 26.1.107",
+      "sections": [
+        {
+          "heading": "SCIM and SAML solve different problems",
+          "paragraphs": [
+            "FortiSASE can act as a System for Cross-domain Identity Management (SCIM) server. In this role, FortiSASE is the service provider and an external identity provider such as Entra ID, FortiAuthenticator, or Okta acts as the SCIM client. The client pushes user and group information to FortiSASE so that identity objects can be provisioned and maintained without manually creating every user and group.",
+            "SCIM is the identity lifecycle channel; SAML is the authentication/federation channel. A user may successfully complete SAML authentication while still missing the expected SCIM-provisioned group membership. That user can authenticate but fail to match a group-based Secure Private Access policy. Treat provisioning and sign-in as separate transactions with separate evidence."
+          ]
+        },
+        {
+          "heading": "Availability and deployment prerequisites",
+          "paragraphs": [
+            "The feature is select availability. Fortinet instructs customers to open a FortiCare ticket to enable it on a new or existing instance. It is available only on FortiSASE instances enabled for IPsec remote-agent support and is not supported when hybrid IPsec/SSL is enabled. These are hard deployment gates; configuring an IdP SCIM client on an unsupported instance will not make the service available.",
+            "Once enabled, configure the supported IdP as a SCIM client with the FortiSASE SCIM endpoint and the appropriate token/credentials supplied by the service. Map the IdP's user and group attributes to the expected SCIM schema. Test create, update, group membership, and deactivation with a non-production user before using the data in access policies."
+          ]
+        },
+        {
+          "heading": "Provisioning transaction and policy relationship",
+          "paragraphs": [
+            "The IdP's provisioning service sends SCIM operations to the FortiSASE endpoint. FortiSASE creates or updates the corresponding local SCIM user and group objects. Those objects can then be used by remote-user identity and policy mapping. A SAML assertion still proves the user authenticated through the configured IdP; SCIM provides the user/group objects that policy evaluation needs.",
+            "A useful test is to create a test user in the IdP, assign the relevant group, run provisioning, and confirm the user and group appear in FortiSASE. Change the group membership and run another provisioning cycle. Then test the user's SAML login and the resulting SPA policy match. Finally test deactivation/deprovisioning and verify the expected local state; do not assume that every IdP's delete behavior is identical."
+          ]
+        },
+        {
+          "heading": "Troubleshooting and evidence",
+          "paragraphs": [
+            "Start with feature entitlement and instance mode. Next inspect the IdP provisioning job, endpoint URL, token validity, and attribute mapping. Confirm that the user and group objects exist in FortiSASE and that the policy references the expected group. If SAML login succeeds but SPA access is denied, check SCIM provisioning before changing the SAML certificate or remote-user identity settings.",
+            "The strongest evidence is a successful IdP provisioning operation plus the corresponding FortiSASE user/group object and policy membership. A green SAML login alone does not prove that SCIM create/update/deactivate operations succeeded. Keep the SCIM token protected and rotate it according to the identity-provider and FortiSASE procedures."
+          ]
+        }
+      ],
+      "field_checks": [
+        "FortiCare enabled the select-availability feature",
+        "Instance uses IPsec remote agent; hybrid IPsec/SSL is not enabled",
+        "SCIM endpoint and token configured in the IdP",
+        "Provisioned users/groups visible in FortiSASE",
+        "SAML sign-in and group-based SPA policy tested separately"
+      ],
+      "caveats": [
+        "Select-availability feature requiring FortiCare enablement",
+        "Only IPsec remote-agent instances; hybrid IPsec/SSL unsupported",
+        "SCIM provisioning is separate from SAML authentication"
+      ]
+    },
+    {
+      "id": "12-sdwan",
+      "product": "Secure SD-WAN",
+      "title": "Preferred source IP for FortiGate local-out traffic on SD-WAN members",
+      "primary": "https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/486222/defining-a-preferred-source-ip-for-local-out-egress-interfaces-on-sd-wan-members",
+      "scenario": null,
+      "version": "FortiOS 7.4.10+ documentation / 7.6.6 CLI reference",
+      "sections": [
+        {
+          "heading": "Why local-out source identity matters",
+          "paragraphs": [
+            "Transit traffic and local-out traffic are different. Transit traffic enters a FortiGate interface and is forwarded according to firewall policy and SD-WAN service rules. Local-out traffic is generated by the FortiGate itself, such as traffic from a FortiGate service or management process. In a multi-WAN design, the chosen egress member may have a physical interface address that is not the public source address expected by the upstream provider or remote service.",
+            "FortiOS allows an SD-WAN member to define a preferred source IP for local-out traffic. Fortinet's example uses loopback1 and loopback2 as the sources for two SD-WAN members instead of their physical interface addresses. A route to the destination uses the SD-WAN zone, and the FortiGate installs ECMP routes to the member gateways with the corresponding preferred source addresses."
+          ]
+        },
+        {
+          "heading": "Configuration mechanics",
+          "paragraphs": [
+            "The preferred source is configured under `config system sdwan` -> `config members`. The `source` field for health-check probes remains a separate setting and is still required where the health check needs an explicit source. Fortinet documents dedicated kernel routes for health checks (proto=17), so do not assume that changing `preferred-source` also changes probe sourcing.",
+            "A simplified two-member example is below. The loopback addresses must exist and be routable from the corresponding upstream networks. Configure the static route to the SD-WAN zone for the destination prefixes that should use the members."
+          ],
+          "code": "config system sdwan\n    config members\n        edit 1\n            set interface \"port5\"\n            set gateway 10.100.1.1\n            set preferred-source 1.1.1.1\n            set source 1.1.1.1\n        next\n        edit 2\n            set interface \"port7\"\n            set gateway 10.100.1.5\n            set preferred-source 1.1.1.2\n            set source 1.1.1.2\n        next\n    end\nend"
+        },
+        {
+          "heading": "Evidence and troubleshooting",
+          "paragraphs": [
+            "Verify the route to the destination with `get router info kernel` and `get router info routing-table details`. The kernel route should show each member gateway, outgoing interface, and preferred source. Fortinet's example shows the routing-table detail with `prefsrc` for each ECMP path. Then generate a local-out test flow and capture packets on the WAN interfaces; the source address should match the preferred loopback for the member used.",
+            "If the traffic exits the correct member but the remote service never replies, inspect the return route to the loopback address. If the wrong source appears, check whether a service-specific source-IP command takes precedence; Fortinet notes that individual source-IP commands such as FortiManager source IP and FortiAnalyzer source IP take precedence over the preferred-source setting. Also check that the route is actually using the SD-WAN zone."
+          ]
+        },
+        {
+          "heading": "Design and operational caveats",
+          "paragraphs": [
+            "The preferred-source setting controls source selection for FortiGate-originated local-out traffic on the member. It does not replace firewall policies for transit traffic and does not by itself create a return route on the ISP. Design each loopback address so that the upstream network knows how to return to it, and keep the source address unique per transport where providers assign separate public identities.",
+            "Test each local-out service independently. A successful ping sourced from one loopback does not prove FortiGuard, DNS, NTP, syslog, or other local services use the same source selection; some services have their own source-IP configuration. Keep health-check source, preferred local-out source, and transit-session NAT as three separate controls."
+          ]
+        }
+      ],
+      "field_checks": [
+        "Each SD-WAN member has the intended preferred-source address",
+        "Health-check `source` is configured separately where required",
+        "Kernel route and routing-table detail show per-member `prefsrc`",
+        "Packet capture confirms source IP on each WAN member",
+        "Upstream return routes and service-specific source overrides are correct"
+      ],
+      "caveats": [
+        "Preferred source applies to FortiGate local-out traffic",
+        "Health-check source is a separate member setting",
+        "Service-specific source-IP settings can take precedence"
+      ]
+    }
+  ]
+}
