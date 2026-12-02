@@ -11,9 +11,16 @@
   },
   "unique_stems": 50,
   "choice_length_audit": {
-    "average_correct_words": 9.7,
-    "average_distractor_words": 9.04,
-    "maximum_spread_words": 7
+    "average_correct_words": 9.6,
+    "average_distractor_words": 9.11,
+    "maximum_spread_words": 3,
+    "questions_with_spread_over_3": 0,
+    "correct_answer_distribution": {
+      "A": 13,
+      "B": 13,
+      "C": 12,
+      "D": 12
+    }
   },
   "substantive_feedback_count": 200,
   "questions": [
@@ -79,12 +86,12 @@
       "stem": "Which part of IKEv2 is directly changed when a FortiGate uses ML-DSA or SLH-DSA certificates?",
       "options": [
         {
-          "text": "The IKE_SA_INIT encryption and integrity proposal.",
+          "text": "The IKE_SA_INIT encryption and integrity proposal suite.",
           "feedback": "IKE_SA_INIT still negotiates the IKE cryptographic proposal and Diffie-Hellman parameters.",
           "is_correct": false
         },
         {
-          "text": "The IKE_AUTH peer-signature authentication framework.",
+          "text": "The IKE_AUTH peer-signature authentication framework and certificate check.",
           "feedback": "RFC7427 makes the IKEv2 digital-signature authentication algorithm-agnostic, enabling ML-DSA and SLH-DSA in IKE_AUTH.",
           "is_correct": true
         },
@@ -201,12 +208,12 @@
           "is_correct": false
         },
         {
-          "text": "Configure only the primary rating address and keep updates public.",
+          "text": "Configure only the primary rating address and leave updates on public FortiGuard.",
           "feedback": "Leaving only one rating endpoint creates a single point of failure for rating even if update fallback exists.",
           "is_correct": false
         },
         {
-          "text": "Point both update and rating entries to the FortiManager GUI address.",
+          "text": "Point both update and rating entries at the FortiManager management interface.",
           "feedback": "The GUI management address is not automatically the bound FDS update/rating listener.",
           "is_correct": false
         }
@@ -219,7 +226,7 @@
       "stem": "What is the operational effect of setting fmg-update-port to 443 on the FortiGate client?",
       "options": [
         {
-          "text": "It changes all FortiManager management traffic to TCP/443.",
+          "text": "It changes all FortiManager management traffic to TCP/443 for every service.",
           "feedback": "It controls the FortiGuard update service port, not the FortiManager GUI or management protocol.",
           "is_correct": false
         },
@@ -229,12 +236,12 @@
           "is_correct": true
         },
         {
-          "text": "It forces URL rating to use the update server address.",
+          "text": "It forces URL rating to use the same update server address.",
           "feedback": "Rating remains a distinct server-list type and may use its own configured address.",
           "is_correct": false
         },
         {
-          "text": "It disables public FortiGuard fallback regardless of server-list settings.",
+          "text": "It disables all public FortiGuard fallback regardless of server-list settings.",
           "feedback": "Public fallback is controlled separately by include-default-servers and related FortiGuard settings.",
           "is_correct": false
         }
@@ -527,17 +534,17 @@
       "stem": "The SSID has 45 clients and me-disable-thresh is 32. What should the administrator expect?",
       "options": [
         {
-          "text": "IGMP snooping is disabled and all APs receive every group.",
+          "text": "IGMP snooping is disabled and all APs receive every multicast group.",
           "feedback": "The threshold applies to multicast enhancement, not the separate IGMP snooping flag.",
           "is_correct": false
         },
         {
-          "text": "Multicast-to-unicast enhancement is disabled above the threshold.",
+          "text": "Multicast-to-unicast enhancement is disabled above the configured client threshold.",
           "feedback": "Fortinet states enhancement is disabled when SSID client count exceeds me-disable-thresh.",
           "is_correct": true
         },
         {
-          "text": "The SSID is automatically split into two virtual access points.",
+          "text": "The SSID is automatically split into two separate virtual access points.",
           "feedback": "The feature does not create or split SSIDs automatically.",
           "is_correct": false
         },
@@ -583,17 +590,17 @@
       "stem": "A CEF syslog message arrives in FortiNAC, but the normalized event has no source IP. Which correction is most likely?",
       "options": [
         {
-          "text": "Change the alarm severity threshold before parsing the message.",
+          "text": "Change the alarm severity threshold before the parser reads messages.",
           "feedback": "Alarm severity thresholds are downstream of parsing and do not populate a missing source field.",
           "is_correct": false
         },
         {
-          "text": "Disable the parser and use the device's ping response as source IP.",
+          "text": "Disable the parser and use ping reachability as the source address.",
           "feedback": "Ping reachability is not a substitute for parsing the event's source address.",
           "is_correct": false
         },
         {
-          "text": "Increase the RADIUS accounting interim-update interval.",
+          "text": "Increase the RADIUS accounting interim-update timer for that NAS.",
           "feedback": "RADIUS accounting timing is unrelated to syslog CEF field extraction.",
           "is_correct": false
         },
@@ -667,22 +674,22 @@
       "stem": "What does a successful parser Test establish, and what must still be verified separately?",
       "options": [
         {
-          "text": "Field extraction works for the sample; Event Log and alarm action still need checking.",
+          "text": "Test proves sample fields parse; verify Event Log and alarm actions separately.",
           "feedback": "Test validates extraction for the supplied message; production event creation and alarm/action mapping are separate stages.",
           "is_correct": true
         },
         {
-          "text": "The sender has detected a real attack; no other evidence is needed.",
+          "text": "The sender detected a real attack; no additional evidence is needed.",
           "feedback": "A parser test does not validate the vendor's detection accuracy or prove an attack occurred.",
           "is_correct": false
         },
         {
-          "text": "The event-to-alarm action has executed on the endpoint already.",
+          "text": "The event-to-alarm action has already executed on the endpoint.",
           "feedback": "Alarm actions are downstream and require a generated event plus matching alarm mapping.",
           "is_correct": false
         },
         {
-          "text": "Every future firmware message from the vendor will parse identically.",
+          "text": "All future vendor firmware messages will parse in exactly the same way.",
           "feedback": "A sample cannot guarantee future message formats; firmware changes may alter fields or delimiters.",
           "is_correct": false
         }
@@ -794,7 +801,7 @@
           "is_correct": false
         },
         {
-          "text": "The switch's LLDP EEE negotiation profile.",
+          "text": "The switch's LLDP EEE negotiation profile setting.",
           "feedback": "EEE negotiation is a physical-layer feature unrelated to user directory attributes.",
           "is_correct": false
         }
@@ -845,12 +852,12 @@
           "is_correct": true
         },
         {
-          "text": "The profile measures only the duration of the current TCP session.",
+          "text": "The profile measures only the current TCP session duration.",
           "feedback": "Usage is tracked from accounting sessions and profile limits, not a single TCP connection timer.",
           "is_correct": false
         },
         {
-          "text": "The NAS reuses the user's IP address as a new usage identity.",
+          "text": "The NAS reuses the IP as a new usage identity.",
           "feedback": "IP reuse is not the usage identity model; user and accounting records drive the counters.",
           "is_correct": false
         }
@@ -1087,7 +1094,7 @@
       "stem": "Event Viewer shows fresh DNS Analytical records, but FortiSIEM receives none after a template edit. What is the next check?",
       "options": [
         {
-          "text": "Change the FortiSIEM incident rule's severity threshold.",
+          "text": "Change the incident rule's severity threshold in FortiSIEM.",
           "feedback": "Incident severity is downstream from event collection and cannot restore missing agent telemetry.",
           "is_correct": false
         },
@@ -1097,12 +1104,12 @@
           "is_correct": false
         },
         {
-          "text": "Confirm the Windows Agent template is associated with and applied to that DNS host.",
+          "text": "Confirm the DNS host has the Windows Agent template applied.",
           "feedback": "The channel must be included in a monitor template and the template association applied to the host.",
           "is_correct": true
         },
         {
-          "text": "Add a FortiGate firewall policy for UDP/1812 from the Collector.",
+          "text": "Add a FortiGate firewall policy allowing UDP/1812 from Collector.",
           "feedback": "UDP/1812 is not the documented Windows Agent channel collection transport.",
           "is_correct": false
         }
@@ -1143,12 +1150,12 @@
       "stem": "A user receives the default Secure Browser profile even though the intended group rule exists. Which mapping should be checked?",
       "options": [
         {
-          "text": "The FortiGate SD-WAN quota and billing-start-day settings.",
+          "text": "The FortiGate SD-WAN quota and monthly billing-start-day settings.",
           "feedback": "SD-WAN quota settings do not participate in Secure Browser profile assignment.",
           "is_correct": false
         },
         {
-          "text": "The browser's DNS resolver and proxy auto-config file.",
+          "text": "The browser DNS resolver and proxy auto-configuration file.",
           "feedback": "DNS and PAC settings affect connectivity, not the SAML identity-to-profile match.",
           "is_correct": false
         },
@@ -1158,7 +1165,7 @@
           "is_correct": true
         },
         {
-          "text": "The FortiSASE tenant's FortiManager ADOM lock state.",
+          "text": "The FortiSASE tenant's FortiManager ADOM lock and workspace state.",
           "feedback": "FortiManager ADOM locking is unrelated to Secure Browser assignment rules.",
           "is_correct": false
         }
@@ -1339,22 +1346,22 @@
       "stem": "Which statement best describes the scope of the monthly traffic quota feature?",
       "options": [
         {
-          "text": "It rate-limits each application independently and shapes packets by DSCP.",
+          "text": "It rate-limits each application and shapes packets by DSCP.",
           "feedback": "Per-application shaping is a different traffic-management function.",
           "is_correct": false
         },
         {
-          "text": "It tracks volume per SD-WAN member and changes that member's selection attributes after overage.",
+          "text": "It tracks member volume and changes selection attributes after overage.",
           "feedback": "The feature is member-level usage accounting that changes cost, weight or volume ratio after quota.",
           "is_correct": true
         },
         {
-          "text": "It replaces Performance SLA probes with monthly carrier billing messages.",
+          "text": "It replaces Performance SLA probes with carrier billing messages.",
           "feedback": "Performance SLA remains relevant for health eligibility; quota does not replace probes.",
           "is_correct": false
         },
         {
-          "text": "It assigns a separate monthly quota to every firewall policy session.",
+          "text": "It assigns a monthly quota to every firewall policy session.",
           "feedback": "The quota is configured on the SD-WAN member, not per firewall policy session.",
           "is_correct": false
         }
