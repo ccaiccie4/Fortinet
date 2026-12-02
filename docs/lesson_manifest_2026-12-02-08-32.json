@@ -150,5 +150,69 @@
       "content_html": "<h3>Purpose and member-level accounting</h3>\n<p>FortiOS 8.0 can steer traffic based on monthly underlay traffic volume. This addresses circuits with a monthly allowance or overage billing, where an otherwise healthy link should become less attractive after its quota is consumed. The feature is configured on each SD-WAN member, not as an application-specific bandwidth shaper. FortiGate tracks the member's accumulated bytes over a billing period and, after the quota is exceeded, can adjust the member's cost, weight or volume ratio to influence service selection.</p>\n<h3>Configuration objects and threshold behavior</h3>\n<p>The member settings include <code>quota-limit</code> in gigabytes, <code>billing-start-day</code> from 1 to 31, <code>overage</code> enable/disable, and overage values for cost, weight and volume ratio. A quota of zero disables the configured volume limit. The billing start day determines when usage begins accumulating for that member's monthly period. When the threshold is crossed and overage is enabled, FortiOS applies the configured selection attributes in memory. At the next billing boundary, the accumulated usage and overage state reset and the member can become preferred again.</p>\n<p>Example:</p>\n<pre><code>config system sdwan\n    config members\n        edit 1\n            set interface \"agg1\"\n            set gateway 172.16.203.2\n            set quota-limit 2\n            set billing-start-day 1\n            set overage enable\n            set overage-cost 10\n            set overage-weight 1\n            set overage-volume-ratio 1\n        next\n    end\nend</code></pre>\n<p>In Fortinet's example, a 2 GB quota is applied to member agg1. When usage exceeds the limit, its cost is increased so the SD-WAN service can select the alternative member dmz for the remainder of the billing period. On the next billing day, the quota and cost reset and traffic returns to agg1.</p>\n<h3>Verification and selection logic</h3>\n<p>Use <code>diagnose sys sdwan bill member 1</code> to inspect quota, overage enablement, current bytes, used bytes since the billing day and reset timing. This proves the accounting state for the member. Then inspect the actual service decision with <code>diagnose sys sdwan service4</code> or the IPv6 equivalent. The service output shows which members are selected and their health/SLA state. A quota counter alone does not prove traffic moved; the service decision is the evidence for steering.</p>\n<p>The example uses SLA mode for IPv4 and IPv6 services. That means the alternate member must still be eligible under the service's health-check requirements. A quota does not make an unhealthy link usable. If the service continues to select the over-quota member, inspect the service mode, tie-break and whether the configured overage metric is consumed by that service. Also confirm the quota is configured on the member actually carrying the traffic.</p>\n<h3>HA and operational cautions</h3>\n<p>Fortinet documents support for high availability. Validate usage and reset behavior on the intended HA design, especially after failover or billing-boundary events. Align the billing-start-day with the carrier's actual billing cycle; a calendar-month assumption is wrong when the provider bills from another day. Use realistic quotas with headroom for measurement timing and avoid setting a low quota that causes repeated member preference changes. The feature should complement performance SLA and capacity planning, not replace them. A good production test proves three things independently: bytes accumulate on the intended member, overage changes the selection attribute after the threshold, and the service selects a healthy alternate until the billing reset.</p>",
       "word_count": 519
     }
-  ]
+  ],
+  "diagrams": [
+    {
+      "lesson_id": "01",
+      "svg_path": "docs/diagrams/2026-12-02-08-32-01-fortigate-pqc-ikev2.svg",
+      "drawio_path": "docs/diagrams/2026-12-02-08-32-01-fortigate-pqc-ikev2.drawio"
+    },
+    {
+      "lesson_id": "02",
+      "svg_path": "docs/diagrams/2026-12-02-08-32-02-fortimanager-local-fds.svg",
+      "drawio_path": "docs/diagrams/2026-12-02-08-32-02-fortimanager-local-fds.drawio"
+    },
+    {
+      "lesson_id": "03",
+      "svg_path": "docs/diagrams/2026-12-02-08-32-03-fortianalyzer-custom-soc-widget.svg",
+      "drawio_path": "docs/diagrams/2026-12-02-08-32-03-fortianalyzer-custom-soc-widget.drawio"
+    },
+    {
+      "lesson_id": "04",
+      "svg_path": "docs/diagrams/2026-12-02-08-32-04-fortiswitch-eee-lldp.svg",
+      "drawio_path": "docs/diagrams/2026-12-02-08-32-04-fortiswitch-eee-lldp.drawio"
+    },
+    {
+      "lesson_id": "05",
+      "svg_path": "docs/diagrams/2026-12-02-08-32-05-fortiap-multicast-ssid.svg",
+      "drawio_path": "docs/diagrams/2026-12-02-08-32-05-fortiap-multicast-ssid.drawio"
+    },
+    {
+      "lesson_id": "06",
+      "svg_path": "docs/diagrams/2026-12-02-08-32-06-fortinac-security-event-parser.svg",
+      "drawio_path": "docs/diagrams/2026-12-02-08-32-06-fortinac-security-event-parser.drawio"
+    },
+    {
+      "lesson_id": "07",
+      "svg_path": "docs/diagrams/2026-12-02-08-32-07-fortinac-f-snmpv3-traps.svg",
+      "drawio_path": "docs/diagrams/2026-12-02-08-32-07-fortinac-f-snmpv3-traps.drawio"
+    },
+    {
+      "lesson_id": "08",
+      "svg_path": "docs/diagrams/2026-12-02-08-32-08-fortiauthenticator-usage-profile.svg",
+      "drawio_path": "docs/diagrams/2026-12-02-08-32-08-fortiauthenticator-usage-profile.drawio"
+    },
+    {
+      "lesson_id": "09",
+      "svg_path": "docs/diagrams/2026-12-02-08-32-09-fortipam-file-dlp.svg",
+      "drawio_path": "docs/diagrams/2026-12-02-08-32-09-fortipam-file-dlp.drawio"
+    },
+    {
+      "lesson_id": "10",
+      "svg_path": "docs/diagrams/2026-12-02-08-32-10-fortisiem-dns-etw.svg",
+      "drawio_path": "docs/diagrams/2026-12-02-08-32-10-fortisiem-dns-etw.drawio"
+    },
+    {
+      "lesson_id": "11",
+      "svg_path": "docs/diagrams/2026-12-02-08-32-11-fortisase-secure-browser.svg",
+      "drawio_path": "docs/diagrams/2026-12-02-08-32-11-fortisase-secure-browser.drawio"
+    },
+    {
+      "lesson_id": "12",
+      "svg_path": "docs/diagrams/2026-12-02-08-32-12-sdwan-monthly-quota.svg",
+      "drawio_path": "docs/diagrams/2026-12-02-08-32-12-sdwan-monthly-quota.drawio"
+    }
+  ],
+  "diagram_asset_count": 24,
+  "diagram_assets_readback_verified": true
 }
