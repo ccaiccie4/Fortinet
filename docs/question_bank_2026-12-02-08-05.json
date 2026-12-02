@@ -228,7 +228,7 @@
       "stem": "A visible user cannot reach an internal application. What is the best next diagnostic step?",
       "options": [
         {
-          "text": "Reinstall FortiManager immediately.",
+          "text": "Reinstall FortiManager and reimport the managed-device database from backup.",
           "feedback": "A visible session does not imply a FortiManager software fault.",
           "is_correct": false
         },
@@ -243,7 +243,7 @@
           "is_correct": true
         },
         {
-          "text": "Delete the identity from the external directory.",
+          "text": "Delete the stale identity record from the external directory.",
           "feedback": "Deleting the identity does not diagnose routing, policy or application access.",
           "is_correct": false
         }
@@ -476,17 +476,17 @@
       "stem": "An ACL exists but its packet counter never increments. What should be checked before changing the action?",
       "options": [
         {
-          "text": "Increase Azure DCR retention.",
+          "text": "Increase Azure DCR retention to preserve more ingestion history during troubleshooting.",
           "feedback": "DCR retention is unrelated to switch classification.",
           "is_correct": false
         },
         {
-          "text": "Change the FortiGate DNS server.",
+          "text": "Change the FortiGate DNS server to a known resolver.",
           "feedback": "DNS does not affect ACL attachment.",
           "is_correct": false
         },
         {
-          "text": "Disable every internal switch ACL feature.",
+          "text": "Disable every internal switch ACL feature before retesting the port.",
           "feedback": "Internal ACL conflicts matter, but disabling every feature is not a first diagnostic step.",
           "is_correct": false
         },
@@ -507,12 +507,12 @@
       "stem": "A nearby AP is visible over the air but has no on-wire correlation. What is proven?",
       "options": [
         {
-          "text": "It is automatically an authorized FortiAP.",
+          "text": "It is automatically an authorized FortiAP device by default.",
           "feedback": "Detection does not imply authorization or management.",
           "is_correct": false
         },
         {
-          "text": "It is definitely a rogue AP behind NAT.",
+          "text": "It is definitely a rogue AP hidden behind NAT.",
           "feedback": "NAT is one possibility; correlation is still needed.",
           "is_correct": false
         },
@@ -522,7 +522,7 @@
           "is_correct": true
         },
         {
-          "text": "It must be suppressed immediately.",
+          "text": "It must be suppressed immediately to stop the interference.",
           "feedback": "Suppression is not the default response to every nearby AP.",
           "is_correct": false
         }
@@ -600,7 +600,7 @@
       "stem": "Heavy traffic causes packet loss during background WIDS scans. Which setting can reduce scan interruptions?",
       "options": [
         {
-          "text": "Set MAC adjacency to zero.",
+          "text": "Set MAC adjacency to zero to disable correlation.",
           "feedback": "MAC adjacency affects on-wire correlation, not scan timing.",
           "is_correct": false
         },
@@ -610,12 +610,12 @@
           "is_correct": true
         },
         {
-          "text": "Disable FortiAnalyzer log upload.",
+          "text": "Disable FortiAnalyzer log upload from the controller.",
           "feedback": "Log upload is downstream and does not control radio scanning.",
           "is_correct": false
         },
         {
-          "text": "Change the SSID to open security.",
+          "text": "Change the SSID to open security for scanning.",
           "feedback": "SSID security does not govern scan idleness.",
           "is_correct": false
         }
@@ -631,7 +631,7 @@
       "stem": "A printer in Inventory should receive VLAN 20 only on Lobby ports. Which object provides that mapping?",
       "options": [
         {
-          "text": "A global user authentication policy for all hosts.",
+          "text": "A global user authentication policy for all managed hosts.",
           "feedback": "Authentication policies are not inventory role-to-port mapping objects.",
           "is_correct": false
         },
@@ -641,12 +641,12 @@
           "is_correct": true
         },
         {
-          "text": "A FortiGate address group containing the printer MAC.",
+          "text": "A FortiGate address group containing the printer MAC address.",
           "feedback": "Firewall address groups do not map FortiNAC roles to switch ports.",
           "is_correct": false
         },
         {
-          "text": "A Persistent Agent compliance scan profile.",
+          "text": "A Persistent Agent compliance scan profile for printers.",
           "feedback": "Compliance scans do not select VLANs based on connection location.",
           "is_correct": false
         }
@@ -693,12 +693,12 @@
       "stem": "A device has the correct role but lands in the default VLAN. Its port is outside the Role Based Access Group. What explains this?",
       "options": [
         {
-          "text": "The role must be deleted and recreated.",
+          "text": "The role must be deleted and recreated from scratch.",
           "feedback": "Recreating the role does not fix port-group membership.",
           "is_correct": false
         },
         {
-          "text": "The endpoint must move from Inventory to Host View.",
+          "text": "The endpoint must move from Inventory into Host View.",
           "feedback": "The device can remain in Inventory; the port prerequisite is missing.",
           "is_correct": false
         },
@@ -708,7 +708,7 @@
           "is_correct": true
         },
         {
-          "text": "The switch ignored the RADIUS Access-Accept.",
+          "text": "The switch ignored the RADIUS Access-Accept response.",
           "feedback": "The symptom is explained by role-management scope, not necessarily RADIUS failure.",
           "is_correct": false
         }
@@ -817,17 +817,17 @@
       "stem": "The log says 'Skipping Enforcement Action - Rogue Client on NON Forced Registration Port'. What does it indicate?",
       "options": [
         {
-          "text": "The EAP-TLS certificate was rejected by the CA.",
+          "text": "The EAP-TLS certificate was rejected by the configured CA.",
           "feedback": "The scenario states authentication succeeded; this is a post-auth boundary.",
           "is_correct": false
         },
         {
-          "text": "The endpoint received an Access-Reject.",
+          "text": "The endpoint received an Access-Reject from the local RADIUS server.",
           "feedback": "An Access-Reject would indicate failed RADIUS authentication.",
           "is_correct": false
         },
         {
-          "text": "The Network Access Policy matched the wrong VLAN.",
+          "text": "The Network Access Policy matched an incorrect production VLAN for that host.",
           "feedback": "The Community scenario shows policy lookup never ran.",
           "is_correct": false
         },
@@ -848,12 +848,12 @@
       "stem": "After auto-registration, a machine certificate has 'No user record found', but Register Client and policy lookup appear. How should this be read?",
       "options": [
         {
-          "text": "It proves the machine certificate is invalid.",
+          "text": "It proves the machine certificate is invalid for this host.",
           "feedback": "The machine certificate can authenticate successfully without a user record.",
           "is_correct": false
         },
         {
-          "text": "It means the policy database is corrupt.",
+          "text": "It means the Network Access Policy database is corrupt.",
           "feedback": "A policy lookup line is evidence the engine is running, not corruption.",
           "is_correct": false
         },
@@ -863,7 +863,7 @@
           "is_correct": true
         },
         {
-          "text": "It requires converting the machine into a guest.",
+          "text": "It requires converting the machine into a registered guest account.",
           "feedback": "Machine authentication does not require guest conversion.",
           "is_correct": false
         }
@@ -946,17 +946,17 @@
           "is_correct": true
         },
         {
-          "text": "The integration requires a Google Workspace service account.",
+          "text": "The integration requires a Google Workspace service account instead.",
           "feedback": "Google service-account credentials belong to the Google Directory source.",
           "is_correct": false
         },
         {
-          "text": "The tenant must be replaced with local LDAP.",
+          "text": "The tenant must be replaced with a local LDAP directory.",
           "feedback": "The guide does not require replacing Entra ID with LDAP.",
           "is_correct": false
         },
         {
-          "text": "The feature works only in FortiAuthenticator Cloud.",
+          "text": "The feature works only when FortiAuthenticator is Cloud hosted.",
           "feedback": "The limitation is not solved by changing the hosting model.",
           "is_correct": false
         }
@@ -1003,7 +1003,7 @@
       "stem": "In FortiPAM 1.9, what is the default behavior of require-message-authenticator?",
       "options": [
         {
-          "text": "Disabled; all response attributes are ignored.",
+          "text": "Disabled; all response attributes are ignored by default.",
           "feedback": "The default is enabled, not ignored.",
           "is_correct": false
         },
@@ -1013,12 +1013,12 @@
           "is_correct": true
         },
         {
-          "text": "Enabled only for Access-Reject packets.",
+          "text": "Enabled only for Access-Reject packets from the server.",
           "feedback": "The setting applies to the authentication response, not only Reject packets.",
           "is_correct": false
         },
         {
-          "text": "Automatically disabled for remote servers.",
+          "text": "Automatically disabled for all remote RADIUS servers.",
           "feedback": "The option applies to configured RADIUS servers, including remote ones.",
           "is_correct": false
         }
@@ -1034,12 +1034,12 @@
       "stem": "Under RFC 2869, how is Message-Authenticator calculated?",
       "options": [
         {
-          "text": "A plain MD5 of username and password.",
+          "text": "A plain MD5 hash of the username and password.",
           "feedback": "A plain MD5 of credentials is not the specified construction.",
           "is_correct": false
         },
         {
-          "text": "A SHA-256 hash of NAS IP only.",
+          "text": "A SHA-256 digest of only the NAS IP address.",
           "feedback": "NAS IP alone is not the authenticated packet content.",
           "is_correct": false
         },
@@ -1049,7 +1049,7 @@
           "is_correct": true
         },
         {
-          "text": "An Ethernet checksum without a secret.",
+          "text": "An Ethernet frame checksum calculated without a secret.",
           "feedback": "The shared secret is essential; this is not an Ethernet checksum.",
           "is_correct": false
         }
@@ -1070,17 +1070,17 @@
           "is_correct": true
         },
         {
-          "text": "Disable all response validation permanently.",
+          "text": "Disable all response validation permanently for compatibility testing.",
           "feedback": "Disabling validation is only a compatibility workaround and reduces integrity checking.",
           "is_correct": false
         },
         {
-          "text": "Change every PAM user's password immediately.",
+          "text": "Change every PAM user's password immediately after upgrade.",
           "feedback": "The symptom is a missing response attribute, not evidence of wrong passwords.",
           "is_correct": false
         },
         {
-          "text": "Replace RADIUS with anonymous authentication.",
+          "text": "Replace RADIUS with anonymous authentication for all users.",
           "feedback": "Anonymous authentication removes identity control rather than fixing the exchange.",
           "is_correct": false
         }
@@ -1220,12 +1220,12 @@
       "stem": "A saved tagging rule is visible but new events lack the attribute. What should be checked first?",
       "options": [
         {
-          "text": "That incident severity was raised to Critical.",
+          "text": "That incident severity was raised to Critical in the rule.",
           "feedback": "Incident severity does not deploy Collector enrichment rules.",
           "is_correct": false
         },
         {
-          "text": "That the Collector was renamed in the CMDB.",
+          "text": "That the Collector was renamed in the CMDB inventory.",
           "feedback": "Collector naming does not replace the Apply step.",
           "is_correct": false
         },
@@ -1235,7 +1235,7 @@
           "is_correct": true
         },
         {
-          "text": "That the report schedule moved to midnight.",
+          "text": "That the report schedule moved to midnight for this rule.",
           "feedback": "Report scheduling does not activate event tagging.",
           "is_correct": false
         }
@@ -1256,17 +1256,17 @@
           "is_correct": true
         },
         {
-          "text": "Any single SLA failure triggers the email.",
+          "text": "Any single SLA failure triggers the alert email immediately.",
           "feedback": "The trigger is conjunctive, not a single-probe alarm.",
           "is_correct": false
         },
         {
-          "text": "The handler checks endpoint antivirus status only.",
+          "text": "The handler checks endpoint antivirus status and health only.",
           "feedback": "Endpoint antivirus is not one of the specified signals.",
           "is_correct": false
         },
         {
-          "text": "The alert fires only when a user signs in.",
+          "text": "The alert fires only when a user signs in to SPA.",
           "feedback": "User sign-in is not part of the documented condition.",
           "is_correct": false
         }
@@ -1530,7 +1530,7 @@
       "stem": "Which statement is true for both FortiNAC-F registration and FortiSIEM Event Tagging?",
       "options": [
         {
-          "text": "Both systems always use first-match-wins semantics.",
+          "text": "Both systems always use first-match-wins rule evaluation semantics.",
           "feedback": "The products use different evaluation semantics; FortiSIEM processes all matches.",
           "is_correct": false
         },
@@ -1540,12 +1540,12 @@
           "is_correct": true
         },
         {
-          "text": "Both features require a FortiGuard subscription.",
+          "text": "Both features require an active FortiGuard subscription license.",
           "feedback": "Neither feature has that universal FortiGuard prerequisite.",
           "is_correct": false
         },
         {
-          "text": "Both actions occur only after an email alert.",
+          "text": "Both actions occur only after an administrator email alert.",
           "feedback": "Neither workflow depends on an email alert.",
           "is_correct": false
         }
