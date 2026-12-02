@@ -1,0 +1,1421 @@
+{
+  "schema_version": "1.0",
+  "generated_at_local": "2026-12-02 08:32 America/Los_Angeles",
+  "question_count": 50,
+  "grading": "Each question has one correct answer; every option has individual explanatory feedback.",
+  "answer_distribution": {
+    "A": 13,
+    "B": 13,
+    "C": 12,
+    "D": 12
+  },
+  "unique_stems": 50,
+  "choice_length_audit": {
+    "average_correct_words": 9.7,
+    "average_distractor_words": 9.04,
+    "maximum_spread_words": 7
+  },
+  "substantive_feedback_count": 200,
+  "questions": [
+    {
+      "id": "Q01",
+      "topic": "FortiGate PQC IKEv2",
+      "stem": "A site-to-site IKEv2 tunnel reaches IKE_AUTH, then fails after one peer certificate is replaced with an ML-DSA certificate. What should be checked first?",
+      "options": [
+        {
+          "text": "The Phase 2 PFS group and proxy-ID subnet masks.",
+          "feedback": "Phase 2 selectors and PFS are negotiated after IKE authentication; they do not explain an AUTH signature verification failure.",
+          "is_correct": false
+        },
+        {
+          "text": "The peer CA and RFC7427 signature settings, including identity hash mode.",
+          "feedback": "The AUTH exchange uses the peer certificate and RFC7427 signature framework; verify trust chain, digital-signature-auth and identity mode before changing Phase 2.",
+          "is_correct": true
+        },
+        {
+          "text": "The remote peer's NAT keepalive interval and DPD retry count.",
+          "feedback": "DPD and NAT keepalives maintain an established peer relationship; they do not validate the certificate signature during IKE_AUTH.",
+          "is_correct": false
+        },
+        {
+          "text": "The FortiGate's SD-WAN health-check server and member priority.",
+          "feedback": "SD-WAN member health affects route selection, not the cryptographic proof of the IKEv2 peer identity.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 1
+    },
+    {
+      "id": "Q02",
+      "topic": "FortiGate PQC IKEv2",
+      "stem": "In FortiOS 8.0 IKEv2 PQC signature authentication, what does signature-hash-alg identity change?",
+      "options": [
+        {
+          "text": "It selects AES-GCM as the encryption transform for the IKE SA.",
+          "feedback": "Encryption proposals remain separate from signature hashing; AES-GCM is negotiated in the IKE proposal.",
+          "is_correct": false
+        },
+        {
+          "text": "It replaces the Diffie-Hellman group with a post-quantum KEM.",
+          "feedback": "The setting changes signature input handling, not the DH group or key-exchange algorithm.",
+          "is_correct": false
+        },
+        {
+          "text": "It passes raw IKEv2 AUTH data to the signature algorithm without pre-hashing.",
+          "feedback": "Identity uses the RFC 8420 identity value so the signature algorithm receives the original IKEv2 AUTH data.",
+          "is_correct": true
+        },
+        {
+          "text": "It disables certificate validation and trusts the peer's public key.",
+          "feedback": "Certificate-chain and peer identity validation still apply; identity hashing is not a trust bypass.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 2
+    },
+    {
+      "id": "Q03",
+      "topic": "FortiGate PQC IKEv2",
+      "stem": "Which part of IKEv2 is directly changed when a FortiGate uses ML-DSA or SLH-DSA certificates?",
+      "options": [
+        {
+          "text": "The IKE_SA_INIT encryption and integrity proposal.",
+          "feedback": "IKE_SA_INIT still negotiates the IKE cryptographic proposal and Diffie-Hellman parameters.",
+          "is_correct": false
+        },
+        {
+          "text": "The IKE_AUTH peer-signature authentication framework.",
+          "feedback": "RFC7427 makes the IKEv2 digital-signature authentication algorithm-agnostic, enabling ML-DSA and SLH-DSA in IKE_AUTH.",
+          "is_correct": true
+        },
+        {
+          "text": "The Phase 2 traffic-selector and ESP encryption proposal.",
+          "feedback": "CHILD_SA and Phase 2 proposals remain separate; PQC signatures do not automatically change ESP transforms.",
+          "is_correct": false
+        },
+        {
+          "text": "The routing protocol used to reach the remote subnet.",
+          "feedback": "Routing is outside IKE peer authentication and is not modified by the signature algorithm.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 1
+    },
+    {
+      "id": "Q04",
+      "topic": "FortiGate PQC IKEv2",
+      "stem": "An IKE SA is established with PQC certificates, but application traffic still fails. What is the next verification boundary?",
+      "options": [
+        {
+          "text": "Replace the PQC CA because IKE authentication already succeeded.",
+          "feedback": "Replacing a trusted CA after successful authentication is not justified; inspect the CHILD_SA and forwarding path first.",
+          "is_correct": false
+        },
+        {
+          "text": "Disable IKEv2 signature authentication and use a pre-shared key.",
+          "feedback": "Changing authentication method discards the working PQC identity path and does not address selector or policy failure.",
+          "is_correct": false
+        },
+        {
+          "text": "Inspect CHILD_SA selectors, routes, and firewall policy separately.",
+          "feedback": "A successful IKE SA proves peer authentication; Phase 2 selectors, route reachability and policy still determine data-plane traffic.",
+          "is_correct": true
+        },
+        {
+          "text": "Increase the IKE retransmission timer until packets begin passing.",
+          "feedback": "Retransmission timers do not repair a missing route, mismatched selector or blocked firewall policy.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 2
+    },
+    {
+      "id": "Q05",
+      "topic": "FortiManager local FDS",
+      "stem": "FortiGate signature updates succeed from local FortiManager, but web-filter URL ratings fail. Which check is most targeted?",
+      "options": [
+        {
+          "text": "Verify the separate rating service access and rating server-list address.",
+          "feedback": "Update and rating are separate FDS services; verify the rating listener, bind IP and server-type rating entry.",
+          "is_correct": true
+        },
+        {
+          "text": "Increase the update download timeout on the FortiGate.",
+          "feedback": "A successful update path already proves the update service; changing its timeout will not repair a separate rating endpoint.",
+          "is_correct": false
+        },
+        {
+          "text": "Change the FortiManager management IP to the rating server IP.",
+          "feedback": "The service bind address is distinct from the management address; changing management addressing can disrupt administration.",
+          "is_correct": false
+        },
+        {
+          "text": "Disable antivirus updates so rating requests receive more bandwidth.",
+          "feedback": "Antivirus update bandwidth is unrelated to whether the rating service listener is enabled and correctly addressed.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "Q06",
+      "topic": "FortiManager local FDS",
+      "stem": "Why does FortiManager require a Bind to IP address when update and rating use TCP/443?",
+      "options": [
+        {
+          "text": "It assigns a second management address for administrator GUI access.",
+          "feedback": "Bind to IP is for the FDS service endpoint, not a second administrator GUI address.",
+          "is_correct": false
+        },
+        {
+          "text": "It tells FortiGate to use UDP/8890 for rating requests.",
+          "feedback": "TCP/443 and UDP/8890 are different service transports; the bind address does not switch rating to UDP.",
+          "is_correct": false
+        },
+        {
+          "text": "It makes the FortiManager interface advertise an Anycast address.",
+          "feedback": "Anycast behavior is a separate FortiGuard setting and is not created by the bind address.",
+          "is_correct": false
+        },
+        {
+          "text": "It creates a unique same-subnet service endpoint for the listener.",
+          "feedback": "The bind address is the service listener IP and must be unique on the interface subnet.",
+          "is_correct": true
+        }
+      ],
+      "answer_index": 3
+    },
+    {
+      "id": "Q07",
+      "topic": "FortiManager local FDS",
+      "stem": "A FortiManager HA pair provides local FortiGuard services. What endpoint design best preserves service after failover?",
+      "options": [
+        {
+          "text": "Give each HA peer a unique service bind IP and configure both on FortiGate.",
+          "feedback": "Each peer needs a distinct reachable service endpoint, and FortiGate should know both peer addresses.",
+          "is_correct": true
+        },
+        {
+          "text": "Reuse the primary bind IP on both peers and rely on DNS round robin.",
+          "feedback": "Duplicate IPs create address conflicts and do not provide deterministic HA service selection.",
+          "is_correct": false
+        },
+        {
+          "text": "Configure only the primary rating address and keep updates public.",
+          "feedback": "Leaving only one rating endpoint creates a single point of failure for rating even if update fallback exists.",
+          "is_correct": false
+        },
+        {
+          "text": "Point both update and rating entries to the FortiManager GUI address.",
+          "feedback": "The GUI management address is not automatically the bound FDS update/rating listener.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "Q08",
+      "topic": "FortiManager local FDS",
+      "stem": "What is the operational effect of setting fmg-update-port to 443 on the FortiGate client?",
+      "options": [
+        {
+          "text": "It changes all FortiManager management traffic to TCP/443.",
+          "feedback": "It controls the FortiGuard update service port, not the FortiManager GUI or management protocol.",
+          "is_correct": false
+        },
+        {
+          "text": "It sends the update request to the configured FDS endpoint over TCP/443.",
+          "feedback": "The setting selects TCP/443 for update requests to the local FortiManager service address.",
+          "is_correct": true
+        },
+        {
+          "text": "It forces URL rating to use the update server address.",
+          "feedback": "Rating remains a distinct server-list type and may use its own configured address.",
+          "is_correct": false
+        },
+        {
+          "text": "It disables public FortiGuard fallback regardless of server-list settings.",
+          "feedback": "Public fallback is controlled separately by include-default-servers and related FortiGuard settings.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 1
+    },
+    {
+      "id": "Q09",
+      "topic": "FortiAnalyzer custom widgets",
+      "stem": "A FortiAnalyzer custom widget must show a pie chart of top threat categories. Which field mapping is correct?",
+      "options": [
+        {
+          "text": "Use X Axis for the threat type and Y Axis for its count.",
+          "feedback": "X and Y axes are the mapping for bar and line charts, not pie/donut charts.",
+          "is_correct": false
+        },
+        {
+          "text": "Use X Axis for the time range and Y Axis for device name.",
+          "feedback": "Time frame is configured separately; device name is not a substitute for the pie category/value mapping.",
+          "is_correct": false
+        },
+        {
+          "text": "Use Category for the threat type and Value for its count.",
+          "feedback": "Pie and donut charts use Category and Value; the selected SOC data source determines available fields.",
+          "is_correct": true
+        },
+        {
+          "text": "Use Show Top as the category field and Value as the time range.",
+          "feedback": "Show Top limits displayed result count; it is not a data field or time selector.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 2
+    },
+    {
+      "id": "Q10",
+      "topic": "FortiAnalyzer custom widgets",
+      "stem": "A custom widget's desired field is missing from the selector. What should the administrator verify first?",
+      "options": [
+        {
+          "text": "The dashboard color theme, because themes hide unsupported fields.",
+          "feedback": "Theme affects appearance, not the set of fields available from a selected SOC data source.",
+          "is_correct": false
+        },
+        {
+          "text": "The widget refresh interval, because it changes the source schema.",
+          "feedback": "Refresh interval affects update timing, not the underlying data-source schema.",
+          "is_correct": false
+        },
+        {
+          "text": "The chosen SOC data source, because it defines the available fields.",
+          "feedback": "The source is schema-defining; soc-sources, soc-destinations, soc-threats and soc-sdwan-stats expose different fields.",
+          "is_correct": true
+        },
+        {
+          "text": "The FortiAnalyzer administrator's browser zoom level and window size.",
+          "feedback": "Browser zoom does not alter the server-side field list returned for the selected data source.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 2
+    },
+    {
+      "id": "Q11",
+      "topic": "FortiAnalyzer custom widgets",
+      "stem": "What does Preview prove before a custom widget is saved?",
+      "options": [
+        {
+          "text": "All FortiAnalyzer devices are forwarding every required log type.",
+          "feedback": "Preview does not prove every device is forwarding logs; inspect device/ADOM log availability separately.",
+          "is_correct": false
+        },
+        {
+          "text": "The widget has been added to every administrator's dashboard.",
+          "feedback": "Create saves the widget and it must then be added to a dashboard; preview does not assign it globally.",
+          "is_correct": false
+        },
+        {
+          "text": "The selected chart is now part of the SQL dataset catalog.",
+          "feedback": "Custom widgets are visualizations over predefined SOC sources, not new SQL datasets.",
+          "is_correct": false
+        },
+        {
+          "text": "The selected source and field bindings return data for that time frame.",
+          "feedback": "Preview validates the configured source, time window and chart bindings before the widget is created.",
+          "is_correct": true
+        }
+      ],
+      "answer_index": 3
+    },
+    {
+      "id": "Q12",
+      "topic": "FortiAnalyzer custom widgets",
+      "stem": "A custom widget shows only the top 10 sources. Which setting changes the displayed ranking size?",
+      "options": [
+        {
+          "text": "Time Frame, which controls the number of source records retained.",
+          "feedback": "Time Frame selects the period queried; it does not set the display ranking limit.",
+          "is_correct": false
+        },
+        {
+          "text": "Data Source, which changes the dashboard refresh interval.",
+          "feedback": "Data Source selects the SOC dataset; it does not set refresh timing or result count.",
+          "is_correct": false
+        },
+        {
+          "text": "Y Axis, which determines how many raw logs are indexed.",
+          "feedback": "Y Axis maps a numeric field in bar/line charts and does not control indexing.",
+          "is_correct": false
+        },
+        {
+          "text": "Show Top, which supports 10, 20, 50 or 100 results.",
+          "feedback": "Show Top controls the number of results displayed in the widget.",
+          "is_correct": true
+        }
+      ],
+      "answer_index": 3
+    },
+    {
+      "id": "Q13",
+      "topic": "FortiSwitch EEE",
+      "stem": "EEE is enabled on a FortiSwitch port, but the link partner never enters low-power idle. The port uses an SFP optic at forced speed. What explains this?",
+      "options": [
+        {
+          "text": "EEE requires a manually configured static MAC address on both ends.",
+          "feedback": "MAC learning and static MAC entries do not determine PHY EEE negotiation.",
+          "is_correct": false
+        },
+        {
+          "text": "EEE operates only on 100 Mbps half-duplex copper links.",
+          "feedback": "EEE supports multiple copper speeds, including 10 Mbps through 10 Gbps; it is not limited to half duplex.",
+          "is_correct": false
+        },
+        {
+          "text": "EEE requires auto-negotiation and is unsupported on SFP/QSFP modules.",
+          "feedback": "Fortinet documents EEE for auto-negotiated twisted-pair copper and explicitly excludes SFP/QSFP modules.",
+          "is_correct": true
+        },
+        {
+          "text": "EEE is disabled whenever LLDP is enabled on the interface.",
+          "feedback": "LLDP can advertise EEE capability; it is not inherently incompatible with EEE.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 2
+    },
+    {
+      "id": "Q14",
+      "topic": "FortiSwitch EEE",
+      "stem": "An engineer changes eee-tx-wake-time on a production access port. What should the maintenance plan expect?",
+      "options": [
+        {
+          "text": "The port resets and the link is briefly interrupted.",
+          "feedback": "Fortinet explicitly notes that changing eee-tx-wake-time resets the port and briefly loses connectivity.",
+          "is_correct": true
+        },
+        {
+          "text": "Only the LLDP neighbor cache clears without a link event.",
+          "feedback": "LLDP cache changes are not the documented behavior of changing the PHY wake timer.",
+          "is_correct": false
+        },
+        {
+          "text": "The port's negotiated speed permanently drops to 10 Mbps.",
+          "feedback": "Wake-time tuning does not permanently force a lower link speed.",
+          "is_correct": false
+        },
+        {
+          "text": "The switch restarts its entire FortiLink control session.",
+          "feedback": "The documented impact is a port reset, not a full FortiLink control-session restart.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "Q15",
+      "topic": "FortiSwitch EEE",
+      "stem": "Which LLDP setting advertises EEE negotiation for FortiGate-managed FortiSwitch ports?",
+      "options": [
+        {
+          "text": "Set the LLDP profile 802.3 TLV to eee-negotiation.",
+          "feedback": "The FortiGate switch-controller New Features Guide uses set 802.3-tlvs eee-negotiation.",
+          "is_correct": true
+        },
+        {
+          "text": "Enable LLDP-MED inventory and disable all 802.3 TLVs.",
+          "feedback": "LLDP-MED inventory is unrelated; the 802.3 EEE TLV is the required advertisement.",
+          "is_correct": false
+        },
+        {
+          "text": "Set the switch port description to the EEE profile name.",
+          "feedback": "A port description is descriptive metadata and does not advertise PHY EEE capability.",
+          "is_correct": false
+        },
+        {
+          "text": "Enable CDP transmit-only and remove the LLDP profile.",
+          "feedback": "CDP is not the EEE 802.3 TLV mechanism; removing LLDP would remove the advertisement.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "Q16",
+      "topic": "FortiSwitch EEE",
+      "stem": "The EEE status command reports the port enabled. What does that result not prove?",
+      "options": [
+        {
+          "text": "That the local port's EEE configuration is enabled.",
+          "feedback": "The command output is evidence that the local port is configured for EEE.",
+          "is_correct": false
+        },
+        {
+          "text": "That the switch recognizes the physical port name.",
+          "feedback": "A successful port-specific status query implies the port identifier was recognized.",
+          "is_correct": false
+        },
+        {
+          "text": "That the diagnostic command reached the selected switch.",
+          "feedback": "The diagnostic response shows the command reached the switch and returned port state.",
+          "is_correct": false
+        },
+        {
+          "text": "That the peer link partner successfully negotiated EEE.",
+          "feedback": "Local status proves the port setting; peer capability and negotiation must be checked separately.",
+          "is_correct": true
+        }
+      ],
+      "answer_index": 3
+    },
+    {
+      "id": "Q17",
+      "topic": "FortiAP multicast",
+      "stem": "A multicast stream is delivered to every managed AP, although only one AP has joined clients. Which feature should be checked?",
+      "options": [
+        {
+          "text": "Enable multicast enhancement so every AP receives a unicast copy.",
+          "feedback": "Multicast enhancement converts delivery to unicast; it does not replace AP-level group pruning.",
+          "is_correct": false
+        },
+        {
+          "text": "Enable IGMP snooping on the SSID so the controller prunes APs without listeners.",
+          "feedback": "IGMP snooping tracks group listeners and limits CAPWAP multicast delivery to APs that have them.",
+          "is_correct": true
+        },
+        {
+          "text": "Raise the SSID client threshold so IGMP reports are ignored.",
+          "feedback": "The threshold affects multicast-to-unicast conversion, not whether IGMP membership is learned.",
+          "is_correct": false
+        },
+        {
+          "text": "Disable CAPWAP multicast groups and flood the stream over broadcast.",
+          "feedback": "Flooding increases unnecessary delivery and defeats the purpose of IGMP-based pruning.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 1
+    },
+    {
+      "id": "Q18",
+      "topic": "FortiAP multicast",
+      "stem": "What does multicast enhancement change after the controller has identified wireless multicast listeners?",
+      "options": [
+        {
+          "text": "It converts the multicast stream into unicast delivery for clients.",
+          "feedback": "FortiOS describes multicast enhancement as translating multicast traffic into unicast for wireless clients.",
+          "is_correct": true
+        },
+        {
+          "text": "It changes the multicast source address to a broadcast address.",
+          "feedback": "Changing the source address is not part of the documented conversion mechanism.",
+          "is_correct": false
+        },
+        {
+          "text": "It disables IGMP membership reports and sends the stream to all APs.",
+          "feedback": "IGMP snooping remains the membership mechanism; flooding is not the feature's purpose.",
+          "is_correct": false
+        },
+        {
+          "text": "It tunnels the stream through a separate IPsec overlay.",
+          "feedback": "IPsec overlay transport is unrelated to the VAP multicast enhancement setting.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "Q19",
+      "topic": "FortiAP multicast",
+      "stem": "The SSID has 45 clients and me-disable-thresh is 32. What should the administrator expect?",
+      "options": [
+        {
+          "text": "IGMP snooping is disabled and all APs receive every group.",
+          "feedback": "The threshold applies to multicast enhancement, not the separate IGMP snooping flag.",
+          "is_correct": false
+        },
+        {
+          "text": "Multicast-to-unicast enhancement is disabled above the threshold.",
+          "feedback": "Fortinet states enhancement is disabled when SSID client count exceeds me-disable-thresh.",
+          "is_correct": true
+        },
+        {
+          "text": "The SSID is automatically split into two virtual access points.",
+          "feedback": "The feature does not create or split SSIDs automatically.",
+          "is_correct": false
+        },
+        {
+          "text": "All clients are removed from multicast groups until the count falls.",
+          "feedback": "Clients are not removed from IGMP groups by the threshold; only conversion is disabled.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 1
+    },
+    {
+      "id": "Q20",
+      "topic": "FortiAP multicast",
+      "stem": "Which FortiGate diagnostic is the most direct evidence of SSID multicast group membership?",
+      "options": [
+        {
+          "text": "diagnose wireless-controller wlac -c sta-capability",
+          "feedback": "Station capability output is not the documented multicast group table.",
+          "is_correct": false
+        },
+        {
+          "text": "diagnose sys sdwan bill member 1",
+          "feedback": "SD-WAN billing diagnostics report underlay usage, not wireless group membership.",
+          "is_correct": false
+        },
+        {
+          "text": "diagnose switch physical-ports eee-status",
+          "feedback": "EEE status reports switch PHY power settings, not SSID multicast listeners.",
+          "is_correct": false
+        },
+        {
+          "text": "diagnose wireless-controller wlac -c vap-mcgrp",
+          "feedback": "The vap-mcgrp diagnostic displays multicast group state used by wireless IGMP snooping.",
+          "is_correct": true
+        }
+      ],
+      "answer_index": 3
+    },
+    {
+      "id": "Q21",
+      "topic": "FortiNAC parser",
+      "stem": "A CEF syslog message arrives in FortiNAC, but the normalized event has no source IP. Which correction is most likely?",
+      "options": [
+        {
+          "text": "Change the alarm severity threshold before parsing the message.",
+          "feedback": "Alarm severity thresholds are downstream of parsing and do not populate a missing source field.",
+          "is_correct": false
+        },
+        {
+          "text": "Disable the parser and use the device's ping response as source IP.",
+          "feedback": "Ping reachability is not a substitute for parsing the event's source address.",
+          "is_correct": false
+        },
+        {
+          "text": "Increase the RADIUS accounting interim-update interval.",
+          "feedback": "RADIUS accounting timing is unrelated to syslog CEF field extraction.",
+          "is_correct": false
+        },
+        {
+          "text": "Map the CEF source field/tag correctly in the selected parser.",
+          "feedback": "CEF uses named fields; the parser must map the correct source tag to the normalized source-IP field.",
+          "is_correct": true
+        }
+      ],
+      "answer_index": 3
+    },
+    {
+      "id": "Q22",
+      "topic": "FortiNAC parser",
+      "stem": "A parser Test succeeds, but no FortiNAC security event appears from the production device. What should be checked next?",
+      "options": [
+        {
+          "text": "Change the CEF delimiter to a CSV comma.",
+          "feedback": "Changing the format to CSV would break a CEF message rather than repair the binding.",
+          "is_correct": false
+        },
+        {
+          "text": "Confirm the parser is enabled and assigned to that pingable device.",
+          "feedback": "Test validates a sample; the production device must use the enabled parser assigned in Topology.",
+          "is_correct": true
+        },
+        {
+          "text": "Create an alarm mapping before enabling the parser.",
+          "feedback": "Alarm mapping acts after event creation; first confirm the parser/device binding and Event Log.",
+          "is_correct": false
+        },
+        {
+          "text": "Reset the device's MAC address in Host View.",
+          "feedback": "Host MAC data is not a prerequisite for parsing a security syslog event.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 1
+    },
+    {
+      "id": "Q23",
+      "topic": "FortiNAC parser",
+      "stem": "A vendor sends severity values 0-7, but FortiNAC shows every event with the same default severity. What is missing?",
+      "options": [
+        {
+          "text": "A new source-IP field in the firewall policy.",
+          "feedback": "Firewall policy source-IP matching does not normalize syslog severity fields.",
+          "is_correct": false
+        },
+        {
+          "text": "A longer syslog message retention period on the device.",
+          "feedback": "Retention affects how long messages remain available, not their parsed severity.",
+          "is_correct": false
+        },
+        {
+          "text": "A RADIUS shared secret for the pingable device.",
+          "feedback": "RADIUS credentials are not used to parse syslog severity.",
+          "is_correct": false
+        },
+        {
+          "text": "A mapping from the vendor severity values to FortiNAC severity levels.",
+          "feedback": "Severity normalization requires explicit source-to-FortiNAC severity mappings in the parser.",
+          "is_correct": true
+        }
+      ],
+      "answer_index": 3
+    },
+    {
+      "id": "Q24",
+      "topic": "FortiNAC parser",
+      "stem": "What does a successful parser Test establish, and what must still be verified separately?",
+      "options": [
+        {
+          "text": "Field extraction works for the sample; Event Log and alarm action still need checking.",
+          "feedback": "Test validates extraction for the supplied message; production event creation and alarm/action mapping are separate stages.",
+          "is_correct": true
+        },
+        {
+          "text": "The sender has detected a real attack; no other evidence is needed.",
+          "feedback": "A parser test does not validate the vendor's detection accuracy or prove an attack occurred.",
+          "is_correct": false
+        },
+        {
+          "text": "The event-to-alarm action has executed on the endpoint already.",
+          "feedback": "Alarm actions are downstream and require a generated event plus matching alarm mapping.",
+          "is_correct": false
+        },
+        {
+          "text": "Every future firmware message from the vendor will parse identically.",
+          "feedback": "A sample cannot guarantee future message formats; firmware changes may alter fields or delimiters.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "Q25",
+      "topic": "FortiNAC-F SNMPv3",
+      "stem": "A trap requests creation of a host record, but the resulting record is not created. Which field is mandatory?",
+      "options": [
+        {
+          "text": "The host's operating system string in the payload.",
+          "feedback": "Operating system is an optional host attribute; it is not the required identity key.",
+          "is_correct": false
+        },
+        {
+          "text": "The host's email address in the user element payload.",
+          "feedback": "Email belongs to user attributes and does not identify a host record.",
+          "is_correct": false
+        },
+        {
+          "text": "The host's VLAN name in the management interface.",
+          "feedback": "VLAN name is not the required host element identifier in the SNMP trap payload.",
+          "is_correct": false
+        },
+        {
+          "text": "The host MAC address in the host element payload.",
+          "feedback": "Fortinet specifies the MAC address as required for host add/remove operations.",
+          "is_correct": true
+        }
+      ],
+      "answer_index": 3
+    },
+    {
+      "id": "Q26",
+      "topic": "FortiNAC-F SNMPv3",
+      "stem": "A user-removal trap succeeds, but the associated endpoint remains as a registered device. What explains this behavior?",
+      "options": [
+        {
+          "text": "The trap's SNMPv3 engine ID must be changed after every removal.",
+          "feedback": "Engine ID changes are not the documented behavior for user/host deletion semantics.",
+          "is_correct": false
+        },
+        {
+          "text": "User removal does not automatically delete the associated host record.",
+          "feedback": "FortiNAC-F treats user and host lifecycle separately; user removal leaves associated hosts registered as devices.",
+          "is_correct": true
+        },
+        {
+          "text": "The endpoint must be deleted through RADIUS CoA instead of SNMP.",
+          "feedback": "RADIUS CoA is not required to remove a host record created through SNMP traps.",
+          "is_correct": false
+        },
+        {
+          "text": "The host record is retained only when the MAC address is missing.",
+          "feedback": "Host deletion requires a separate host-removal action; it is not based only on a missing MAC.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 1
+    },
+    {
+      "id": "Q27",
+      "topic": "FortiNAC-F SNMPv3",
+      "stem": "FortiNAC-F receives no traps from a modeled switch. Which prerequisite pair should be verified first?",
+      "options": [
+        {
+          "text": "The sender uses UDP/1812 and the RADIUS shared secret matches.",
+          "feedback": "UDP/1812 is commonly used for RADIUS authentication, not the SNMP trap receiver.",
+          "is_correct": false
+        },
+        {
+          "text": "The switch sends traps to the FortiNAC GUI HTTPS port.",
+          "feedback": "The GUI HTTPS listener is not the SNMP trap destination.",
+          "is_correct": false
+        },
+        {
+          "text": "The sender targets port 161 and its SNMPv3 settings match FortiNAC.",
+          "feedback": "The documented receiver uses port 161 and SNMPv3 credentials/security parameters must match the sender.",
+          "is_correct": true
+        },
+        {
+          "text": "The sender uses SNMPv2c while FortiNAC is configured for SNMPv3.",
+          "feedback": "Version mismatch prevents the sender and receiver from using the configured SNMPv3 security model.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 2
+    },
+    {
+      "id": "Q28",
+      "topic": "FortiNAC-F SNMPv3",
+      "stem": "A user record is created from a trap, then some attributes change after directory synchronization. What should be investigated?",
+      "options": [
+        {
+          "text": "LDAP attribute mappings that may overwrite trap-supplied fields.",
+          "feedback": "FortiNAC-F can enrich users from modeled LDAP, and later synchronization may overwrite mapped attributes.",
+          "is_correct": true
+        },
+        {
+          "text": "The FortiNAC-F port 161 firewall rule that deletes old records.",
+          "feedback": "Port 161 governs trap reception; it does not explain a later directory-driven field update.",
+          "is_correct": false
+        },
+        {
+          "text": "The host-removal OID that resets user profile attributes.",
+          "feedback": "A host-removal OID affects host lifecycle, not LDAP attribute synchronization.",
+          "is_correct": false
+        },
+        {
+          "text": "The switch's LLDP EEE negotiation profile.",
+          "feedback": "EEE negotiation is a physical-layer feature unrelated to user directory attributes.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "Q29",
+      "topic": "FortiAuthenticator usage profiles",
+      "stem": "Users authenticate successfully, but their Usage Profile data counter never increases. Which path is most likely missing?",
+      "options": [
+        {
+          "text": "RADIUS Access-Request packets to the authentication listener.",
+          "feedback": "Access-Request authenticates users but does not provide ongoing usage counters.",
+          "is_correct": false
+        },
+        {
+          "text": "FSSO accounting packets to the Accounting SSO port.",
+          "feedback": "The Accounting SSO port serves other accounting functions, not the Usage Profile monitor path.",
+          "is_correct": false
+        },
+        {
+          "text": "LDAP group synchronization to the FortiGate firewall policy.",
+          "feedback": "Firewall group synchronization does not supply RADIUS accounting usage to FortiAuthenticator.",
+          "is_correct": false
+        },
+        {
+          "text": "RADIUS accounting packets to the Accounting monitor port.",
+          "feedback": "Usage Profiles consume accounting on the Accounting monitor port; Access-Accept alone does not measure usage.",
+          "is_correct": true
+        }
+      ],
+      "answer_index": 3
+    },
+    {
+      "id": "Q30",
+      "topic": "FortiAuthenticator usage profiles",
+      "stem": "A guest logs in again, but the monthly data cap remains mostly consumed. Why is that expected?",
+      "options": [
+        {
+          "text": "Every new Access-Accept resets all monthly counters automatically.",
+          "feedback": "A new authentication does not automatically clear cumulative time/data usage.",
+          "is_correct": false
+        },
+        {
+          "text": "Cumulative usage can persist across separate accounting sessions.",
+          "feedback": "Cumulative Usage Profile statistics can span multiple RADIUS accounting sessions until reset or interval boundary.",
+          "is_correct": true
+        },
+        {
+          "text": "The profile measures only the duration of the current TCP session.",
+          "feedback": "Usage is tracked from accounting sessions and profile limits, not a single TCP connection timer.",
+          "is_correct": false
+        },
+        {
+          "text": "The NAS reuses the user's IP address as a new usage identity.",
+          "feedback": "IP reuse is not the usage identity model; user and accounting records drive the counters.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 1
+    },
+    {
+      "id": "Q31",
+      "topic": "FortiAuthenticator usage profiles",
+      "stem": "A Usage Profile should limit one identity to two concurrently active devices. Which field enforces that limit?",
+      "options": [
+        {
+          "text": "Maximum sessions per NAS, evaluated using source IP addresses.",
+          "feedback": "NAS session limits are not the per-user MAC-device limit in a Usage Profile.",
+          "is_correct": false
+        },
+        {
+          "text": "Maximum accounting packets per minute, evaluated per RADIUS client.",
+          "feedback": "Packet rate is not the device-count metric used by the profile.",
+          "is_correct": false
+        },
+        {
+          "text": "Maximum devices per user, evaluated using concurrent MAC addresses.",
+          "feedback": "The profile's Devices section limits concurrent MAC addresses across active RADIUS accounting sessions.",
+          "is_correct": true
+        },
+        {
+          "text": "Maximum usernames per group, evaluated using LDAP object count.",
+          "feedback": "LDAP group membership count does not represent concurrent connected endpoints.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 2
+    },
+    {
+      "id": "Q32",
+      "topic": "FortiAuthenticator usage profiles",
+      "stem": "When should an Active RADIUS session disappear from FortiAuthenticator's session monitor?",
+      "options": [
+        {
+          "text": "When the user changes their password in the portal.",
+          "feedback": "Password changes do not directly close an active RADIUS accounting session.",
+          "is_correct": false
+        },
+        {
+          "text": "When Accounting-Stop arrives or the configured accounting timeout expires.",
+          "feedback": "Active sessions are removed by Accounting-Stop or by the configured no-accounting-packet timeout.",
+          "is_correct": true
+        },
+        {
+          "text": "When the NAS sends a new Access-Request for another user.",
+          "feedback": "A new Access-Request for another user does not close this user's accounting record.",
+          "is_correct": false
+        },
+        {
+          "text": "When the Usage Profile is edited without changing the user's group.",
+          "feedback": "Editing a profile does not itself signal session termination to the accounting monitor.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 1
+    },
+    {
+      "id": "Q33",
+      "topic": "FortiPAM DLP",
+      "stem": "A managed server must accept downloads but reject uploads from operators. Which DLP rule is appropriate?",
+      "options": [
+        {
+          "text": "Use file-size with Direction set to downlink and Action Allow.",
+          "feedback": "File-size filters do not provide the direction selector, and downlink is the reverse direction.",
+          "is_correct": false
+        },
+        {
+          "text": "Use file-type with Direction set to all and Action Log Only.",
+          "feedback": "File-type rules match file patterns, not the direction-specific uplink/downlink control.",
+          "is_correct": false
+        },
+        {
+          "text": "Use watermark with Direction set to uplink and Action Allow.",
+          "feedback": "Watermark matching detects defined marks; Allow would not block the required upload direction.",
+          "is_correct": false
+        },
+        {
+          "text": "Use transmission-direction with Direction set to uplink and Action Block.",
+          "feedback": "Uplink means local-to-remote transfer; blocking that direction prevents uploads while leaving downloads separately governed.",
+          "is_correct": true
+        }
+      ],
+      "answer_index": 3
+    },
+    {
+      "id": "Q34",
+      "topic": "FortiPAM DLP",
+      "stem": "The DLP sensor is attached to a secret, but no DLP inspection occurs. Which licensing prerequisite is documented?",
+      "options": [
+        {
+          "text": "A FortiPAM read-only administrator role for the target user.",
+          "feedback": "User permissions determine access to the secret, not the DLP engine entitlement.",
+          "is_correct": false
+        },
+        {
+          "text": "A FortiGate SD-WAN license on the managed server.",
+          "feedback": "FortiGate SD-WAN licensing is unrelated to FortiPAM file-launcher DLP.",
+          "is_correct": false
+        },
+        {
+          "text": "A valid Advanced Malware Protection AVDB and DLP license.",
+          "feedback": "FortiPAM documents that DLP for secret launching requires a valid AVDB & DLP license.",
+          "is_correct": true
+        },
+        {
+          "text": "A FortiAuthenticator RADIUS accounting license for the NAS.",
+          "feedback": "RADIUS accounting licensing does not enable FortiPAM DLP inspection.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 2
+    },
+    {
+      "id": "Q35",
+      "topic": "FortiPAM DLP",
+      "stem": "Which file-launcher security pairing protects both the operator and the managed server against malware?",
+      "options": [
+        {
+          "text": "Assign a DLP sensor only to the FortiPAM administrator account.",
+          "feedback": "DLP and user role assignment do not replace antivirus scanning of transferred files.",
+          "is_correct": false
+        },
+        {
+          "text": "Enable browser watermarking on the target's RDP session.",
+          "feedback": "Watermarking is a visual deterrent and does not scan file contents for malware.",
+          "is_correct": false
+        },
+        {
+          "text": "Assign an antivirus profile to the secret's file launcher.",
+          "feedback": "Antivirus on the secret file launcher scans downloads to protect the user and uploads to protect the server.",
+          "is_correct": true
+        },
+        {
+          "text": "Use a FortiGate IPS signature on the server's management VLAN.",
+          "feedback": "Network IPS may inspect traffic elsewhere, but the documented secret launcher AV profile is the direct control.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 2
+    },
+    {
+      "id": "Q36",
+      "topic": "FortiPAM DLP",
+      "stem": "A DLP rule matches and blocks a test file, but no DLP log appears. What setting should be checked?",
+      "options": [
+        {
+          "text": "The DLP sensor's DLP Log option.",
+          "feedback": "DLP Log controls whether matches generate a log entry; it can be disabled even when a rule acts.",
+          "is_correct": true
+        },
+        {
+          "text": "The secret's target FQDN and DNS search suffix.",
+          "feedback": "Target naming does not control whether DLP matches are logged.",
+          "is_correct": false
+        },
+        {
+          "text": "The user's FortiPAM password expiry interval.",
+          "feedback": "Password expiry does not determine DLP log generation.",
+          "is_correct": false
+        },
+        {
+          "text": "The managed server's RDP clipboard redirection policy.",
+          "feedback": "RDP clipboard policy is unrelated to a file-launcher DLP sensor's logging option.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "Q37",
+      "topic": "FortiSIEM DNS ETW",
+      "stem": "Which channel name must be entered in the FortiSIEM Windows Agent template for DNS Analytical collection?",
+      "options": [
+        {
+          "text": "Microsoft-Windows-DNSServer/Analytical",
+          "feedback": "Fortinet specifies the full name Microsoft-Windows-DNSServer/Analytical for the Windows Agent configuration.",
+          "is_correct": true
+        },
+        {
+          "text": "Microsoft-Windows-DNSClient/Operational",
+          "feedback": "DNS Client Operational is a different provider/channel and does not collect the DNS Server Analytical source.",
+          "is_correct": false
+        },
+        {
+          "text": "Microsoft-Windows-DNSServer/Debug",
+          "feedback": "Debug is a different channel; the guide specifically names Analytical.",
+          "is_correct": false
+        },
+        {
+          "text": "Microsoft-Windows-DNS/ForwardedEvents",
+          "feedback": "ForwardedEvents is a WEF collection channel, not the DNS Server Analytical channel.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "Q38",
+      "topic": "FortiSIEM DNS ETW",
+      "stem": "Why does Fortinet recommend enabling DNS Analytical logging only for a controlled troubleshooting window?",
+      "options": [
+        {
+          "text": "The channel changes the DNS server's authoritative zone data automatically.",
+          "feedback": "Analytical logging records transactions; it does not change zone contents.",
+          "is_correct": false
+        },
+        {
+          "text": "The ETW channel can generate high event volume and affect Windows performance.",
+          "feedback": "Fortinet cites Microsoft's warning that DNS Analytical logging can cause system performance issues.",
+          "is_correct": true
+        },
+        {
+          "text": "The FortiSIEM Agent can collect only one DNS query per minute.",
+          "feedback": "The collection rate is not limited to one query per minute by the documented feature.",
+          "is_correct": false
+        },
+        {
+          "text": "The channel requires the Windows DNS service to restart after every query.",
+          "feedback": "DNS service restart per query is not part of the Analytical logging workflow.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 1
+    },
+    {
+      "id": "Q39",
+      "topic": "FortiSIEM DNS ETW",
+      "stem": "Event Viewer shows fresh DNS Analytical records, but FortiSIEM receives none after a template edit. What is the next check?",
+      "options": [
+        {
+          "text": "Change the FortiSIEM incident rule's severity threshold.",
+          "feedback": "Incident severity is downstream from event collection and cannot restore missing agent telemetry.",
+          "is_correct": false
+        },
+        {
+          "text": "Recreate the DNS zone and restart the authoritative server.",
+          "feedback": "Zone recreation is unrelated and risks production DNS; verify the agent template first.",
+          "is_correct": false
+        },
+        {
+          "text": "Confirm the Windows Agent template is associated with and applied to that DNS host.",
+          "feedback": "The channel must be included in a monitor template and the template association applied to the host.",
+          "is_correct": true
+        },
+        {
+          "text": "Add a FortiGate firewall policy for UDP/1812 from the Collector.",
+          "feedback": "UDP/1812 is not the documented Windows Agent channel collection transport.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 2
+    },
+    {
+      "id": "Q40",
+      "topic": "FortiSIEM DNS ETW",
+      "stem": "Which FortiSIEM event family should be searched to confirm DNS Analytical events were normalized?",
+      "options": [
+        {
+          "text": "Win-Security event types with IDs above 500.",
+          "feedback": "Win-Security represents Windows security auditing, not the DNS Analytical event family.",
+          "is_correct": false
+        },
+        {
+          "text": "Win-Process events with IDs below 100.",
+          "feedback": "Win-Process is not the documented DNS event prefix.",
+          "is_correct": false
+        },
+        {
+          "text": "Win-Web events with IDs above 900.",
+          "feedback": "Win-Web is unrelated to DNS Server ETW event normalization.",
+          "is_correct": false
+        },
+        {
+          "text": "Win-DNS event types with IDs below 500.",
+          "feedback": "Fortinet identifies Win-DNS- event types with IDs below 500 as DNS Analytical logs.",
+          "is_correct": true
+        }
+      ],
+      "answer_index": 3
+    },
+    {
+      "id": "Q41",
+      "topic": "FortiSASE Secure Browser",
+      "stem": "A user receives the default Secure Browser profile even though the intended group rule exists. Which mapping should be checked?",
+      "options": [
+        {
+          "text": "The FortiGate SD-WAN quota and billing-start-day settings.",
+          "feedback": "SD-WAN quota settings do not participate in Secure Browser profile assignment.",
+          "is_correct": false
+        },
+        {
+          "text": "The browser's DNS resolver and proxy auto-config file.",
+          "feedback": "DNS and PAC settings affect connectivity, not the SAML identity-to-profile match.",
+          "is_correct": false
+        },
+        {
+          "text": "The SAML email and group claims used by the assignment rule.",
+          "feedback": "Secure Browser assignment uses SAML attributes; email is required and group claims must match the rule.",
+          "is_correct": true
+        },
+        {
+          "text": "The FortiSASE tenant's FortiManager ADOM lock state.",
+          "feedback": "FortiManager ADOM locking is unrelated to Secure Browser assignment rules.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 2
+    },
+    {
+      "id": "Q42",
+      "topic": "FortiSASE Secure Browser",
+      "stem": "Which Secure Browser action is explicitly not logged according to Fortinet's event-log documentation?",
+      "options": [
+        {
+          "text": "A malicious website blocked by dynamic page inspection.",
+          "feedback": "Malicious website blocks are among the supported Secure Browser log events.",
+          "is_correct": false
+        },
+        {
+          "text": "An attempt blocked by the paste-from-URL override.",
+          "feedback": "Fortinet explicitly notes that paste-block attempts are not logged.",
+          "is_correct": true
+        },
+        {
+          "text": "A configured file upload blocked by the profile.",
+          "feedback": "Configured upload blocks are logged under supported upload/download controls.",
+          "is_correct": false
+        },
+        {
+          "text": "A configured print action blocked by the profile.",
+          "feedback": "Configured print blocks are included in supported event logging.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 1
+    },
+    {
+      "id": "Q43",
+      "topic": "FortiSASE Secure Browser",
+      "stem": "The extension is installed but does not protect a user browsing in an InPrivate window. What is the likely reason?",
+      "options": [
+        {
+          "text": "The extension is disabled in private browsing by default.",
+          "feedback": "Fortinet states private browsing is disabled by default for the extension unless enabled by the user or policy.",
+          "is_correct": true
+        },
+        {
+          "text": "Secure Browser works only with Firefox private windows.",
+          "feedback": "Secure Browser supports Chrome and Edge, not only Firefox private windows.",
+          "is_correct": false
+        },
+        {
+          "text": "SAML group assignment is bypassed whenever a tab is private.",
+          "feedback": "Private browsing affects extension availability; it does not inherently bypass the SAML assignment rule.",
+          "is_correct": false
+        },
+        {
+          "text": "FortiSASE requires a separate IPsec tunnel for every private tab.",
+          "feedback": "Per-tab IPsec tunnels are not part of Secure Browser operation.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "Q44",
+      "topic": "FortiSASE Secure Browser",
+      "stem": "Before troubleshooting a Secure Browser deployment on a new tenant, which prerequisite set should be confirmed?",
+      "options": [
+        {
+          "text": "A FortiGate hardware appliance, FortiManager ADOM and FortiAnalyzer license.",
+          "feedback": "Those products may be used elsewhere but are not Secure Browser's documented tenant prerequisites.",
+          "is_correct": false
+        },
+        {
+          "text": "A RADIUS accounting monitor port and a FortiNAC integration-suite license.",
+          "feedback": "RADIUS accounting and FortiNAC licensing are unrelated to the browser extension.",
+          "is_correct": false
+        },
+        {
+          "text": "Select availability, supported subscription, FortiCare enablement and supported browser/OS.",
+          "feedback": "Secure Browser is select availability and has subscription, support enablement, platform and browser prerequisites.",
+          "is_correct": true
+        },
+        {
+          "text": "An EEE-capable copper switch port and LLDP 802.3 TLV negotiation.",
+          "feedback": "EEE and LLDP are physical-layer switch features unrelated to endpoint browser controls.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 2
+    },
+    {
+      "id": "Q45",
+      "topic": "Secure SD-WAN quota",
+      "stem": "A member exceeds its monthly quota but remains selected. Which verification is most useful after checking the quota counter?",
+      "options": [
+        {
+          "text": "Inspect the SD-WAN service mode, tie-break and alternate-member SLA eligibility.",
+          "feedback": "Quota changes selection attributes, but service logic and health eligibility still determine the selected member.",
+          "is_correct": true
+        },
+        {
+          "text": "Increase the member's MTU until the quota counter resets.",
+          "feedback": "MTU does not reset the monthly volume counter or change overage selection policy.",
+          "is_correct": false
+        },
+        {
+          "text": "Disable all health checks so the alternate member becomes eligible.",
+          "feedback": "Disabling health checks can send traffic over an unhealthy path and is not a safe quota fix.",
+          "is_correct": false
+        },
+        {
+          "text": "Change the FortiManager FDS update port to TCP/443.",
+          "feedback": "FDS update ports do not affect SD-WAN member selection.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "Q46",
+      "topic": "Secure SD-WAN quota",
+      "stem": "Which diagnostic pair distinguishes member quota state from the actual service member selection?",
+      "options": [
+        {
+          "text": "diagnose sys sdwan bill member 1 and diagnose sys sdwan service4",
+          "feedback": "The bill command shows usage/overage; service4 shows which IPv4 SD-WAN members are selected.",
+          "is_correct": true
+        },
+        {
+          "text": "diagnose vpn ike gateway list and diagnose debug application ike",
+          "feedback": "IKE diagnostics show VPN negotiation and are unrelated to SD-WAN quota selection.",
+          "is_correct": false
+        },
+        {
+          "text": "diagnose wireless-controller wlac -c vap-mcgrp and diagnose wireless-controller wlac -c sta",
+          "feedback": "Wireless diagnostics show multicast and station state, not member billing or service selection.",
+          "is_correct": false
+        },
+        {
+          "text": "diagnose switch physical-ports eee-status and diagnose switch lldp neighbors",
+          "feedback": "Switch diagnostics show EEE and LLDP state, not SD-WAN traffic-volume accounting.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "Q47",
+      "topic": "Secure SD-WAN quota",
+      "stem": "What happens when the configured monthly billing-start-day boundary is reached?",
+      "options": [
+        {
+          "text": "The member is permanently removed from the SD-WAN zone.",
+          "feedback": "The member remains configured; the monthly accounting period simply rolls over.",
+          "is_correct": false
+        },
+        {
+          "text": "The quota is converted into a daily bandwidth shaper.",
+          "feedback": "Quota steering is not converted into a daily shaper.",
+          "is_correct": false
+        },
+        {
+          "text": "The FortiGate resets every health-check server and SLA threshold.",
+          "feedback": "Health-check definitions are not reset by the billing boundary.",
+          "is_correct": false
+        },
+        {
+          "text": "The accumulated quota usage and overage state reset for the new period.",
+          "feedback": "Fortinet's example shows quota and cost reset at the next billing day and traffic returning to the preferred member.",
+          "is_correct": true
+        }
+      ],
+      "answer_index": 3
+    },
+    {
+      "id": "Q48",
+      "topic": "Secure SD-WAN quota",
+      "stem": "Which statement best describes the scope of the monthly traffic quota feature?",
+      "options": [
+        {
+          "text": "It rate-limits each application independently and shapes packets by DSCP.",
+          "feedback": "Per-application shaping is a different traffic-management function.",
+          "is_correct": false
+        },
+        {
+          "text": "It tracks volume per SD-WAN member and changes that member's selection attributes after overage.",
+          "feedback": "The feature is member-level usage accounting that changes cost, weight or volume ratio after quota.",
+          "is_correct": true
+        },
+        {
+          "text": "It replaces Performance SLA probes with monthly carrier billing messages.",
+          "feedback": "Performance SLA remains relevant for health eligibility; quota does not replace probes.",
+          "is_correct": false
+        },
+        {
+          "text": "It assigns a separate monthly quota to every firewall policy session.",
+          "feedback": "The quota is configured on the SD-WAN member, not per firewall policy session.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 1
+    },
+    {
+      "id": "Q49",
+      "topic": "Cross-product diagnostic",
+      "stem": "A FortiGate obtains signatures from a local FortiManager but URL rating fails. Which evidence best isolates the failure?",
+      "options": [
+        {
+          "text": "Separate rating server-list entry and FortiManager rating listener logs.",
+          "feedback": "Update and rating are separate FDS services; inspect the rating endpoint and fgdsvr handling.",
+          "is_correct": true
+        },
+        {
+          "text": "IKEv2 CHILD_SA counters and Phase 2 traffic selectors.",
+          "feedback": "IPsec selectors and counters do not explain local FortiGuard rating service failure.",
+          "is_correct": false
+        },
+        {
+          "text": "FortiSwitch EEE status and LLDP neighbor advertisement.",
+          "feedback": "EEE and LLDP diagnose copper PHY negotiation, not FortiGuard rating.",
+          "is_correct": false
+        },
+        {
+          "text": "FortiPAM DLP sensor match logs and file transfer direction.",
+          "feedback": "FortiPAM DLP logs are unrelated to FortiGate URL rating.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "Q50",
+      "topic": "Cross-product diagnostic",
+      "stem": "A multicast stream reaches only subscribed APs, but wireless delivery becomes inefficient when the SSID grows beyond its configured client threshold. What is likely occurring?",
+      "options": [
+        {
+          "text": "The controller stopped processing IGMP and began flooding all CAPWAP groups.",
+          "feedback": "Group pruning can remain active even when multicast-to-unicast conversion is disabled.",
+          "is_correct": false
+        },
+        {
+          "text": "IGMP snooping still prunes APs, while multicast-to-unicast enhancement is disabled above threshold.",
+          "feedback": "IGMP snooping and multicast enhancement are separate; the threshold disables conversion, not group pruning.",
+          "is_correct": true
+        },
+        {
+          "text": "The FortiAP converted the multicast stream into a broadcast on the wired VLAN.",
+          "feedback": "Multicast enhancement converts to unicast for clients; it does not convert to wired broadcast.",
+          "is_correct": false
+        },
+        {
+          "text": "The FortiSwitch EEE timer forced all wireless clients into low-power sleep.",
+          "feedback": "EEE is an Ethernet PHY power feature and does not put Wi-Fi clients into sleep.",
+          "is_correct": false
+        }
+      ],
+      "answer_index": 1
+    }
+  ]
+}
