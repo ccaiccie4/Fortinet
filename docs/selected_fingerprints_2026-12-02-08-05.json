@@ -1,0 +1,235 @@
+{
+  "schema_version": "fortinet-selected-topic-fingerprints-v3",
+  "generated_at_local": "2026-12-02 08:06 America/Los_Angeles",
+  "repository": "ccaiccie4/Fortinet",
+  "inventory_path": "docs/exclusion_inventory_2026-12-02-08-05.json",
+  "inventory_sha": "e5bdda21e23320a5a2300942dc4d9c00d4e5c5d5",
+  "inventory_record_count": 393,
+  "topics": [
+    {
+      "product": "FortiGate",
+      "lesson_subject": "Secure explicit proxy client-certificate blocklist enforcement at the TLS handshake",
+      "primary_url": "https://docs.fortinet.com/document/fortigate/8.0.0/administration-guide/719300/secure-explicit-proxy-with-client-certificate-blocklist-enforcement-new",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "secure-explicit-proxy-requests-x509-client-certificate-and-checks-presented-certificate-against-fortiguard-malicious-certificate-database-during-tls-handshake",
+      "workflow_transaction_fingerprint": "browser-or-pac-client-to-explicit-proxy-listener -> client-cert-request -> ca-chain-validation -> mcdb-check -> handshake-continue-or-abort -> proxy-policy-forwarding",
+      "failure_class": "malicious-or-empty-client-certificate-blocked-before-proxy-policy; fortiguard-mcdb-subscription-or-client-cert-request-misconfiguration",
+      "evidence_pattern": "tls-handshake-abort-and-proxy-deny-log-for-mcdb-hit; client-cert-and-empty-cert-action-config; no-successful-proxy-session",
+      "remediation_path": "install-client-certificate-and-trusted-root; enable-client-cert; choose-empty-cert-action; keep-client-certificate-blocklist-enabled; verify-fortiguard-subscription-and-connectivity",
+      "question_fingerprint": "distinguish-ca-chain-trust-from-mcdb-reputation-check-and-policy-evaluation-order",
+      "diagram_topology_layout_fingerprint": "endpoint-pac-to-explicit-proxy-to-tls-client-cert-ca-validation-mcdb-branch-and-proxy-policy"
+    },
+    {
+      "product": "FortiManager",
+      "lesson_subject": "Central Firewall Users monitor: authentication method, group, VDOM and live deauthentication",
+      "primary_url": "https://docs.fortinet.com/document/fortimanager/8.0.0/administration-guide/984148/firewall-users",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortimanager-device-manager-firewall-users-monitor-aggregates-currently-logged-in-users-per-managed-fortigate-with-method-group-vdom-filters-and-deauthentication-action",
+      "workflow_transaction_fingerprint": "managed-fortigate-user-session-state -> device-manager-monitor -> per-device-user-table-and-charts -> filter-by-method-or-group -> optional-deauthenticate-session",
+      "failure_class": "wrong-group-or-auth-method-session-persists-or-user-appears-under-unexpected-vdom",
+      "evidence_pattern": "current-session-row-method-user-group-vdom-and-device-identity; deauthentication-result; not-historical-login-audit",
+      "remediation_path": "identify-device-and-vdom; compare-method-and-group; verify-live-session-on-fortigate; deauthenticate-stale-session-if-authorized",
+      "question_fingerprint": "interpret-live-session-monitor-versus-authentication-history-and-select-correct-session-to-deauthenticate",
+      "diagram_topology_layout_fingerprint": "multiple-managed-fortigates-feed-central-fmg-monitor-with-user-method-group-vdom-filter-and-deauth"
+    },
+    {
+      "product": "FortiAnalyzer",
+      "lesson_subject": "Fluentd output profile to Azure Monitor Logs Ingestion API using DCE and DCR",
+      "primary_url": "https://docs.fortinet.com/document/fortianalyzer/8.0.0/new-features/766404/fortianalyzer-fluentd-supports-the-azure-monitor-log-ingestion-api",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortianalyzer-fluentd-output-profile-authenticates-to-azure-logs-ingestion-api-and-sends-log-forwarding-data-through-dce-and-dcr-to-custom-table",
+      "workflow_transaction_fingerprint": "faz-log-forwarding-selection -> azure-logs-ingestion-output-profile -> fluentd-tenant-client-secret-dce-dcr-table -> dcr-transformation-timegenerated -> log-analytics-custom-table",
+      "failure_class": "logs-forwarded-by-faz-but-not-ingested-by-azure-due-to-identity-role-endpoint-dcr-table-or-timegenerated-transform-mismatch",
+      "evidence_pattern": "output-profile-validate-save; azure-app-registration-and-monitoring-metrics-publisher-role; DCE-DCR-custom-table; TimeGenerated-population-and-ingested-record",
+      "remediation_path": "validate-tenant-client-secret-dce-url-dcr-id-table-name; grant-monitoring-metrics-publisher-on-dcr; use-_CL-table-and-TimeGenerated-transform; attach-profile-to-log-forwarding",
+      "question_fingerprint": "trace-faz-fluentd-to-azure-dce-dcr-and-distinguish-profile-validation-from-end-to-end-ingestion",
+      "diagram_topology_layout_fingerprint": "faz-log-forwarder-fluentd-to-azure-dce-to-dcr-transform-to-custom-log-analytics-table"
+    },
+    {
+      "product": "FortiSwitch",
+      "lesson_subject": "FortiLink-managed FortiSwitch ingress ACLs using classifiers, TCAM groups and port attachment",
+      "primary_url": "https://docs.fortinet.com/document/fortiswitch/8.0.0/fortilink-guide/921380/configuring-an-acl",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortiswitch-ingress-acl-classifies-source-destination-mac-vlan-and-ip-in-switch-tcam-and-applies-allow-drop-or-count-actions-through-port-bound-acl-groups",
+      "workflow_transaction_fingerprint": "acl-ingress-policy-id-and-classifier -> acl-group-ingress-membership -> managed-switch-port-acl-group-attachment -> ingress-tcam-match-and-action -> acl-counters",
+      "failure_class": "expected-ingress-filter-does-not-match-or-conflicts-with-internal-switch-acl-or-hardware-resource-allocation",
+      "evidence_pattern": "acl-group-on-target-port; classifier-fields-and-action; packet-counter-increment; model-specific-byte-counter-caveat",
+      "remediation_path": "verify-fortilink-version-and-target-port; inspect-classifier-and-group-order; check-internal-feature-conflicts-and-model-limitations; validate-with-packet-counters",
+      "question_fingerprint": "distinguish-ingress-only-TCAM-policy-from-egress-filter-and-read-counter-evidence-with-model-caveats",
+      "diagram_topology_layout_fingerprint": "host-ingress-port-to-switch-tcam-classifier-acl-group-action-allow-drop-count-and-counter"
+    },
+    {
+      "product": "FortiAP/Wireless",
+      "lesson_subject": "WIDS rogue AP scanning and on-wire correlation using exact MAC and MAC adjacency",
+      "primary_url": "https://docs.fortinet.com/document/fortiap/8.0.0/fortiwifi-and-fortiap-configuration-guide/501673/monitoring-rogue-aps",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortigate-correlates-radio-discovered-aps-and-client-macs-with-lan-mac-table-using-exact-match-and-configurable-mac-adjacency-to-identify-unauthorized-on-wire-aps",
+      "workflow_transaction_fingerprint": "fortiap-radio-background-or-foreground-scan -> observed-ssid-bssid-and-client -> fortigate-lan-wifi-mac-correlation -> accepted-rogue-or-suppressed-state -> faz-alert-warning-log",
+      "failure_class": "rogue-ap-not-classified-because-no-active-client-or-nat-mac-adjacency-outside-threshold; background-scan-impact-on-airtime",
+      "evidence_pattern": "rogue-ap-widget-state-on-wire-arrow-detected-by-radio-first-last-seen-and-faz-alert-warning-log",
+      "remediation_path": "enable-ap-scan-and-rogue-scan-in-wids-profile; apply-to-radio-profile; tune-scan-idle-and-adjacency; review-active-client-and-nat-limitations; suppress-only-known-benign-aps",
+      "question_fingerprint": "differentiate-radio-discovery-from-on-wire-rogue-correlation-and-interpret-exact-match-versus-adjacency",
+      "diagram_topology_layout_fingerprint": "fortiap-radio-scan-and-client-observation-correlate-with-fortigate-lan-mac-table-exact-or-adjacency-then-classify"
+    },
+    {
+      "product": "FortiNAC",
+      "lesson_subject": "Role-based network access for inventory-managed devices using Network Device Roles and location mappings",
+      "primary_url": "https://docs.fortinet.com/document/fortinac/9.4.0/administration-guide/446007/network-device-roles",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortinac-separates-role-identity-from-location-specific-network-device-role-mappings-for-inventory-hosts-and-devices",
+      "workflow_transaction_fingerprint": "host-or-device-role-assignment -> connection-location-device-or-port-group-match -> ranked-network-device-role-map -> vlan-or-cli-configuration-on-port",
+      "failure_class": "role-known-but-network-access-not-applied-because-port-not-in-role-based-access-group-or-higher-ranked-mapping-wins",
+      "evidence_pattern": "role-on-inventory-device; role-based-access-group-membership; ranked-mapping-match; switch-port-vlan-or-cli-state",
+      "remediation_path": "configure-device-vlan-interface-ids; include-ports-in-role-based-access-group; create-role-and-device-port-group-mapping; review-role-and-mapping-precedence",
+      "question_fingerprint": "distinguish-host-view-network-access-policy-from-inventory-network-device-role-and-diagnose-default-vlan",
+      "diagram_topology_layout_fingerprint": "inventory-device-role-plus-connection-location-mapped-through-ranked-network-device-role-to-switch-port-vlan-cli"
+    },
+    {
+      "product": "FortiNAC-F",
+      "lesson_subject": "802.1X post-authentication registration gate and Forced Registration enforcement in 7.6.7",
+      "primary_url": "https://docs.fortinet.com/document/fortinac-f/7.6.0/enforcement-groups/395940/what-it-does",
+      "scenario_community_url": "https://community.fortinet.com/fortinac-f-57/troubleshooting-tip-802-1x-hosts-remain-rogue-with-skipping-enforcement-action-in-fortinac-f-version-7-6-7-231641",
+      "feature_mechanism_fingerprint": "fortinac-f-separates-local-radius-8021x-authentication-success-from-host-registration-and-applies-forced-registration-enforcement-before-network-access-policy-evaluation",
+      "workflow_transaction_fingerprint": "supplicant-eap-to-local-radius-access-accept -> post-auth-host-state-check -> auto-registration-or-forced-registration-isolation -> registered-host-policy-lookup -> logical-network-vlan",
+      "failure_class": "8021x-auth-succeeds-but-unknown-host-remains-rogue-because-dot1x-auto-registration-is-disabled-or-port-not-in-forced-registration-group",
+      "evidence_pattern": "Create-Rogue; 802.1x-Auto-Registration-null-or-true; Update-Client-versus-Register-Client; Skipping-Enforcement-Action; presence-or-absence-of-Policy-Getting-Network-Access-Policy",
+      "remediation_path": "enable-dot1x-auto-registration-on-each-selected-radius-configuration-or-place-port-in-forced-registration-group-and-map-registration-vlan; reauthenticate-and-check-policy-details",
+      "question_fingerprint": "separate-eap-authentication-result-from-registration-state-and-policy-lookup; choose-auto-register-or-captive-portal-enforcement",
+      "diagram_topology_layout_fingerprint": "supplicant-to-local-radius-accept-then-host-state-gate-branches-to-auto-register-or-forced-registration-vlan-before-policy"
+    },
+    {
+      "product": "FortiAuthenticator",
+      "lesson_subject": "Remote OAuth group-membership lookup for SAML SP FSSO using Azure Directory or Google Workspace",
+      "primary_url": "https://docs.fortinet.com/document/fortiauthenticator/8.0.3/administration-guide/176883/oauth",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortiauthenticator-remote-oauth-server-queries-azure-directory-or-google-workspace-to-resolve-group-memberships-for-saml-service-provider-fsso",
+      "workflow_transaction_fingerprint": "saml-user-authentication-context -> fac-remote-oauth-provider-configuration -> graph-or-google-directory-group-lookup -> group-membership-context-for-fsso",
+      "failure_class": "saml-authentication-succeeds-but-group-based-fsso-context-is-empty-or-incomplete-due-to-oauth-app-tenant-scope-or-provider-endpoint-constraint",
+      "evidence_pattern": "remote-oauth-source-client-id-client-key-tenant-id-include-for-fsso-and-returned-directory-group-membership",
+      "remediation_path": "configure-correct-oauth-source-and-app-credentials; enable-include-for-fsso; verify-commercial-tenant-and-graph-reachability; use-supported-google-service-account",
+      "question_fingerprint": "distinguish-oauth-remote-group-lookup-from-saml-login-and-from-fac-oauth-pkce-api-authentication",
+      "diagram_topology_layout_fingerprint": "saml-idp-to-fac-sp-context-with-fac-oauth-query-to-azure-or-google-directory-and-group-return"
+    },
+    {
+      "product": "FortiPAM",
+      "lesson_subject": "RADIUS Message-Authenticator request emission and response validation in FortiPAM 1.9",
+      "primary_url": "https://docs.fortinet.com/document/fortipam/1.9.0/administration-guide/790096/creating-a-user",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortipam-1.9-adds-radius-message-authenticator-to-requests-and-validates-the-response-attribute-when-require-message-authenticator-is-enabled",
+      "workflow_transaction_fingerprint": "fortipam-radius-access-request-with-attribute-80 -> radius-server-authentication -> access-accept-or-reject-with-message-authenticator -> hmac-md5-validation-using-shared-secret -> pam-auth-result",
+      "failure_class": "valid-user-credentials-rejected-because-radius-response-omits-or-miscomputes-message-authenticator",
+      "evidence_pattern": "require-message-authenticator-config-enabled; packet-capture-attribute-80-in-request-and-response; radius-auth-result-and-server-compatibility",
+      "remediation_path": "upgrade-or-configure-radius-server-to-return-valid-message-authenticator; keep-validation-enabled; disable-only-as-controlled-compatibility-workaround",
+      "question_fingerprint": "explain-rfc-2869-hmac-md5-message-authenticator-and-diagnose-compatibility-failure-without-disabling-integrity-by-default",
+      "diagram_topology_layout_fingerprint": "fortipam-radius-client-request-attribute-80-server-response-attribute-80-hmac-validation-accept-or-reject"
+    },
+    {
+      "product": "FortiSIEM",
+      "lesson_subject": "Event Tagging pipeline: ordered policy rules, CSV lookup rules and Collector-side enrichment",
+      "primary_url": "https://docs.fortinet.com/document/fortisiem/7.5.1/user-guide/490633/event-tagging",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortisiem-enriches-or-overwrites-event-attributes-through-ordered-policy-based-and-file-based-tagging-rules-applied-by-collectors",
+      "workflow_transaction_fingerprint": "incoming-event-parsed-by-collector -> policy-tag-rules-top-down-all-matches -> csv-file-tag-rules-top-down-all-matches -> enriched-event-attributes -> incident-rules-and-reports",
+      "failure_class": "tag-value-missing-or-overwritten-because-rule-order-file-key-condition-or-separate-apply-step-is-wrong",
+      "evidence_pattern": "event-details-show-enriched-attribute; rule-enabled-and-apply-state; csv-header-key-value-match; later-rule-overwrite-observed",
+      "remediation_path": "validate-condition-and-tag-columns; order-specific-rules; check-csv-key-value-pairs; apply-policy-and-file-tagging-separately; test-on-newly-parsed-events",
+      "question_fingerprint": "trace-policy-then-file-order-and-later-overwrite-semantics; distinguish-save-from-apply",
+      "diagram_topology_layout_fingerprint": "raw-event-to-collector-policy-rules-to-csv-lookup-to-enriched-event-to-correlation-and-report"
+    },
+    {
+      "product": "FortiSASE",
+      "lesson_subject": "Automation trigger for unstable Secure Private Access connections using combined SLA, routing and BGP signals",
+      "primary_url": "https://docs.fortinet.com/document/fortisase/26.1.107/feature-administration-guide/411990",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortisase-analytics-event-handler-emits-unstable-spa-alert-only-when-sla-failures-routing-changes-and-bgp-neighbor-status-changes-all-occur",
+      "workflow_transaction_fingerprint": "spa-hub-sla-and-routing-telemetry-plus-bgp-neighbor-state -> analytics-event-handler-conjunction -> automation-stitch-email-action-per-security-pop",
+      "failure_class": "expected-alert-not-fired-because-only-one-or-two-signal-classes-occurred-or-spa-hub-license-and-configuration-prerequisites-are-missing",
+      "evidence_pattern": "spa-connection-configuration-state-success; event-handler-trigger-count-and-last-triggered; email-delivery-per-configured-security-pop",
+      "remediation_path": "verify-spa-license-and-hub; validate-bgp-and-sla-telemetry; configure-unstable-connection-handler-and-email-action; check-trigger-count-and-last-triggered",
+      "question_fingerprint": "recognize-conjunctive-trigger-not-single-sla-alarm-and-interpret-trigger-count-and-poP-specific-email",
+      "diagram_topology_layout_fingerprint": "spa-hub-sla-routing-bgp-signals-converge-on-analytics-handler-then-stitch-to-email-per-pop"
+    },
+    {
+      "product": "Secure SD-WAN",
+      "lesson_subject": "FortiOS 8.0 SD-WAN speed-test scheduling coordination and measured-bandwidth shaping",
+      "primary_url": "https://docs.fortinet.com/document/fortigate/8.0.0/sd-wan-new-features/671892/sd-wan-speed-test-scheduling-improvements",
+      "scenario_community_url": null,
+      "feature_mechanism_fingerprint": "fortigate-and-fortinet-backend-coordinate-scheduled-speed-tests-without-retry-retry-pause-knobs-and-feed-measured-bandwidth-into-interface-shaping-sources",
+      "workflow_transaction_fingerprint": "per-interface-speed-test-schedule -> backend-coordinated-execution -> measured-upstream-downstream-bandwidth -> interface-inbandwidth-source-and-outbandwidth-source-select-measured-or-default -> shaping",
+      "failure_class": "speed-test-runs-but-shaping-uses-manual-bandwidth-or-test-traffic-is-limited-by-misunderstood-shaper-and-removed-command-semantics",
+      "evidence_pattern": "speed-test-schedule-and-allowed-speed-test-protocol; measured-upstream-downstream-values; interface-bandwidth-source-measured; max-min-bandwidth-limits",
+      "remediation_path": "remove-legacy-retries-retry-pause-and-update-shaper-assumptions; configure-schedule-bandwidth-limits-and-unit; set-interface-bandwidth-source-measured; allow-speed-test-on-ipsec-underlay-and-overlay",
+      "question_fingerprint": "distinguish-test-scheduling-from-SLA-probes-and-understand-measured-bandwidth-source-and-removed-cli-options",
+      "diagram_topology_layout_fingerprint": "hub-spoke-speed-test-scheduler-backend-coordination-measurement-to-interface-measured-bandwidth-to-shaper"
+    }
+  ],
+  "semantic_review": {
+    "method": "Exact phrase and feature/mechanism fingerprint search across all 393 published lesson records plus 38 unpublished/superseded candidate exclusions, followed by manual mechanism/workflow/failure/evidence/remediation/question/diagram comparison.",
+    "selected_count": 12,
+    "unique_count": 12,
+    "duplicates": [],
+    "nearest_neighbor_reviews": [
+      {
+        "product": "FortiGate",
+        "historical": "Explicit web proxy isolation and FortiIsolator handoff (2026-11-25)",
+        "decision": "Distinct: prior lesson covered proxy-policy isolate action and handoff; today's lesson covers X.509 client certificate MCDB reputation check during TLS handshake before proxy policy."
+      },
+      {
+        "product": "FortiManager",
+        "historical": "pxGrid session-state enrichment (2026-11-26)",
+        "decision": "Distinct: live firewall-user session monitoring/deauthentication is not pxGrid connector enrichment."
+      },
+      {
+        "product": "FortiAnalyzer",
+        "historical": "Syslog-over-TLS/OFTP certificate identity (2026-11-30)",
+        "decision": "Distinct: outbound Fluentd to Azure Logs Ingestion API with DCE/DCR transform is not inbound syslog/OFTP ingestion."
+      },
+      {
+        "product": "FortiSwitch",
+        "historical": "802.1X port security (2026-11-30)",
+        "decision": "Distinct: ingress TCAM ACL classifiers/actions are not port authentication or VLAN assignment."
+      },
+      {
+        "product": "FortiAP/Wireless",
+        "historical": "6 GHz AFC and 802.11r/Beacon Protection lessons",
+        "decision": "Distinct: WIDS radio scan plus wired/wireless MAC correlation is a separate rogue-AP detection mechanism."
+      },
+      {
+        "product": "FortiNAC",
+        "historical": "Device profiling rules (2026-11-15) and RADIUS group mapping (2026-11-29)",
+        "decision": "Distinct: inventory-device role/location mapping is separate from rogue evaluation and RADIUS identity-to-policy matching."
+      },
+      {
+        "product": "FortiNAC-F",
+        "historical": "EAP-TLS OCSP/curve compatibility and RADIUS attributes",
+        "decision": "Distinct: post-auth host registration state and Forced Registration enforcement gate is not certificate validation or RADIUS attribute mapping."
+      },
+      {
+        "product": "FortiAuthenticator",
+        "historical": "OAuth authorization-code PKCE (2026-11-26) and SCEP/Entra EAP-TLS (2026-11-08)",
+        "decision": "Distinct: remote OAuth directory group lookup for SAML SP FSSO is not FAC's own OAuth PKCE flow or SCEP enrollment."
+      },
+      {
+        "product": "FortiPAM",
+        "historical": "FortiAuthenticator RADIUS accounting proxy (2026-11-15)",
+        "decision": "Distinct: FortiPAM's RADIUS Message-Authenticator integrity validation is not RADIUS accounting proxy attribute transformation."
+      },
+      {
+        "product": "FortiSIEM",
+        "historical": "ML Workbench and incident API lifecycle",
+        "decision": "Distinct: event attribute enrichment at Collector parse time is not model training/inference or incident API querying."
+      },
+      {
+        "product": "FortiSASE",
+        "historical": "SPA BGP MED and private proxy (2026-11-30)",
+        "decision": "Distinct: conjunctive automation trigger and email action is not BGP path preference or private proxy transport."
+      },
+      {
+        "product": "Secure SD-WAN",
+        "historical": "TWAMP Performance SLA and adaptive FEC packet duplication",
+        "decision": "Distinct: backend-coordinated throughput speed-test scheduling and measured-bandwidth interface sources are not SLA health probes or FEC."
+      }
+    ],
+    "out_of_window_note": "FortiAnalyzer Fluentd Azure Monitor feature appeared in a 2026-11-01 artifact, outside the strict 2026-11-02 through 2026-12-01 exclusion window; no same-mechanism record appears in the current window."
+  }
+}
