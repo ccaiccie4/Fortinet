@@ -1,0 +1,1558 @@
+{
+  "schema_version": "fortinet-graded-mcq-bank-v1",
+  "generated_at_local": "2026-12-02 08:09 America/Los_Angeles",
+  "total_questions": 50,
+  "grading": "One correct option per question; four options; individual feedback for all 200 choices.",
+  "questions": [
+    {
+      "id": "Q01",
+      "product": "FortiGate",
+      "lesson_id": "01",
+      "stem": "A trusted client certificate is found in MCDB during explicit-proxy TLS setup. What happens?",
+      "options": [
+        {
+          "text": "The URL is blocked after web filtering.",
+          "feedback": "Web filtering is downstream of successful proxy-session establishment.",
+          "is_correct": false
+        },
+        {
+          "text": "The user is moved to a fallback group.",
+          "feedback": "Group mapping does not override a malicious-certificate reputation hit.",
+          "is_correct": false
+        },
+        {
+          "text": "The TLS handshake aborts before proxy policy forwarding.",
+          "feedback": "Correct: MCDB is checked during TLS setup; a hit aborts the handshake and denies the proxy connection.",
+          "is_correct": true
+        },
+        {
+          "text": "The certificate is removed and retried anonymously.",
+          "feedback": "FortiGate does not silently strip the certificate and retry without client identity.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q02",
+      "product": "FortiGate",
+      "lesson_id": "01",
+      "stem": "An endpoint reaches the explicit proxy without sending a client certificate. Which setting governs this?",
+      "options": [
+        {
+          "text": "The explicit proxy empty-cert-action setting.",
+          "feedback": "Correct: empty-cert-action controls the absent-certificate case; MCDB evaluates a certificate that was presented.",
+          "is_correct": true
+        },
+        {
+          "text": "The destination address group in policy.",
+          "feedback": "Destination policy matching is later in the proxy path.",
+          "is_correct": false
+        },
+        {
+          "text": "The FortiGuard server load-balancing count.",
+          "feedback": "FortiGuard load balancing does not decide missing-certificate behavior.",
+          "is_correct": false
+        },
+        {
+          "text": "The firewall address object's custom tag.",
+          "feedback": "Address tags do not control the TLS client-certificate request.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q03",
+      "product": "FortiGate",
+      "lesson_id": "01",
+      "stem": "A trusted certificate is rejected with an MCDB-related log. Which prerequisite should be checked first?",
+      "options": [
+        {
+          "text": "The endpoint DHCP lease duration.",
+          "feedback": "DHCP lease duration does not determine certificate reputation lookup.",
+          "is_correct": false
+        },
+        {
+          "text": "The origin server HTTP keepalive timer.",
+          "feedback": "Origin-server keepalive is not part of the client-certificate handshake.",
+          "is_correct": false
+        },
+        {
+          "text": "The proxy policy schedule object.",
+          "feedback": "A policy schedule cannot explain a pre-policy MCDB rejection.",
+          "is_correct": false
+        },
+        {
+          "text": "An active FortiGuard subscription for MCDB.",
+          "feedback": "Correct: the MCDB feature requires an active FortiGuard subscription.",
+          "is_correct": true
+        }
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q04",
+      "product": "FortiGate",
+      "lesson_id": "01",
+      "stem": "The certificate chains to the imported root CA but TLS still fails. Which interpretation is sound?",
+      "options": [
+        {
+          "text": "A trusted chain guarantees proxy-policy acceptance.",
+          "feedback": "A trusted chain does not prove reputation clearance or later policy permission.",
+          "is_correct": false
+        },
+        {
+          "text": "CA trust and MCDB reputation are separate checks.",
+          "feedback": "Correct: a trusted chain can still be blocklisted; both checks matter.",
+          "is_correct": true
+        },
+        {
+          "text": "Importing the CA disables client-certificate checks.",
+          "feedback": "The explicit proxy still requests and validates client certificates after CA import.",
+          "is_correct": false
+        },
+        {
+          "text": "MCDB is evaluated only after an HTTP response.",
+          "feedback": "MCDB is checked during TLS setup, before HTTP response processing.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q05",
+      "product": "FortiManager",
+      "lesson_id": "02",
+      "stem": "Two live sessions share a username on different VDOMs. Which fields prevent incorrect deauthentication?",
+      "options": [
+        {
+          "text": "The directory display name only.",
+          "feedback": "Display names are not unique session locators.",
+          "is_correct": false
+        },
+        {
+          "text": "The VDOM column and owning FortiGate.",
+          "feedback": "Correct: VDOM and device identity disambiguate sessions sharing a username.",
+          "is_correct": true
+        },
+        {
+          "text": "The ADOM policy package name.",
+          "feedback": "An ADOM package does not identify a live user session.",
+          "is_correct": false
+        },
+        {
+          "text": "The last firmware upgrade timestamp.",
+          "feedback": "Firmware upgrade time is not a session identifier.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q06",
+      "product": "FortiManager",
+      "lesson_id": "02",
+      "stem": "Where can an operator filter live firewall users by authentication method and user group?",
+      "options": [
+        {
+          "text": "Policy & Objects > Addresses.",
+          "feedback": "Address objects do not expose active authentication sessions.",
+          "is_correct": false
+        },
+        {
+          "text": "System Settings > Event Log retention.",
+          "feedback": "Event retention does not filter current firewall-user sessions.",
+          "is_correct": false
+        },
+        {
+          "text": "Device Manager > Install Preview.",
+          "feedback": "Install Preview evaluates configuration changes, not logged-in users.",
+          "is_correct": false
+        },
+        {
+          "text": "Device Manager > Monitor > Firewall Users.",
+          "feedback": "Correct: the Firewall Users monitor exposes Method and User Group charts and filters.",
+          "is_correct": true
+        }
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q07",
+      "product": "FortiManager",
+      "lesson_id": "02",
+      "stem": "A user row is present in the Firewall Users monitor. What does that prove most directly?",
+      "options": [
+        {
+          "text": "FortiManager currently sees a logged-in session on that device.",
+          "feedback": "Correct: this is a current-session view organized by FortiGate.",
+          "is_correct": true
+        },
+        {
+          "text": "The user always belonged to the displayed directory group.",
+          "feedback": "The displayed group does not prove directory history or membership source.",
+          "is_correct": false
+        },
+        {
+          "text": "Every packet from the user is permitted.",
+          "feedback": "A live session does not prove all destinations are allowed.",
+          "is_correct": false
+        },
+        {
+          "text": "A complete historical login sequence is retained.",
+          "feedback": "The monitor is not a historical authentication audit trail.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q08",
+      "product": "FortiManager",
+      "lesson_id": "02",
+      "stem": "A visible user cannot reach an internal application. What is the best next diagnostic step?",
+      "options": [
+        {
+          "text": "Reinstall FortiManager immediately.",
+          "feedback": "A visible session does not imply a FortiManager software fault.",
+          "is_correct": false
+        },
+        {
+          "text": "Change every ADOM policy package to accept the user.",
+          "feedback": "A blanket policy change is unjustified and weakens security.",
+          "is_correct": false
+        },
+        {
+          "text": "Correlate device, VDOM, method and group with FortiGate policy and traffic logs.",
+          "feedback": "Correct: the monitor narrows identity context; traffic and policy evidence explain the application path.",
+          "is_correct": true
+        },
+        {
+          "text": "Delete the identity from the external directory.",
+          "feedback": "Deleting the identity does not diagnose routing, policy or application access.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q09",
+      "product": "FortiAnalyzer",
+      "lesson_id": "03",
+      "stem": "Azure Logs Ingestion rejects a custom table because TimeGenerated is missing. Which DCR transform addresses this?",
+      "options": [
+        {
+          "text": "Remove the _CL suffix from the table.",
+          "feedback": "The custom table must use the _CL suffix.",
+          "is_correct": false
+        },
+        {
+          "text": "Replace the DCE URL with the workspace URL.",
+          "feedback": "The DCE and workspace are distinct Azure resources.",
+          "is_correct": false
+        },
+        {
+          "text": "Disable Monitoring Metrics Publisher on the DCR.",
+          "feedback": "The role is required for ingestion authorization.",
+          "is_correct": false
+        },
+        {
+          "text": "Create TimeGenerated from logtime, then remove logtime.",
+          "feedback": "Correct: extend TimeGenerated=todatetime(logtime), then project-away logtime.",
+          "is_correct": true
+        }
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q10",
+      "product": "FortiAnalyzer",
+      "lesson_id": "03",
+      "stem": "The Output Profile validates and saves, but no records appear in Azure. What is accurate?",
+      "options": [
+        {
+          "text": "The Azure table must already be receiving records.",
+          "feedback": "A table can exist without records reaching it.",
+          "is_correct": false
+        },
+        {
+          "text": "Profile validation is not proof of end-to-end ingestion.",
+          "feedback": "Correct: validation accepts profile configuration, not delivery through DCE, DCR and table.",
+          "is_correct": true
+        },
+        {
+          "text": "The FortiGate must stop sending logs to FortiAnalyzer.",
+          "feedback": "Source logging and outbound Azure forwarding are separate paths.",
+          "is_correct": false
+        },
+        {
+          "text": "The DCR transform is inferred automatically.",
+          "feedback": "The DCR transformation must be configured to populate TimeGenerated.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q11",
+      "product": "FortiAnalyzer",
+      "lesson_id": "03",
+      "stem": "Which Azure role is required by the Fortinet Fluentd example?",
+      "options": [
+        {
+          "text": "Global Administrator across the tenant.",
+          "feedback": "Tenant-wide Global Administrator is not required by the guide.",
+          "is_correct": false
+        },
+        {
+          "text": "Reader on the workspace only.",
+          "feedback": "Workspace Reader does not grant the documented DCR ingestion permission.",
+          "is_correct": false
+        },
+        {
+          "text": "Monitoring Metrics Publisher assigned on the DCR.",
+          "feedback": "Correct: the application registration receives Monitoring Metrics Publisher on the DCR.",
+          "is_correct": true
+        },
+        {
+          "text": "Owner on the FortiAnalyzer appliance.",
+          "feedback": "FortiAnalyzer ownership is unrelated to Azure authorization.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q12",
+      "product": "FortiAnalyzer",
+      "lesson_id": "03",
+      "stem": "Which sequence correctly connects FortiAnalyzer forwarding to an Azure custom table?",
+      "options": [
+        {
+          "text": "Log forwarding, Output Profile, DCE, DCR transform, custom table.",
+          "feedback": "Correct: Fluentd uses the profile to reach DCE; DCR transforms records before table storage.",
+          "is_correct": true
+        },
+        {
+          "text": "DCR, firewall policy, DCE, Device Manager, custom table.",
+          "feedback": "Firewall policy and Device Manager are not the Fluentd ingestion sequence.",
+          "is_correct": false
+        },
+        {
+          "text": "Output Profile, DNS proxy, DCR, FortiGate disk, custom table.",
+          "feedback": "DNS proxy and FortiGate disk are not components of this pipeline.",
+          "is_correct": false
+        },
+        {
+          "text": "Report scheduler, Azure polling, DCE, firewall policy, table.",
+          "feedback": "The feature is push log forwarding, not Azure polling of reports.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q13",
+      "product": "FortiSwitch",
+      "lesson_id": "04",
+      "stem": "A FortiSwitch ingress ACL drops traffic arriving on port6. Does it also filter packets leaving port6?",
+      "options": [
+        {
+          "text": "No. The policy applies to ingress traffic only.",
+          "feedback": "Correct: the feature is an ingress-stage pipeline policy, not an egress ACL.",
+          "is_correct": true
+        },
+        {
+          "text": "Yes. Every ingress ACL is bidirectional.",
+          "feedback": "The policy is not automatically mirrored in the reverse direction.",
+          "is_correct": false
+        },
+        {
+          "text": "Only when the destination MAC is multicast.",
+          "feedback": "Multicast does not change the ingress-only scope.",
+          "is_correct": false
+        },
+        {
+          "text": "Only when the switch is standalone.",
+          "feedback": "FortiLink mode is supported; standalone mode is not required.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q14",
+      "product": "FortiSwitch",
+      "lesson_id": "04",
+      "stem": "Why plan classifier order before creating or updating an ACL group?",
+      "options": [
+        {
+          "text": "The switch sorts classifiers alphabetically at runtime.",
+          "feedback": "The guide warns about allocation at creation/update, not alphabetical runtime sorting.",
+          "is_correct": false
+        },
+        {
+          "text": "The group changes VLAN database order.",
+          "feedback": "ACL groups do not reorder VLANs.",
+          "is_correct": false
+        },
+        {
+          "text": "TCAM resources are allocated best-fit and can fragment.",
+          "feedback": "Correct: best-fit TCAM allocation can fragment or segment hardware resources.",
+          "is_correct": true
+        },
+        {
+          "text": "Classifier order assigns the FortiLink IP.",
+          "feedback": "Classifier order does not assign the management address.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q15",
+      "product": "FortiSwitch",
+      "lesson_id": "04",
+      "stem": "On an FS-1xxF, packet counters rise but byte counters stay zero. What is the sound interpretation?",
+      "options": [
+        {
+          "text": "The ACL is definitely not installed.",
+          "feedback": "Increasing packet counters show matching traffic is being counted.",
+          "is_correct": false
+        },
+        {
+          "text": "This is a documented byte-counter limitation on that platform.",
+          "feedback": "Correct: byte counters are unavailable on specified FS-1xxE/1xxF/4xxE models; packet counters remain usable.",
+          "is_correct": true
+        },
+        {
+          "text": "The switch is counting egress only.",
+          "feedback": "The command reports ingress ACL counters; zero bytes is a model caveat.",
+          "is_correct": false
+        },
+        {
+          "text": "The classifier must become a VLAN policy.",
+          "feedback": "There is no requirement to convert the ACL into a VLAN policy.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q16",
+      "product": "FortiSwitch",
+      "lesson_id": "04",
+      "stem": "An ACL exists but its packet counter never increments. What should be checked before changing the action?",
+      "options": [
+        {
+          "text": "Increase Azure DCR retention.",
+          "feedback": "DCR retention is unrelated to switch classification.",
+          "is_correct": false
+        },
+        {
+          "text": "Change the FortiGate DNS server.",
+          "feedback": "DNS does not affect ACL attachment.",
+          "is_correct": false
+        },
+        {
+          "text": "Disable every internal switch ACL feature.",
+          "feedback": "Internal ACL conflicts matter, but disabling every feature is not a first diagnostic step.",
+          "is_correct": false
+        },
+        {
+          "text": "Confirm the group contains the policy and is attached to the ingress port.",
+          "feedback": "Correct: the policy must be in an ingress group attached to the receiving port.",
+          "is_correct": true
+        }
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q17",
+      "product": "FortiAP/Wireless",
+      "lesson_id": "05",
+      "stem": "A nearby AP is visible over the air but has no on-wire correlation. What is proven?",
+      "options": [
+        {
+          "text": "It is automatically an authorized FortiAP.",
+          "feedback": "Detection does not imply authorization or management.",
+          "is_correct": false
+        },
+        {
+          "text": "It is definitely a rogue AP behind NAT.",
+          "feedback": "NAT is one possibility; correlation is still needed.",
+          "is_correct": false
+        },
+        {
+          "text": "It is observed over radio, not proven on the wired LAN.",
+          "feedback": "Correct: radio discovery alone does not prove wired-network attachment.",
+          "is_correct": true
+        },
+        {
+          "text": "It must be suppressed immediately.",
+          "feedback": "Suppression is not the default response to every nearby AP.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q18",
+      "product": "FortiAP/Wireless",
+      "lesson_id": "05",
+      "stem": "A suspect AP performs NAT and hides client MACs. Which method can still help identify it?",
+      "options": [
+        {
+          "text": "MAC adjacency between wireless and Ethernet interfaces.",
+          "feedback": "Correct: adjacency compares the AP's wireless and wired MAC addresses, which are often close.",
+          "is_correct": true
+        },
+        {
+          "text": "RADIUS accounting interim updates.",
+          "feedback": "RADIUS accounting is not the LAN/Wi-Fi MAC correlation method.",
+          "is_correct": false
+        },
+        {
+          "text": "DHCP option 82 relay insertion.",
+          "feedback": "Option 82 does not identify paired AP interface MACs.",
+          "is_correct": false
+        },
+        {
+          "text": "BGP next-hop-self on the switch.",
+          "feedback": "BGP next-hop-self is unrelated to rogue detection.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q19",
+      "product": "FortiAP/Wireless",
+      "lesson_id": "05",
+      "stem": "Why can on-wire rogue detection miss a suspect AP even when scanning is enabled?",
+      "options": [
+        {
+          "text": "The AP broadcasts more than one SSID.",
+          "feedback": "Multiple SSIDs do not prevent MAC correlation by themselves.",
+          "is_correct": false
+        },
+        {
+          "text": "The FortiAP profile has a descriptive name.",
+          "feedback": "The profile name has no effect on client observation.",
+          "is_correct": false
+        },
+        {
+          "text": "The LAN switch has a default gateway.",
+          "feedback": "A default gateway is not a prerequisite for this correlation.",
+          "is_correct": false
+        },
+        {
+          "text": "No active Wi-Fi client is continuously sending through it.",
+          "feedback": "Correct: the documented limitation requires a connected client continuously sending traffic.",
+          "is_correct": true
+        }
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q20",
+      "product": "FortiAP/Wireless",
+      "lesson_id": "05",
+      "stem": "Heavy traffic causes packet loss during background WIDS scans. Which setting can reduce scan interruptions?",
+      "options": [
+        {
+          "text": "Set MAC adjacency to zero.",
+          "feedback": "MAC adjacency affects on-wire correlation, not scan timing.",
+          "is_correct": false
+        },
+        {
+          "text": "Increase ap-bgscan-idle so scanning waits for radio inactivity.",
+          "feedback": "Correct: ap-bgscan-idle delays switching to monitoring until the AP has been idle.",
+          "is_correct": true
+        },
+        {
+          "text": "Disable FortiAnalyzer log upload.",
+          "feedback": "Log upload is downstream and does not control radio scanning.",
+          "is_correct": false
+        },
+        {
+          "text": "Change the SSID to open security.",
+          "feedback": "SSID security does not govern scan idleness.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q21",
+      "product": "FortiNAC",
+      "lesson_id": "06",
+      "stem": "A printer in Inventory should receive VLAN 20 only on Lobby ports. Which object provides that mapping?",
+      "options": [
+        {
+          "text": "A global user authentication policy for all hosts.",
+          "feedback": "Authentication policies are not inventory role-to-port mapping objects.",
+          "is_correct": false
+        },
+        {
+          "text": "A Network Device Role mapping the printer role to Lobby ports.",
+          "feedback": "Correct: Network Device Roles map inventory-device roles and locations to VLAN or CLI treatment.",
+          "is_correct": true
+        },
+        {
+          "text": "A FortiGate address group containing the printer MAC.",
+          "feedback": "Firewall address groups do not map FortiNAC roles to switch ports.",
+          "is_correct": false
+        },
+        {
+          "text": "A Persistent Agent compliance scan profile.",
+          "feedback": "Compliance scans do not select VLANs based on connection location.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q22",
+      "product": "FortiNAC",
+      "lesson_id": "06",
+      "stem": "Two Network Device Role mappings match the same role and port group. Which one is used?",
+      "options": [
+        {
+          "text": "The first matching mapping in rank order.",
+          "feedback": "Correct: mappings are evaluated from Rank 1 down and the first match wins.",
+          "is_correct": true
+        },
+        {
+          "text": "The mapping created most recently.",
+          "feedback": "Creation time does not replace rank-based evaluation.",
+          "is_correct": false
+        },
+        {
+          "text": "The mapping with the highest VLAN number.",
+          "feedback": "VLAN number does not determine precedence.",
+          "is_correct": false
+        },
+        {
+          "text": "Both mappings merge into one VLAN.",
+          "feedback": "FortiNAC selects one mapping; it does not merge VLANs.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q23",
+      "product": "FortiNAC",
+      "lesson_id": "06",
+      "stem": "A device has the correct role but lands in the default VLAN. Its port is outside the Role Based Access Group. What explains this?",
+      "options": [
+        {
+          "text": "The role must be deleted and recreated.",
+          "feedback": "Recreating the role does not fix port-group membership.",
+          "is_correct": false
+        },
+        {
+          "text": "The endpoint must move from Inventory to Host View.",
+          "feedback": "The device can remain in Inventory; the port prerequisite is missing.",
+          "is_correct": false
+        },
+        {
+          "text": "The port is not eligible to apply the role access treatment.",
+          "feedback": "Correct: ports outside the Role Based Access Group fall back to the device model's default VLAN.",
+          "is_correct": true
+        },
+        {
+          "text": "The switch ignored the RADIUS Access-Accept.",
+          "feedback": "The symptom is explained by role-management scope, not necessarily RADIUS failure.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q24",
+      "product": "FortiNAC",
+      "lesson_id": "06",
+      "stem": "Which statement correctly distinguishes Host View roles from Inventory roles?",
+      "options": [
+        {
+          "text": "Both always use the same Network Device Role mapping.",
+          "feedback": "The documentation describes two different role models.",
+          "is_correct": false
+        },
+        {
+          "text": "Inventory roles are only for compliance scans.",
+          "feedback": "Inventory roles control network access by location, not only compliance.",
+          "is_correct": false
+        },
+        {
+          "text": "Host View roles directly program every switch port.",
+          "feedback": "Host View roles are generally consumed by Network Access Policies.",
+          "is_correct": false
+        },
+        {
+          "text": "Host View roles filter policies; Inventory roles need location mappings.",
+          "feedback": "Correct: Host View roles are profile attributes; Inventory roles require Network Device Role mappings.",
+          "is_correct": true
+        }
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q25",
+      "product": "FortiNAC-F",
+      "lesson_id": "07",
+      "stem": "A machine passes EAP-TLS and receives Access-Accept but remains rogue. Which setting is the first targeted check?",
+      "options": [
+        {
+          "text": "Dot1x Auto Registration on the selected RADIUS configuration.",
+          "feedback": "Correct: in 7.6.7, Dot1x Auto Registration is configured per RADIUS server configuration.",
+          "is_correct": true
+        },
+        {
+          "text": "The certificate OCSP URL only.",
+          "feedback": "Certificate checks are not the first cause when EAP authentication already succeeded.",
+          "is_correct": false
+        },
+        {
+          "text": "The switch LLDP MED policy.",
+          "feedback": "LLDP MED does not register the host in FortiNAC-F.",
+          "is_correct": false
+        },
+        {
+          "text": "The FortiGate DNS database version.",
+          "feedback": "DNS database version is unrelated to post-auth registration.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q26",
+      "product": "FortiNAC-F",
+      "lesson_id": "07",
+      "stem": "The organization wants unknown endpoints to use a captive portal. Which design is consistent with FortiNAC-F?",
+      "options": [
+        {
+          "text": "Enable auto-registration and remove the Registration VLAN.",
+          "feedback": "Removing the Registration VLAN defeats the isolation workflow.",
+          "is_correct": false
+        },
+        {
+          "text": "Leave auto-registration disabled and enforce registration on the port.",
+          "feedback": "Correct: leave auto-registration off and use Forced Registration to place rogues in the Registration VLAN.",
+          "is_correct": true
+        },
+        {
+          "text": "Disable local RADIUS and bypass host-state checks.",
+          "feedback": "Disabling RADIUS is not required and bypassing state control is not documented.",
+          "is_correct": false
+        },
+        {
+          "text": "Use only the Role Based Access Group.",
+          "feedback": "Role Based Access Group is for role mapping, not Forced Registration.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q27",
+      "product": "FortiNAC-F",
+      "lesson_id": "07",
+      "stem": "The log says 'Skipping Enforcement Action - Rogue Client on NON Forced Registration Port'. What does it indicate?",
+      "options": [
+        {
+          "text": "The EAP-TLS certificate was rejected by the CA.",
+          "feedback": "The scenario states authentication succeeded; this is a post-auth boundary.",
+          "is_correct": false
+        },
+        {
+          "text": "The endpoint received an Access-Reject.",
+          "feedback": "An Access-Reject would indicate failed RADIUS authentication.",
+          "is_correct": false
+        },
+        {
+          "text": "The Network Access Policy matched the wrong VLAN.",
+          "feedback": "The Community scenario shows policy lookup never ran.",
+          "is_correct": false
+        },
+        {
+          "text": "The host is rogue and registration enforcement is not active on that port.",
+          "feedback": "Correct: the message identifies a rogue host on a port without Forced Registration enforcement.",
+          "is_correct": true
+        }
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q28",
+      "product": "FortiNAC-F",
+      "lesson_id": "07",
+      "stem": "After auto-registration, a machine certificate has 'No user record found', but Register Client and policy lookup appear. How should this be read?",
+      "options": [
+        {
+          "text": "It proves the machine certificate is invalid.",
+          "feedback": "The machine certificate can authenticate successfully without a user record.",
+          "is_correct": false
+        },
+        {
+          "text": "It means the policy database is corrupt.",
+          "feedback": "A policy lookup line is evidence the engine is running, not corruption.",
+          "is_correct": false
+        },
+        {
+          "text": "It can be expected when a machine registers without an owner record.",
+          "feedback": "Correct: a machine host can register without a user owner; policy lookup can still proceed.",
+          "is_correct": true
+        },
+        {
+          "text": "It requires converting the machine into a guest.",
+          "feedback": "Machine authentication does not require guest conversion.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q29",
+      "product": "FortiAuthenticator",
+      "lesson_id": "08",
+      "stem": "A SAML SP FSSO deployment needs dynamic Azure group lookup. Which object provides the directory API connection?",
+      "options": [
+        {
+          "text": "A local RADIUS client entry without OAuth.",
+          "feedback": "A RADIUS client does not provide Microsoft Graph group lookup.",
+          "is_correct": false
+        },
+        {
+          "text": "A FortiToken activation email profile.",
+          "feedback": "Token activation email is unrelated to directory groups.",
+          "is_correct": false
+        },
+        {
+          "text": "A remote OAuth server using Azure Directory.",
+          "feedback": "Correct: the remote OAuth server queries Azure Directory group membership for SAML SP FSSO.",
+          "is_correct": true
+        },
+        {
+          "text": "A SAML signing certificate only.",
+          "feedback": "A signing certificate protects SAML but does not query groups.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q30",
+      "product": "FortiAuthenticator",
+      "lesson_id": "08",
+      "stem": "Azure OAuth is configured but FSSO groups are absent. Which setting should be checked?",
+      "options": [
+        {
+          "text": "Include for SSO only, leaving FSSO disabled.",
+          "feedback": "Include for SSO is a separate option and does not replace FSSO inclusion.",
+          "is_correct": false
+        },
+        {
+          "text": "Include for FSSO on the Azure Directory source.",
+          "feedback": "Correct: Include for FSSO is the control for this group lookup.",
+          "is_correct": true
+        },
+        {
+          "text": "The FortiToken mobile activation timeout.",
+          "feedback": "Token activation timeout does not enable group lookup.",
+          "is_correct": false
+        },
+        {
+          "text": "The SAML NameID format only.",
+          "feedback": "NameID mapping does not enable the remote OAuth directory connection.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q31",
+      "product": "FortiAuthenticator",
+      "lesson_id": "08",
+      "stem": "An organization uses Azure Government and expects the same remote OAuth group lookup. What is the documented constraint?",
+      "options": [
+        {
+          "text": "The integration uses graph.microsoft.com and does not support Azure Government endpoints.",
+          "feedback": "Correct: the Azure source uses a hardcoded graph.microsoft.com endpoint; Azure Government's endpoint is unsupported.",
+          "is_correct": true
+        },
+        {
+          "text": "The integration requires a Google Workspace service account.",
+          "feedback": "Google service-account credentials belong to the Google Directory source.",
+          "is_correct": false
+        },
+        {
+          "text": "The tenant must be replaced with local LDAP.",
+          "feedback": "The guide does not require replacing Entra ID with LDAP.",
+          "is_correct": false
+        },
+        {
+          "text": "The feature works only in FortiAuthenticator Cloud.",
+          "feedback": "The limitation is not solved by changing the hosting model.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q32",
+      "product": "FortiAuthenticator",
+      "lesson_id": "08",
+      "stem": "Which credential material is required for the Google Workspace Directory OAuth source?",
+      "options": [
+        {
+          "text": "Azure tenant ID and client secret only.",
+          "feedback": "Azure credentials belong to the Azure Directory option.",
+          "is_correct": false
+        },
+        {
+          "text": "A RADIUS shared secret and NAS IP.",
+          "feedback": "RADIUS shared secrets do not authenticate Google Directory API queries.",
+          "is_correct": false
+        },
+        {
+          "text": "A SAML signing certificate and private key.",
+          "feedback": "SAML signing keys are not Google service-account credentials.",
+          "is_correct": false
+        },
+        {
+          "text": "Workspace admin username and service-account key JSON.",
+          "feedback": "Correct: the Google option requires the Workspace admin and uploaded service-account JSON.",
+          "is_correct": true
+        }
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q33",
+      "product": "FortiPAM",
+      "lesson_id": "09",
+      "stem": "In FortiPAM 1.9, what is the default behavior of require-message-authenticator?",
+      "options": [
+        {
+          "text": "Disabled; all response attributes are ignored.",
+          "feedback": "The default is enabled, not ignored.",
+          "is_correct": false
+        },
+        {
+          "text": "Enabled; the RADIUS response must contain a valid attribute.",
+          "feedback": "Correct: FortiPAM enables response validation by default.",
+          "is_correct": true
+        },
+        {
+          "text": "Enabled only for Access-Reject packets.",
+          "feedback": "The setting applies to the authentication response, not only Reject packets.",
+          "is_correct": false
+        },
+        {
+          "text": "Automatically disabled for remote servers.",
+          "feedback": "The option applies to configured RADIUS servers, including remote ones.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q34",
+      "product": "FortiPAM",
+      "lesson_id": "09",
+      "stem": "Under RFC 2869, how is Message-Authenticator calculated?",
+      "options": [
+        {
+          "text": "A plain MD5 of username and password.",
+          "feedback": "A plain MD5 of credentials is not the specified construction.",
+          "is_correct": false
+        },
+        {
+          "text": "A SHA-256 hash of NAS IP only.",
+          "feedback": "NAS IP alone is not the authenticated packet content.",
+          "is_correct": false
+        },
+        {
+          "text": "HMAC-MD5 over packet fields using the shared secret as key.",
+          "feedback": "Correct: RFC 2869 defines HMAC-MD5 with the RADIUS shared secret and packet-specific fields.",
+          "is_correct": true
+        },
+        {
+          "text": "An Ethernet checksum without a secret.",
+          "feedback": "The shared secret is essential; this is not an Ethernet checksum.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q35",
+      "product": "FortiPAM",
+      "lesson_id": "09",
+      "stem": "After upgrading, valid users are rejected because the RADIUS server omits Message-Authenticator. What is the preferred fix?",
+      "options": [
+        {
+          "text": "Configure or upgrade the RADIUS server to return a valid attribute.",
+          "feedback": "Correct: make the server return the expected valid Message-Authenticator.",
+          "is_correct": true
+        },
+        {
+          "text": "Disable all response validation permanently.",
+          "feedback": "Disabling validation is only a compatibility workaround and reduces integrity checking.",
+          "is_correct": false
+        },
+        {
+          "text": "Change every PAM user's password immediately.",
+          "feedback": "The symptom is a missing response attribute, not evidence of wrong passwords.",
+          "is_correct": false
+        },
+        {
+          "text": "Replace RADIUS with anonymous authentication.",
+          "feedback": "Anonymous authentication removes identity control rather than fixing the exchange.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q36",
+      "product": "FortiPAM",
+      "lesson_id": "09",
+      "stem": "Which CLI option requires the RADIUS response Message-Authenticator in FortiPAM?",
+      "options": [
+        {
+          "text": "set radius-response-authenticator disable",
+          "feedback": "This is not a documented option name.",
+          "is_correct": false
+        },
+        {
+          "text": "set validate-request-authenticator off",
+          "feedback": "The FortiPAM setting is not named validate-request-authenticator.",
+          "is_correct": false
+        },
+        {
+          "text": "set eap-message-authenticator none",
+          "feedback": "The feature uses RADIUS Message-Authenticator, not this option.",
+          "is_correct": false
+        },
+        {
+          "text": "set require-message-authenticator enable",
+          "feedback": "Correct: require-message-authenticator is the documented FortiPAM RADIUS server option.",
+          "is_correct": true
+        }
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q37",
+      "product": "FortiSIEM",
+      "lesson_id": "10",
+      "stem": "An event matches two policy tagging rules assigning different Department values. Which value remains?",
+      "options": [
+        {
+          "text": "The value from the first matching rule only.",
+          "feedback": "The feature is not first-match-wins.",
+          "is_correct": false
+        },
+        {
+          "text": "The value from the highest-severity event.",
+          "feedback": "Severity does not determine tag overwrite order.",
+          "is_correct": false
+        },
+        {
+          "text": "No tag is written when two rules match.",
+          "feedback": "Multiple matches are allowed and processed sequentially.",
+          "is_correct": false
+        },
+        {
+          "text": "The value from the later matching rule.",
+          "feedback": "Correct: all matching rules run top-down, so later rules can overwrite earlier tags.",
+          "is_correct": true
+        }
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q38",
+      "product": "FortiSIEM",
+      "lesson_id": "10",
+      "stem": "For each incoming event, which tagging type is applied first?",
+      "options": [
+        {
+          "text": "Policy Based Event Tagging, then File Based Event Tagging.",
+          "feedback": "Correct: FortiSIEM applies policy-based tagging before file-based tagging.",
+          "is_correct": true
+        },
+        {
+          "text": "File Based Event Tagging, then Policy Based Event Tagging.",
+          "feedback": "The documented order is the reverse of this option.",
+          "is_correct": false
+        },
+        {
+          "text": "Both run concurrently without defined order.",
+          "feedback": "The guide defines a sequence, not unordered concurrent evaluation.",
+          "is_correct": false
+        },
+        {
+          "text": "Only file rules run on Collectors.",
+          "feedback": "Both tagging types can be applied by Collectors.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q39",
+      "product": "FortiSIEM",
+      "lesson_id": "10",
+      "stem": "Which CSV structure is valid for File Based Event Tagging?",
+      "options": [
+        {
+          "text": "A header row of values followed by JSON objects.",
+          "feedback": "The documented format is CSV columns, not JSON objects.",
+          "is_correct": false
+        },
+        {
+          "text": "A header row of keys followed by key-value rows.",
+          "feedback": "Correct: the first row contains column headers and following rows contain key/value pairs.",
+          "is_correct": true
+        },
+        {
+          "text": "One column of unlabelled IP addresses only.",
+          "feedback": "A single unlabelled column lacks the key-to-value mapping.",
+          "is_correct": false
+        },
+        {
+          "text": "A YAML document with nested attributes.",
+          "feedback": "The feature expects CSV rather than YAML.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q40",
+      "product": "FortiSIEM",
+      "lesson_id": "10",
+      "stem": "A saved tagging rule is visible but new events lack the attribute. What should be checked first?",
+      "options": [
+        {
+          "text": "That incident severity was raised to Critical.",
+          "feedback": "Incident severity does not deploy Collector enrichment rules.",
+          "is_correct": false
+        },
+        {
+          "text": "That the Collector was renamed in the CMDB.",
+          "feedback": "Collector naming does not replace the Apply step.",
+          "is_correct": false
+        },
+        {
+          "text": "That the appropriate Policy or File tagging Apply action was clicked.",
+          "feedback": "Correct: policy-based and file-based tagging have separate Apply actions.",
+          "is_correct": true
+        },
+        {
+          "text": "That the report schedule moved to midnight.",
+          "feedback": "Report scheduling does not activate event tagging.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q41",
+      "product": "FortiSASE",
+      "lesson_id": "11",
+      "stem": "The unstable SPA alert did not fire after one SLA probe failed. Which explanation matches the documented trigger?",
+      "options": [
+        {
+          "text": "It requires SLA failure, routing change and BGP-neighbor status change together.",
+          "feedback": "Correct: the event handler requires all three signal classes to occur.",
+          "is_correct": true
+        },
+        {
+          "text": "Any single SLA failure triggers the email.",
+          "feedback": "The trigger is conjunctive, not a single-probe alarm.",
+          "is_correct": false
+        },
+        {
+          "text": "The handler checks endpoint antivirus status only.",
+          "feedback": "Endpoint antivirus is not one of the specified signals.",
+          "is_correct": false
+        },
+        {
+          "text": "The alert fires only when a user signs in.",
+          "feedback": "User sign-in is not part of the documented condition.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q42",
+      "product": "FortiSASE",
+      "lesson_id": "11",
+      "stem": "Which prerequisite should be confirmed before configuring the unstable SPA handler?",
+      "options": [
+        {
+          "text": "A FortiPAM secret folder and RDP launcher.",
+          "feedback": "PAM secrets do not establish SPA connectivity.",
+          "is_correct": false
+        },
+        {
+          "text": "A FortiSwitch advanced-features license only.",
+          "feedback": "FortiSwitch licensing is unrelated to the FortiSASE handler.",
+          "is_correct": false
+        },
+        {
+          "text": "A FortiAnalyzer Azure Output Profile.",
+          "feedback": "Azure log forwarding is not a prerequisite for the analytics trigger.",
+          "is_correct": false
+        },
+        {
+          "text": "SPA licensing and a configured FortiGate SPA Hub.",
+          "feedback": "Correct: the guide requires SPA licensing/configuration and a FortiGate SPA Hub.",
+          "is_correct": true
+        }
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q43",
+      "product": "FortiSASE",
+      "lesson_id": "11",
+      "stem": "Which values help verify that the unstable SPA event handler has fired?",
+      "options": [
+        {
+          "text": "Zero Trigger count and blank Last triggered.",
+          "feedback": "Zero count and blank time indicate no recorded trigger in the period.",
+          "is_correct": false
+        },
+        {
+          "text": "Only the FortiGate serial number and build.",
+          "feedback": "Serial and build do not show whether the handler fired.",
+          "is_correct": false
+        },
+        {
+          "text": "Non-zero Trigger count and populated Last triggered.",
+          "feedback": "Correct: Trigger count for the last seven days and Last triggered are the documented indicators.",
+          "is_correct": true
+        },
+        {
+          "text": "Only the number of configured PAC files.",
+          "feedback": "PAC file count is unrelated to SPA automation.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q44",
+      "product": "FortiSASE",
+      "lesson_id": "11",
+      "stem": "A multi-PoP FortiSASE instance triggers the unstable SPA email action. What delivery behavior is expected?",
+      "options": [
+        {
+          "text": "One email globally regardless of PoP count.",
+          "feedback": "The behavior is per configured PoP, not one global message.",
+          "is_correct": false
+        },
+        {
+          "text": "An email for each configured security PoP.",
+          "feedback": "Correct: Fortinet documents an email for each configured security PoP.",
+          "is_correct": true
+        },
+        {
+          "text": "An email only to the FortiGate local admin.",
+          "feedback": "The action uses configured recipients, not necessarily the firewall admin.",
+          "is_correct": false
+        },
+        {
+          "text": "No email until a firmware upgrade.",
+          "feedback": "Firmware upgrade is not part of alert delivery.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q45",
+      "product": "Secure SD-WAN",
+      "lesson_id": "12",
+      "stem": "What replaces explicit retries and retry-pause settings for scheduled speed tests in FortiOS 8.0?",
+      "options": [
+        {
+          "text": "A manually configured SD-WAN rule priority.",
+          "feedback": "SD-WAN rule priority steers traffic but does not coordinate scheduling.",
+          "is_correct": false
+        },
+        {
+          "text": "A local DNS retry timer on the interface.",
+          "feedback": "DNS retry timers do not control the speed-test scheduler.",
+          "is_correct": false
+        },
+        {
+          "text": "Coordination between the FortiGate and Fortinet backend servers.",
+          "feedback": "Correct: appliance/backend coordination replaces explicit retry and retry-pause configuration.",
+          "is_correct": true
+        },
+        {
+          "text": "A BGP route-map on the underlay.",
+          "feedback": "A BGP route-map is not the replacement for retry coordination.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q46",
+      "product": "Secure SD-WAN",
+      "lesson_id": "12",
+      "stem": "A speed test populates measured downstream bandwidth, but shaping still uses the manual value. Which setting is likely wrong?",
+      "options": [
+        {
+          "text": "The inbandwidth-source or outbandwidth-source remains at default.",
+          "feedback": "Correct: the interface must select measured as the source for the relevant direction.",
+          "is_correct": true
+        },
+        {
+          "text": "The Azure DCR table name lacks _CL.",
+          "feedback": "DCR table naming applies to Azure log ingestion, not shaping.",
+          "is_correct": false
+        },
+        {
+          "text": "The RADIUS server omits Message-Authenticator.",
+          "feedback": "RADIUS integrity is unrelated to speed-test shaping.",
+          "is_correct": false
+        },
+        {
+          "text": "The WIDS profile uses foreign channels only.",
+          "feedback": "WIDS sensor mode does not affect interface bandwidth source.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q47",
+      "product": "Secure SD-WAN",
+      "lesson_id": "12",
+      "stem": "How is speed-test traffic treated in FortiOS 8.0?",
+      "options": [
+        {
+          "text": "It is always shaped by the interface shaper.",
+          "feedback": "The guide explicitly states it ignores interface shaping.",
+          "is_correct": false
+        },
+        {
+          "text": "It ignores interface shaping but respects schedule bandwidth bounds.",
+          "feedback": "Correct: speed-test traffic ignores interface shaping but remains affected by schedule maximum values.",
+          "is_correct": true
+        },
+        {
+          "text": "It bypasses all configured maximum values.",
+          "feedback": "Schedule bandwidth bounds still affect the test.",
+          "is_correct": false
+        },
+        {
+          "text": "It is treated as a Performance SLA ping.",
+          "feedback": "A throughput test differs from a latency/jitter/loss SLA probe.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q48",
+      "product": "Secure SD-WAN",
+      "lesson_id": "12",
+      "stem": "For an IPsec hub-to-spoke speed test, what spoke-side preparation is required?",
+      "options": [
+        {
+          "text": "Enable only HTTPS admin access on the LAN.",
+          "feedback": "HTTPS administrative access does not enable the speed-test service.",
+          "is_correct": false
+        },
+        {
+          "text": "Disable BGP on the overlay and remove tunnel routes.",
+          "feedback": "BGP is not disabled as a speed-test prerequisite.",
+          "is_correct": false
+        },
+        {
+          "text": "Add the FortiAnalyzer syslog port to the switch ACL.",
+          "feedback": "Syslog ACLs do not permit the speed-test protocol.",
+          "is_correct": false
+        },
+        {
+          "text": "Enable speedtest-server and permit speed-test on overlay and underlay interfaces.",
+          "feedback": "Correct: the documented example enables the server and permits the protocol on IPsec overlay and physical underlay.",
+          "is_correct": true
+        }
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q49",
+      "product": "Cross-product",
+      "lesson_id": "01",
+      "stem": "Which diagnostic principle best separates authentication-stage failure from policy-stage failure?",
+      "options": [
+        {
+          "text": "Identify the transaction boundary where the flow first stops.",
+          "feedback": "Correct: distinguish TLS, RADIUS, registration, policy, forwarding and ingestion stages.",
+          "is_correct": true
+        },
+        {
+          "text": "Change the final policy before inspecting session evidence.",
+          "feedback": "Changing policy before identifying the boundary can obscure the real cause.",
+          "is_correct": false
+        },
+        {
+          "text": "Assume a successful handshake proves application access.",
+          "feedback": "A handshake or Access-Accept does not prove downstream access.",
+          "is_correct": false
+        },
+        {
+          "text": "Treat every missing log field as a parser defect.",
+          "feedback": "Missing data can result from an earlier stage, not only parsing.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "graded": true
+    },
+    {
+      "id": "Q50",
+      "product": "Cross-product",
+      "lesson_id": "07",
+      "stem": "Which statement is true for both FortiNAC-F registration and FortiSIEM Event Tagging?",
+      "options": [
+        {
+          "text": "Both systems always use first-match-wins semantics.",
+          "feedback": "The products use different evaluation semantics; FortiSIEM processes all matches.",
+          "is_correct": false
+        },
+        {
+          "text": "A successful upstream step does not prove the next stage ran.",
+          "feedback": "Correct: RADIUS success does not prove registration/policy lookup, and saving a tag does not prove it was applied.",
+          "is_correct": true
+        },
+        {
+          "text": "Both features require a FortiGuard subscription.",
+          "feedback": "Neither feature has that universal FortiGuard prerequisite.",
+          "is_correct": false
+        },
+        {
+          "text": "Both actions occur only after an email alert.",
+          "feedback": "Neither workflow depends on an email alert.",
+          "is_correct": false
+        }
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced",
+      "graded": true
+    }
+  ]
+}
