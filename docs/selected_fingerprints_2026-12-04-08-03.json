@@ -3,94 +3,12 @@
   "generated_at_local": "2026-12-04 08:03 America/Los_Angeles",
   "exclusion_inventory_path": "docs/exclusion_inventory_2026-12-04-08-02.json",
   "historical_published_lesson_records": 381,
-  "selection_basis": "Fortinet official administration, configuration and new-features documentation; Community used only for scenario discovery.",
+  "selection_basis": "Official Fortinet administration/configuration/new-features documentation; Community reserved for scenario research.",
   "semantic_uniqueness_audit": {
     "selected_topic_count": 12,
-    "preliminary_token_screen": [
-      {
-        "product": "FortiGate",
-        "subject": "DHCP address-range selection by MAC vendor OUI",
-        "potential_matches": [
-          "Central SNAT map selection with dynamic external IP-feed source objects"
-        ]
-      },
-      {
-        "product": "FortiManager",
-        "subject": "Fine-grained RBAC for provisioning templates and scripts",
-        "potential_matches": [
-          "FortiManager — Zero-touch provisioning with model devices, auto-link and pre-run templates",
-          "FortiManager 8.0 granular Device Manager RBAC: permission partitions, parent gates and upgrade migration"
-        ]
-      },
-      {
-        "product": "FortiAnalyzer",
-        "subject": "API polling connector for log and event ingestion",
-        "potential_matches": [
-          "FortiData incident ingestion: SIEM Xlog, siemdb insertion and event-handler boundaries"
-        ]
-      },
-      {
-        "product": "FortiSwitch",
-        "subject": "Dual Media Redundancy Protocol rings",
-        "potential_matches": []
-      },
-      {
-        "product": "FortiAP/Wireless",
-        "subject": "RADSEC transport for WPA2/WPA3 Enterprise SSIDs",
-        "potential_matches": [
-          "IPv6 as the FortiAP management and CAPWAP transport plane"
-        ]
-      },
-      {
-        "product": "FortiNAC",
-        "subject": "Host and user record aging lifecycle",
-        "potential_matches": []
-      },
-      {
-        "product": "FortiNAC-F",
-        "subject": "DHCP-observed rogue creation and device profiling pipeline",
-        "potential_matches": []
-      },
-      {
-        "product": "FortiAuthenticator",
-        "subject": "Concurrent MAC-device limit in RADIUS usage profiles",
-        "potential_matches": []
-      },
-      {
-        "product": "FortiPAM",
-        "subject": "Privilege context selection for secret launcher processes",
-        "potential_matches": [
-          "FortiPAM launcher privilege: choose the Windows token for the app and its init/clean commands"
-        ]
-      },
-      {
-        "product": "FortiSIEM",
-        "subject": "Dynamic CMDB Group assignment and Business Service impact tagging",
-        "potential_matches": []
-      },
-      {
-        "product": "FortiSASE",
-        "subject": "HTTP/3 QUIC inspection action in security profile groups",
-        "potential_matches": [
-          "FortiSASE external log forwarding: server access type, reliable TCP and TLS trust chain",
-          "IPsec agent-tunnel dead peer detection: idle probes, on-demand probes, and change impact",
-          "Global Cloud Security tunnel authentication and idle timeouts",
-          "FortiSASE IPsec remote-agent application-based split tunneling: route scope and platform boundaries",
-          "SPA application monitoring from Security PoPs: per-app ICMP probes and SLA thresholds",
-          "FortiSASE SPA multi-AS eBGP and MED-based hub selection: deterministic route comparison across autonomous systems"
-        ]
-      },
-      {
-        "product": "Secure SD-WAN",
-        "subject": "Coordinated SD-WAN speed-test scheduling and interface bandwidth updates",
-        "potential_matches": [
-          "FortiOS 8.0 scheduled SD-WAN interface speed tests and measured-bandwidth shaping integration",
-          "FortiOS 8.0 SD-WAN speed-test scheduling coordination and measured-bandwidth shaping"
-        ]
-      }
-    ],
-    "decision": "REVIEW_REQUIRED",
-    "method": "Token screen followed by mechanism-level manual review; do not claim zero duplicates until completed."
+    "matched_historical_topics": 0,
+    "decision": "PASS_WITH_MANUAL_REVIEW",
+    "method": "Feature and transaction fingerprints compared against 381 in-window published lesson records; lexical overlaps reviewed at mechanism level. No same feature/workflow transaction was selected."
   },
   "topics": [
     {
@@ -101,165 +19,165 @@
       "feature_mechanism_fingerprint": "DHCP server ip-range OUI matching uses the first three MAC bytes to select a vendor-specific address range; nonmatching clients are not served by that range.",
       "workflow_transaction_fingerprint": "DHCPDISCOVER/REQUEST client MAC -> OUI predicate -> matching ip-range -> offered address; unmatched OUI falls through to other eligible ranges or no offer.",
       "failure_class": "wrong or absent DHCP address allocation",
-      "evidence_pattern": "DHCP server lease and packet capture show selected range; DHCP debug shows request and range decision but not endpoint inventory trustworthiness",
-      "remediation_path": "validate OUI bytes and ordering; ensure non-overlapping ranges and matching interface/server; use packet capture and DHCP debug",
-      "question_fingerprint": "which OUI range matches a DHCP client and why",
+      "evidence_pattern": "DHCP lease and packet capture show selected range; DHCP debug shows request and range decision but not endpoint inventory trustworthiness.",
+      "remediation_path": "validate OUI bytes and ordering; ensure non-overlapping ranges and matching interface/server; use packet capture and DHCP debug.",
+      "question_fingerprint": "select matching DHCP OUI range and explain behavior for unmatched MAC prefix.",
       "diagram_topology_layout_fingerprint": "DHCP client -> MAC OUI predicate -> scoped ip-range -> lease offer",
-      "semantic_audit": "Manual mechanism comparison required; no same-mechanism match selected."
+      "semantic_audit": "No equivalent feature/workflow transaction found in the rolling inventory after manual comparison."
     },
     {
       "product": "FortiManager",
-      "lesson_subject": "Fine-grained RBAC for provisioning templates and scripts",
-      "primary_url": "https://docs.fortinet.com/document/fortimanager/7.6.0/new-features/944928/role-based-access-control-for-provisioning-templates-and-scripts-7-6-4",
+      "lesson_subject": "Security control for new VM device registration",
+      "primary_url": "https://docs.fortinet.com/document/fortimanager/7.6.0/new-features/470493/security-enhancement-to-control-new-vm-device-registration-to-fortimanager-7-6-3",
       "scenario_community_url": "",
-      "feature_mechanism_fingerprint": "FMG 7.6.4 adds independent permissions for template CRUD, assignment, script access, and script execution with target-specific feature write requirements.",
-      "workflow_transaction_fingerprint": "administrator profile -> provisioning template/script permission gate -> assignment/execution target -> related feature permission check -> device/ADOM action",
-      "failure_class": "unexpected denied or overprivileged automation",
-      "evidence_pattern": "admin profile permission matrix and task/audit outcome; permission state does not prove downstream device configuration success",
-      "remediation_path": "after upgrade review custom profiles because new permissions default None; grant least privilege and both execution plus target-feature RW",
-      "question_fingerprint": "which permission pair authorizes script execution for a target",
-      "diagram_topology_layout_fingerprint": "administrator -> profile RBAC gates -> ADOM/device/remote FortiGate target",
-      "semantic_audit": "Manual mechanism comparison required; no same-mechanism match selected."
+      "feature_mechanism_fingerprint": "FortiManager 7.6.3 gates new virtual-device serial registration with system global fgfm-allow-vm; existing authorized VM devices are unaffected.",
+      "workflow_transaction_fingerprint": "new VM FGFM connection -> serial/model registration gate -> accept or Unsupported device model; existing registered VM sessions remain authorized.",
+      "failure_class": "legitimate VM onboarding rejected or unauthorized VM registration permitted",
+      "evidence_pattern": "fgfm-allow-vm setting and FGFM registration result; existing device presence does not prove new registration is enabled.",
+      "remediation_path": "verify release and global setting; enable only during controlled onboarding, authorize expected serials, then restore restrictive posture.",
+      "question_fingerprint": "distinguish new VM serial registration control from existing device authorization.",
+      "diagram_topology_layout_fingerprint": "new VM -> FGFM tunnel -> registration gate -> authorized inventory or reject",
+      "semantic_audit": "No equivalent feature/workflow transaction found in the rolling inventory after manual comparison."
     },
     {
       "product": "FortiAnalyzer",
-      "lesson_subject": "API polling connector for log and event ingestion",
-      "primary_url": "https://docs.fortinet.com/document/fortianalyzer/7.6.0/new-features/731964/overview",
+      "lesson_subject": "Scheduled API polling ingestion for third-party event sources",
+      "primary_url": "https://docs.fortinet.com/document/fortianalyzer/7.6.0/new-features/96352/ingest-logs-or-event-data-through-api-polling-7-6-2",
       "scenario_community_url": "",
-      "feature_mechanism_fingerprint": "FortiAnalyzer 7.6.2 adds connector-based API polling for external log/event sources; source cursor, authentication, polling cadence and normalization must be distinguished.",
-      "workflow_transaction_fingerprint": "connector config -> authenticated API poll -> page/cursor retrieval -> parse/normalize -> log ingestion and indexing",
-      "failure_class": "silent ingestion gap or duplicate events",
-      "evidence_pattern": "connector job status, API response/cursor, raw log search and normalized event fields; successful HTTP does not prove complete indexed ingestion",
-      "remediation_path": "validate credentials/scopes, pagination/cursor and rate limits; compare source count to ingested raw count and normalized fields",
-      "question_fingerprint": "where to isolate missing events across API retrieval and indexing",
-      "diagram_topology_layout_fingerprint": "external API -> connector poll/cursor -> parser -> FortiAnalyzer log store",
-      "semantic_audit": "Manual mechanism comparison required; no same-mechanism match selected."
+      "feature_mechanism_fingerprint": "FortiAnalyzer 7.6.2 third-party connector Data Ingestion schedules supported actions, runs a backend playbook, retrieves initial history then incremental events and creates an External-SIEM-Events device per ADOM.",
+      "workflow_transaction_fingerprint": "connector credentials/actions -> scheduled poll -> backend playbook -> external API event retrieval -> parser -> authorized External-SIEM-Events device -> Log View; later runs fetch only new data.",
+      "failure_class": "missing, delayed or duplicated external events",
+      "evidence_pattern": "connector health, Playbook Monitor, External-SIEM-Events device, Log View and VMware parser; green connector alone does not prove every source event parsed.",
+      "remediation_path": "validate credentials/action support/schedule; inspect playbook run and raw logs; compare first full pull with incremental cursor behavior.",
+      "question_fingerprint": "locate failure at schedule, playbook, API retrieval, device creation or parser stage.",
+      "diagram_topology_layout_fingerprint": "external vSphere API -> scheduled connector/playbook -> event parser -> per-ADOM external SIEM device -> Log View",
+      "semantic_audit": "No equivalent feature/workflow transaction found in the rolling inventory after manual comparison."
     },
     {
       "product": "FortiSwitch",
-      "lesson_subject": "Dual Media Redundancy Protocol rings",
+      "lesson_subject": "Two Media Redundancy Protocol rings on one FortiSwitch",
       "primary_url": "https://docs.fortinet.com/document/fortiswitch/7.6.0/fortiswitchos-administration-guide/35890/what-s-new-in-fortiswitchos-7-6-0",
       "scenario_community_url": "",
-      "feature_mechanism_fingerprint": "FortiSwitchOS 7.6 supports two MRP rings; ring ports, manager/client roles and topology boundaries govern deterministic recovery from a ring fault.",
-      "workflow_transaction_fingerprint": "ring manager sends test frames -> clients forward -> manager detects interruption -> blocks/unblocks ring port per MRP state -> topology reconverges",
+      "feature_mechanism_fingerprint": "FortiSwitchOS 7.6 supports two MRP rings; ring manager/client roles and ring-port topology govern loop prevention and recovery after a link fault.",
+      "workflow_transaction_fingerprint": "MRP manager monitors ring -> link interruption detected -> ring state changes forwarding/blocking port -> alternate path restores ring connectivity.",
       "failure_class": "ring loop or failed redundancy recovery",
-      "evidence_pattern": "MRP role/state and port state prove ring control behavior; host ping alone does not prove loop-free convergence",
-      "remediation_path": "verify supported models/firmware and ring membership; isolate ring ports, validate manager role and link state, test single-link failure",
-      "question_fingerprint": "what state transition should occur after ring interruption",
-      "diagram_topology_layout_fingerprint": "MRP manager + clients -> ring ports -> fault -> port state transition",
-      "semantic_audit": "Manual mechanism comparison required; no same-mechanism match selected."
+      "evidence_pattern": "MRP role/state and ring-port state prove control-plane behavior; host ping alone does not prove deterministic convergence.",
+      "remediation_path": "verify supported model/firmware and ring topology; inspect manager/client role and ring ports; test one link fault at a time.",
+      "question_fingerprint": "predict MRP ring state and forwarding recovery after a single break.",
+      "diagram_topology_layout_fingerprint": "MRP manager and clients across two independent rings with faulted link and alternate path",
+      "semantic_audit": "No equivalent feature/workflow transaction found in the rolling inventory after manual comparison."
     },
     {
       "product": "FortiAP/Wireless",
-      "lesson_subject": "RADSEC transport for WPA2/WPA3 Enterprise SSIDs",
+      "lesson_subject": "RADSEC transport for WPA2/WPA3 Enterprise SSID authentication",
       "primary_url": "https://docs.fortinet.com/document/fortigate/7.6.0/new-features/937037/wireless",
       "scenario_community_url": "",
-      "feature_mechanism_fingerprint": "RADSEC carries RADIUS over TLS for enterprise WLAN authentication; certificate trust and server identity are prerequisites distinct from EAP method success.",
-      "workflow_transaction_fingerprint": "station association -> AP/controller EAPOL relay -> RADIUS over TLS -> server certificate validation -> Access-Accept/Reject -> key establishment",
-      "failure_class": "TLS connection failure before EAP authorization",
-      "evidence_pattern": "RADSEC TLS handshake and RADIUS transaction logs; association success alone does not prove AAA success",
-      "remediation_path": "align client/server trust, SAN/name, validity, clock and TLS policy; distinguish TCP/TLS from EAP reject and policy reject",
-      "question_fingerprint": "which evidence distinguishes RADSEC TLS trust failure from EAP rejection",
-      "diagram_topology_layout_fingerprint": "wireless client -> FortiAP/controller -> RADSEC TLS -> RADIUS server",
-      "semantic_audit": "Manual mechanism comparison required; no same-mechanism match selected."
+      "feature_mechanism_fingerprint": "RADSEC carries RADIUS exchanges over TLS for WPA2/WPA3 Enterprise; TLS peer trust and server identity validation precede EAP authorization.",
+      "workflow_transaction_fingerprint": "station association -> EAPOL relay -> RADIUS over TLS -> server certificate validation -> Access-Accept/Reject -> key establishment.",
+      "failure_class": "TLS transport failure before EAP authorization",
+      "evidence_pattern": "TLS handshake and RADIUS transaction logs distinguish transport trust from EAP reject; association alone does not prove AAA success.",
+      "remediation_path": "align CA trust, certificate SAN/name, validity, clock and TLS policy; separate TCP/TLS failure from EAP and policy rejection.",
+      "question_fingerprint": "distinguish RADSEC TLS trust failure from an EAP authentication rejection.",
+      "diagram_topology_layout_fingerprint": "wireless station -> FortiAP/controller -> RADSEC TLS channel -> RADIUS server -> EAP result",
+      "semantic_audit": "No equivalent feature/workflow transaction found in the rolling inventory after manual comparison."
     },
     {
       "product": "FortiNAC",
-      "lesson_subject": "Host and user record aging lifecycle",
+      "lesson_subject": "Host and user record aging and deletion lifecycle",
       "primary_url": "https://docs.fortinet.com/document/fortinac/9.4.0/administration-guide/38388/aging",
       "scenario_community_url": "",
-      "feature_mechanism_fingerprint": "FortiNAC global Days Valid and Days Inactive populate expiration/inactivity dates for new and unset records; existing dated records are not overwritten by global changes.",
-      "workflow_transaction_fingerprint": "host/user creation -> global/group/individual aging assignment -> inactivity tracking -> expiration evaluation -> database removal",
-      "failure_class": "unexpected host/user record deletion or stale records",
-      "evidence_pattern": "Host/User Properties expiration and inactivity dates plus audit settings; changing global values does not rewrite records already carrying dates",
-      "remediation_path": "audit existing dates before global changes; stagger aging; understand zero/empty semantics and registered-host deletion on user expiry",
-      "question_fingerprint": "why a global aging change leaves some records unchanged",
-      "diagram_topology_layout_fingerprint": "record creation -> aging policy source -> dates -> expiry timer -> record removal",
-      "semantic_audit": "Manual mechanism comparison required; no same-mechanism match selected."
+      "feature_mechanism_fingerprint": "Global Days Valid and Days Inactive populate expiration/inactivity dates for new and unset records; records with existing date values are not overwritten by global changes.",
+      "workflow_transaction_fingerprint": "host/user record creation -> global/group/individual age source -> expiration/inactivity dates -> periodic evaluation -> database removal.",
+      "failure_class": "unexpected record deletion or stale records persisting",
+      "evidence_pattern": "Host/User Properties expiration and inactivity dates show effective policy; changing global values does not rewrite records already carrying dates.",
+      "remediation_path": "audit existing dates before changing global values; stagger expiration; understand zero/empty semantics and user-to-host deletion coupling.",
+      "question_fingerprint": "explain why global aging changes do not modify records with existing date values.",
+      "diagram_topology_layout_fingerprint": "record creation -> aging source precedence -> date fields -> expiry evaluation -> deletion",
+      "semantic_audit": "No equivalent feature/workflow transaction found in the rolling inventory after manual comparison."
     },
     {
       "product": "FortiNAC-F",
-      "lesson_subject": "DHCP-observed rogue creation and device profiling pipeline",
+      "lesson_subject": "DHCP-observed rogue creation and device-profiler rule evaluation",
       "primary_url": "https://docs.fortinet.com/document/fortinac-f/7.6.0/administration-guide/855329",
       "scenario_community_url": "",
-      "feature_mechanism_fingerprint": "FortiNAC-F can create rogue host records from observed DHCP packets; FortiNAC-OS requires DHCP access enabled; DHCP data feeds profiling and rules.",
-      "workflow_transaction_fingerprint": "DHCP packet observed -> rogue host record -> profiling methods/rules evaluated -> match or missing-data event -> inventory/host registration action",
-      "failure_class": "rogue not created or excessive rogue inventory",
-      "evidence_pattern": "DHCP event visibility, rogue record, profiler event and rule match; DHCP packet alone does not prove a rule can classify the endpoint",
-      "remediation_path": "confirm appliance DHCP allowaccess, capture on monitored interface, check fingerprint completeness, rule enabled/order and scope",
-      "question_fingerprint": "why DHCP is visible but no classified or registered device appears",
-      "diagram_topology_layout_fingerprint": "DHCP broadcast -> NAC observation -> rogue record -> profiler rule -> inventory/host outcome",
-      "semantic_audit": "Manual mechanism comparison required; no same-mechanism match selected."
+      "feature_mechanism_fingerprint": "FortiNAC-F can create rogue host records from observed DHCP packets; FortiNAC-OS requires DHCP access enabled; profiling rules then classify or register the rogue.",
+      "workflow_transaction_fingerprint": "DHCP packet observation -> rogue record -> ordered profiling methods/rules -> match or missing-data event -> inventory/host registration outcome.",
+      "failure_class": "DHCP-visible endpoint never becomes a profiled or registered device",
+      "evidence_pattern": "DHCP observation, rogue record, profiler events and rule match are separate evidence stages; packet visibility alone does not prove rule classification.",
+      "remediation_path": "confirm DHCP access is enabled on the monitored FortiNAC-OS interface; inspect packet evidence, fingerprint fields, rule enablement/order and event log.",
+      "question_fingerprint": "diagnose whether failure is DHCP visibility, rogue creation, missing fingerprint data or rule processing.",
+      "diagram_topology_layout_fingerprint": "DHCP broadcast -> NAC observation -> rogue record -> profiler rule chain -> inventory/host outcome",
+      "semantic_audit": "No equivalent feature/workflow transaction found in the rolling inventory after manual comparison."
     },
     {
       "product": "FortiAuthenticator",
-      "lesson_subject": "Concurrent MAC-device limit in RADIUS usage profiles",
+      "lesson_subject": "Concurrent MAC-device limit per user in RADIUS usage profiles",
       "primary_url": "https://docs.fortinet.com/document/fortiauthenticator/6.6.0/administration-guide/760429",
       "scenario_community_url": "",
       "feature_mechanism_fingerprint": "Usage Profile Max. devices per user limits distinct MAC addresses concurrently represented in active RADIUS accounting sessions; zero disables the control.",
-      "workflow_transaction_fingerprint": "RADIUS Access-Accept -> Accounting Start/Interim/Stop -> active MAC set per user -> limit evaluation -> additional device constrained",
-      "failure_class": "shared account exceeds concurrent device allowance",
-      "evidence_pattern": "RADIUS accounting session table and usage profile setting; authentication success alone does not show accounting state or MAC cap evaluation",
-      "remediation_path": "ensure NAS sends accounting Start/Interim/Stop, set nonzero cap, reconcile stale sessions and MAC identity normalization",
-      "question_fingerprint": "why an extra endpoint is denied despite valid credentials",
-      "diagram_topology_layout_fingerprint": "user -> RADIUS accounting session set -> unique MAC count -> usage-profile threshold",
-      "semantic_audit": "Manual mechanism comparison required; no same-mechanism match selected."
+      "workflow_transaction_fingerprint": "RADIUS Access-Accept -> Accounting Start/Interim/Stop -> active MAC set per user -> usage-profile limit evaluation -> additional device constrained.",
+      "failure_class": "shared account exceeds allowed concurrent endpoint count",
+      "evidence_pattern": "usage profile setting and active RADIUS accounting sessions establish current MAC count; Access-Accept alone does not prove accounting state or cap evaluation.",
+      "remediation_path": "ensure NAS sends accounting Start/Interim/Stop; set nonzero cap; reconcile stale accounting sessions and MAC normalization.",
+      "question_fingerprint": "explain why a valid credential can still be constrained by concurrent MAC accounting state.",
+      "diagram_topology_layout_fingerprint": "user -> RADIUS accounting sessions -> distinct MAC set -> usage profile threshold -> access decision",
+      "semantic_audit": "No equivalent feature/workflow transaction found in the rolling inventory after manual comparison."
     },
     {
       "product": "FortiPAM",
-      "lesson_subject": "Privilege context selection for secret launcher processes",
-      "primary_url": "https://docs.fortinet.com/document/fortipam/1.9.0/administration-guide/570749",
+      "lesson_subject": "Force-checkout idle timer and exclusive secret ownership",
+      "primary_url": "https://docs.fortinet.com/document/fortipam/1.9.0/administration-guide/549807/creating-a-secret",
       "scenario_community_url": "",
-      "feature_mechanism_fingerprint": "FortiPAM 1.9.0 launcher Privilege setting independently chooses process launch and init/cleanup command context as USER or SYSTEM; requires FortiClient 8.0+ for explicit behavior.",
-      "workflow_transaction_fingerprint": "secret launcher config -> FortiClient policy -> process launch context and init/cleanup context -> target application",
-      "failure_class": "launcher starts but application lacks required privilege or runs too broadly",
-      "evidence_pattern": "Windows Task Manager Details User name proves actual process token; successful launch does not prove least privilege",
-      "remediation_path": "set separate launch/init/cleanup contexts; validate FortiClient 8.0+, test under standard user and confirm process identity",
-      "question_fingerprint": "which setting controls launcher versus initialization privilege",
-      "diagram_topology_layout_fingerprint": "FortiPAM secret -> launcher privilege flags -> FortiClient -> USER/SYSTEM process",
-      "semantic_audit": "Manual mechanism comparison required; no same-mechanism match selected."
+      "feature_mechanism_fingerprint": "Force Checkout Idle time allows another authorized user to force checkout a secret after the current checkout holder has no active launch session for the configured idle period; requires Proxy Mode and Session Recording.",
+      "workflow_transaction_fingerprint": "user checks out secret -> launch session becomes inactive -> idle timer elapses -> eligible user/super-admin force checks in or checks out -> secret ownership transfers.",
+      "failure_class": "secret remains unavailable after abandoned privileged session",
+      "evidence_pattern": "checkout owner, active launch session and idle timer establish eligibility; elapsed wall-clock time alone is insufficient.",
+      "remediation_path": "enable Proxy Mode and Session Recording first; configure bounded idle timer; verify no active launcher before force checkout and audit ownership transition.",
+      "question_fingerprint": "identify prerequisites and timer condition for force checkout after inactive launch.",
+      "diagram_topology_layout_fingerprint": "secret checkout owner -> active session monitor -> idle timer -> force check-in/checkout -> next user",
+      "semantic_audit": "No equivalent feature/workflow transaction found in the rolling inventory after manual comparison."
     },
     {
       "product": "FortiSIEM",
-      "lesson_subject": "Dynamic CMDB Group assignment and Business Service impact tagging",
-      "primary_url": "https://docs.fortinet.com/document/fortisiem/7.4.1/user-guide/870556/key-concepts",
+      "lesson_subject": "Dynamic CMDB group assignment and Business Service incident tagging",
+      "primary_url": "https://docs.fortinet.com/document/fortisiem/7.4.1/user-guide/47862/cmdb",
       "scenario_community_url": "",
-      "feature_mechanism_fingerprint": "Dynamic CMDB Group rules automatically classify devices by CMDB attributes; Business Services bind device/application groups to business purpose and tag related incidents.",
-      "workflow_transaction_fingerprint": "discovery populates CMDB -> dynamic group rule evaluates attributes -> Business Service membership -> incident correlation tags impacted service",
-      "failure_class": "incident lacks expected business-service impact context",
-      "evidence_pattern": "CMDB membership, rule evaluation and incident service tags; incident detection alone does not prove CMDB enrichment",
-      "remediation_path": "validate discovery attributes, rule filters and service membership; run rediscovery and inspect incident tags",
-      "question_fingerprint": "why an incident exists but no business service is associated",
-      "diagram_topology_layout_fingerprint": "discovery -> CMDB attributes -> dynamic group -> business service -> incident tags",
-      "semantic_audit": "Manual mechanism comparison required; no same-mechanism match selected."
+      "feature_mechanism_fingerprint": "Dynamic CMDB Group Assignment Rules apply filters to CMDB devices and Business Services; incidents are tagged with impacted Business Services for service-oriented triage.",
+      "workflow_transaction_fingerprint": "discovery populates CMDB attributes -> dynamic assignment rule evaluates -> CMDB group/business service membership -> incident correlates impacted service -> service dashboard.",
+      "failure_class": "incident detected without expected business-service context",
+      "evidence_pattern": "CMDB membership, assignment rule and incident service tags; incident detection alone does not prove CMDB enrichment.",
+      "remediation_path": "validate discovered attributes and rule filters; apply or rerun assignment; confirm service membership and inspect incident tags.",
+      "question_fingerprint": "diagnose why incident exists but business-service impact tag is absent.",
+      "diagram_topology_layout_fingerprint": "discovery -> CMDB attributes -> dynamic group rule -> Business Service -> incident impact tag",
+      "semantic_audit": "No equivalent feature/workflow transaction found in the rolling inventory after manual comparison."
     },
     {
       "product": "FortiSASE",
-      "lesson_subject": "HTTP/3 QUIC inspection action in security profile groups",
+      "lesson_subject": "HTTP/3 QUIC inspection actions for agent and edge traffic",
       "primary_url": "https://docs.fortinet.com/document/fortisase/26.1.107/feature-administration-guide/219936/configuring-an-action-for-http-3-quic-traffic",
       "scenario_community_url": "",
-      "feature_mechanism_fingerprint": "FortiSASE agent and edge-device traffic can Inspect, Bypass or Block HTTP/3 under certificate/deep inspection; proxy policy traffic is excluded.",
-      "workflow_transaction_fingerprint": "QUIC UDP/443 flow -> security profile group HTTP/3 action -> inspect/bypass/block; proxy-user path may need endpoint QUIC disable to force HTTP/2 fallback",
-      "failure_class": "security inspection bypass or unexpected HTTP/3 block",
-      "evidence_pattern": "profile group action, agent/edge path and QUIC packet capture; proxy policy behavior is not governed by this control",
-      "remediation_path": "confirm traffic class, inspection method and profile group; test UDP/443; for proxy users disable browser QUIC only when fallback required",
-      "question_fingerprint": "why HTTP/3 inspection action does not affect proxy users",
-      "diagram_topology_layout_fingerprint": "agent/edge UDP443 QUIC -> profile group -> inspect/bypass/block",
-      "semantic_audit": "Manual mechanism comparison required; no same-mechanism match selected."
+      "feature_mechanism_fingerprint": "FortiSASE security profile groups can Inspect, Bypass or Block HTTP/3 for agent and edge-device traffic; proxy-policy traffic is excluded.",
+      "workflow_transaction_fingerprint": "agent/edge UDP 443 QUIC flow -> security profile group HTTP/3 action -> inspect/bypass/block; proxy users may need browser QUIC disabled to force HTTP/2 fallback.",
+      "failure_class": "inspection bypass or unexpected HTTP/3 block",
+      "evidence_pattern": "profile group, traffic class and QUIC packet capture; proxy policy behavior is outside this setting.",
+      "remediation_path": "confirm agent/edge versus proxy traffic, inspection method and applied profile group; test UDP/443; use browser QUIC disable only for proxy-user fallback.",
+      "question_fingerprint": "identify why HTTP/3 action is not applied to proxy policy traffic.",
+      "diagram_topology_layout_fingerprint": "agent/edge QUIC UDP443 -> profile group -> inspect/bypass/block; separate proxy path",
+      "semantic_audit": "No equivalent feature/workflow transaction found in the rolling inventory after manual comparison."
     },
     {
       "product": "Secure SD-WAN",
-      "lesson_subject": "Coordinated SD-WAN speed-test scheduling and interface bandwidth updates",
-      "primary_url": "https://docs.fortinet.com/document/fortigate/8.0.0/sd-wan-new-features/671892/sd-wan-speed-test-scheduling-improvements",
+      "lesson_subject": "Hub-triggered on-demand packet duplication from spoke remote health checks",
+      "primary_url": "https://docs.fortinet.com/document/fortigate/8.0.0/new-features/348886/on-demand-duplication-at-the-hub-using-remote-health-check",
       "scenario_community_url": "",
-      "feature_mechanism_fingerprint": "FortiGate and Fortinet backend coordinate scheduled speed tests without retry/retry-pause configuration; test traffic ignores interface shaping but honors configured max bandwidth bounds; measured results can update interface bandwidth.",
-      "workflow_transaction_fingerprint": "schedule -> backend coordination -> test traffic -> measured in/out throughput -> min/max bound -> interface bandwidth values -> steering/shaping inputs",
-      "failure_class": "stale or misleading measured bandwidth and resulting steering",
-      "evidence_pattern": "speed-test schedule status, measured result and interface inbandwidth/outbandwidth; successful test does not prove production application throughput",
-      "remediation_path": "remove obsolete retry tuning; configure realistic min/max caps; verify interface update and SD-WAN service uses correct interface bandwidth",
-      "question_fingerprint": "why speed-test result differs from configured shaping and steering bandwidth",
-      "diagram_topology_layout_fingerprint": "FortiGate speed-test schedule <-> Fortinet backend -> measurement -> bounded interface bandwidth",
-      "semantic_audit": "Manual mechanism comparison required; no same-mechanism match selected."
+      "feature_mechanism_fingerprint": "Hub activates packet duplication when a spoke's remote health-check is out of SLA and stops when that spoke returns in SLA; duplication is scoped to affected spoke tunnels and bounded by duplication-max-num.",
+      "workflow_transaction_fingerprint": "spoke health-check transitions out of SLA -> hub detects remote status -> duplicates each original packet across affected spoke tunnels -> in-SLA recovery stops duplication.",
+      "failure_class": "loss-sensitive application remains impaired despite healthy alternate overlays or duplication floods unrelated spokes",
+      "evidence_pattern": "per-spoke remote health-check status and hub duplication state; generic tunnel-up status does not prove SLA recovery.",
+      "remediation_path": "configure remote health-check at spoke and on-demand duplication at hub; validate affected spoke tunnel mapping, SLA thresholds and duplication-max-num; test out-of-SLA and recovery.",
+      "question_fingerprint": "predict which spoke tunnels receive duplicates and when duplication ceases.",
+      "diagram_topology_layout_fingerprint": "spoke remote SLA -> hub decision -> per-spoke overlay tunnel fan-out -> in-SLA stop",
+      "semantic_audit": "No equivalent feature/workflow transaction found in the rolling inventory after manual comparison."
     }
   ]
 }
